@@ -1,146 +1,249 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowRight, CalendarDays, Clock, Mail, MapPin, Menu, MessageCircle, Phone, Send, Users, X, Check } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
+import Lenis from 'lenis'
+import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Menu, MessageCircle, Phone, Play, Quote, Send, ShieldCheck, Users, X, Satellite } from 'lucide-react'
 import Vehicle from './components/Vehicle.jsx'
+import { Photo } from './components/Scene.jsx'
 import { Counter, Icon, Logo, Reveal, SectionTitle, TiltCard } from './components/ui.jsx'
-import { CITIES, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, STATS, STEPS } from './data.js'
+import { CITIES, COMPLIANCE, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, TESTIMONIALS } from './data.js'
 
 const YEAR = new Date().getFullYear()
+const EASE = [0.22, 1, 0.36, 1]
+const tel = CONTACT.phone.replace(/\s/g, '')
 const waLink = (text) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`
 
-/* ---------- Pantalla de carga ---------- */
+/* ---------- Scroll suave ---------- */
+function useSmoothScroll() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
+    let id
+    const raf = (t) => {
+      lenis.raf(t)
+      id = requestAnimationFrame(raf)
+    }
+    id = requestAnimationFrame(raf)
+    const onClick = (e) => {
+      const a = e.target.closest('a[href^="#"]')
+      if (!a) return
+      const el = document.querySelector(a.getAttribute('href'))
+      if (!el) return
+      e.preventDefault()
+      lenis.scrollTo(el, { offset: -90 })
+    }
+    document.addEventListener('click', onClick)
+    return () => {
+      cancelAnimationFrame(id)
+      document.removeEventListener('click', onClick)
+      lenis.destroy()
+    }
+  }, [])
+}
+
+/* ---------- Cursor personalizado ---------- */
+function Cursor() {
+  const x = useMotionValue(-100)
+  const y = useMotionValue(-100)
+  const sx = useSpring(x, { stiffness: 500, damping: 40 })
+  const sy = useSpring(y, { stiffness: 500, damping: 40 })
+  const [hover, setHover] = useState(false)
+  useEffect(() => {
+    const move = (e) => {
+      x.set(e.clientX)
+      y.set(e.clientY)
+      setHover(!!e.target.closest('a, button, input, textarea, label'))
+    }
+    window.addEventListener('mousemove', move)
+    return () => window.removeEventListener('mousemove', move)
+  }, [x, y])
+  return <motion.div className={`cursor ${hover ? 'is-hover' : ''}`} style={{ x: sx, y: sy }} aria-hidden="true" />
+}
+
+/* ---------- Preloader ---------- */
 function Preloader({ onDone }) {
   useEffect(() => {
-    const t = setTimeout(onDone, 2000)
+    const t = setTimeout(onDone, 1900)
     return () => clearTimeout(t)
   }, [onDone])
   return (
-    <motion.div className="preloader" exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}>
-      <motion.div initial={{ x: '-60vw' }} animate={{ x: '60vw' }} transition={{ duration: 1.9, ease: [0.65, 0, 0.35, 1] }} className="preloader__bus">
-        <Vehicle kind="minibus" />
-      </motion.div>
-      <motion.div className="preloader__brand" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+    <motion.div className="preloader" exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}>
+      <motion.div className="preloader__logo" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: EASE }}>
         <Logo light />
       </motion.div>
-      <motion.div className="preloader__bar" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.8, ease: 'easeInOut' }} />
+      <div className="preloader__road">
+        <motion.div className="preloader__bus" initial={{ x: '-20%' }} animate={{ x: '520%' }} transition={{ duration: 1.8, ease: [0.65, 0, 0.35, 1] }}>
+          <Vehicle kind="van" />
+        </motion.div>
+      </div>
     </motion.div>
   )
 }
 
-/* ---------- Navegación ---------- */
-function Navbar() {
+/* ---------- Header: barra superior + navegación ---------- */
+function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40)
+    const on = () => setScrolled(window.scrollY > 60)
     on()
     window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
+    NAV.forEach((n) => {
+      const el = document.getElementById(n.id)
+      if (el) io.observe(el)
+    })
+    return () => {
+      window.removeEventListener('scroll', on)
+      io.disconnect()
+    }
   }, [])
   return (
-    <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
-      <motion.div className="nav__progress" style={{ scaleX: progress }} />
-      <div className="container nav__inner">
-        <Logo light={!scrolled} />
-        <nav className={`nav__links ${open ? 'is-open' : ''}`}>
-          {NAV.map((n) => (
-            <a key={n.id} href={`#${n.id}`} onClick={() => setOpen(false)}>
-              {n.label}
+    <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="topbar">
+        <div className="container topbar__inner">
+          <div className="topbar__info">
+            <a href={`tel:${tel}`}>
+              <Phone size={14} /> {CONTACT.phone}
             </a>
-          ))}
-          <a className="btn btn--primary nav__cta" href="#cotizar" onClick={() => setOpen(false)}>
-            Cotizar servicio
-          </a>
-        </nav>
-        <button className="nav__toggle" onClick={() => setOpen(!open)} aria-label="Abrir menú">
-          {open ? <X /> : <Menu />}
-        </button>
+            <a href={`mailto:${CONTACT.email}`}>
+              <Mail size={14} /> {CONTACT.email}
+            </a>
+            <span>
+              <Clock size={14} /> {CONTACT.hours}
+            </span>
+          </div>
+          <div className="topbar__social">
+            {SOCIAL.map((s) => (
+              <a key={s.name} href={s.href} aria-label={s.name}>
+                {s.name[0]}
+                {s.name === 'LinkedIn' ? 'n' : ''}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="nav">
+        <motion.div className="nav__progress" style={{ scaleX: progress }} />
+        <div className="container nav__inner">
+          <Logo />
+          <nav className={`nav__links ${open ? 'is-open' : ''}`}>
+            {NAV.map((n) => (
+              <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'is-active' : ''} onClick={() => setOpen(false)}>
+                {n.label}
+              </a>
+            ))}
+            <a className="btn btn--primary btn--sm nav__cta" href="#cotizar" onClick={() => setOpen(false)}>
+              Cotizar servicio <ArrowRight size={16} />
+            </a>
+          </nav>
+          <button className="nav__toggle" onClick={() => setOpen(!open)} aria-label="Menú">
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
     </header>
   )
 }
 
-/* ---------- Hero ---------- */
-const words = ['seguridad', 'puntualidad', 'confort', 'confianza']
+/* ---------- Hero slider (Ken Burns + texto por líneas) ---------- */
+const DURATION = 7000
 
-function Hero() {
+function HeroSlider({ ready }) {
   const [i, setI] = useState(0)
-  const { scrollY } = useScroll()
-  const busY = useTransform(scrollY, [0, 600], [0, 120])
-  const textY = useTransform(scrollY, [0, 600], [0, -80])
-  const fade = useTransform(scrollY, [0, 500], [1, 0])
+  const [paused, setPaused] = useState(false)
+  const next = useCallback(() => setI((v) => (v + 1) % SLIDES.length), [])
+  const prev = () => setI((v) => (v - 1 + SLIDES.length) % SLIDES.length)
   useEffect(() => {
-    const t = setInterval(() => setI((v) => (v + 1) % words.length), 2400)
-    return () => clearInterval(t)
-  }, [])
+    if (!ready || paused) return
+    const t = setTimeout(next, DURATION)
+    return () => clearTimeout(t)
+  }, [i, ready, paused, next])
 
+  // parallax con el mouse
+  const mx = useMotionValue(0)
+  const my = useMotionValue(0)
+  const px = useSpring(useTransform(mx, [-1, 1], [-18, 18]), { stiffness: 60, damping: 20 })
+  const py = useSpring(useTransform(my, [-1, 1], [-12, 12]), { stiffness: 60, damping: 20 })
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    mx.set(((e.clientX - r.left) / r.width) * 2 - 1)
+    my.set(((e.clientY - r.top) / r.height) * 2 - 1)
+  }
+  const { scrollY } = useScroll()
+  const contentY = useTransform(scrollY, [0, 700], [0, 160])
+  const contentO = useTransform(scrollY, [0, 500], [1, 0])
+
+  const s = SLIDES[i]
   return (
-    <section className="hero" id="inicio">
-      <div className="hero__stripes" aria-hidden="true">
-        <span /> <span /> <span />
-      </div>
-      <div className="hero__grid" aria-hidden="true" />
-      <div className="container hero__inner">
-        <motion.div className="hero__copy" style={{ y: textY, opacity: fade }}>
-          <motion.span className="pill" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-            <span className="dot" /> Transporte de personal · Operación 24/7
-          </motion.span>
-          <h1>
-            {'Movemos a tu equipo con'.split(' ').map((w, k) => (
-              <motion.span key={k} className="word" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + k * 0.08, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
-                {w}&nbsp;
-              </motion.span>
-            ))}
-            <span className="rotator">
-              <AnimatePresence mode="wait">
-                <motion.span key={words[i]} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.5 }}>
-                  {words[i]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}>
-            Soluciones de movilidad corporativa, minera e industrial con flota moderna, conductores certificados y monitoreo GPS en tiempo real.
-          </motion.p>
-          <motion.div className="hero__ctas" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05 }}>
-            <a href="#cotizar" className="btn btn--primary">
-              Solicitar cotización <ArrowRight size={18} />
-            </a>
-            <a href="#servicios" className="btn btn--ghost">
-              Ver servicios
-            </a>
-          </motion.div>
-        </motion.div>
-
-        <motion.div className="hero__visual" style={{ y: busY }}>
-          <motion.div className="hero__bus" initial={{ x: 400, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.4, duration: 1.4, ease: [0.22, 1, 0.36, 1] }}>
-            <div className="bob">
-              <Vehicle kind="bus" />
+    <section className="hero" id="inicio" onMouseMove={onMove} onMouseEnter={() => setPaused(false)}>
+      <AnimatePresence initial={false}>
+        <motion.div key={i} className="hero__bg" initial={{ clipPath: 'inset(0 0 0 100%)' }} animate={{ clipPath: 'inset(0 0 0 0%)' }} exit={{ opacity: 1 }} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}>
+          <motion.div className="hero__media" style={{ x: px, y: py }}>
+            <div className="kenburns">
+              <Photo src={s.img} alt={s.tag} scene={s.scene} vehicle={s.vehicle} />
             </div>
           </motion.div>
-          <div className="road" aria-hidden="true">
-            <div className="road__lines" />
-          </div>
-          <motion.div className="float-card float-card--a" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.3, type: 'spring' }}>
-            <span className="live" /> GPS en vivo
-            <small>120+ unidades monitoreadas</small>
-          </motion.div>
-          <motion.div className="float-card float-card--b" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.5, type: 'spring' }}>
-            <Check size={16} /> Llegada 06:58
-            <small>Ruta Norte · Turno A</small>
-          </motion.div>
+          <div className="hero__shade" />
         </motion.div>
+      </AnimatePresence>
+
+      <motion.div className="container hero__content" style={{ y: contentY, opacity: contentO }}>
+        <AnimatePresence mode="wait">
+          {ready && (
+            <motion.div key={i} className="hero__text" initial="hide" animate="show" exit="out">
+              <motion.span className="tag" variants={{ hide: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { delay: 0.3 } }, out: { opacity: 0, y: -10 } }}>
+                <span className="dot" /> {s.tag}
+              </motion.span>
+              <h1>
+                {s.title.map((line, k) => (
+                  <span className="line" key={k}>
+                    <motion.span variants={{ hide: { y: '110%' }, show: { y: 0, transition: { delay: 0.45 + k * 0.12, duration: 0.9, ease: EASE } }, out: { y: '-110%', transition: { duration: 0.4 } } }}>{line}</motion.span>
+                  </span>
+                ))}
+              </h1>
+              <motion.p variants={{ hide: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { delay: 0.8 } }, out: { opacity: 0 } }}>{s.text}</motion.p>
+              <motion.div className="hero__ctas" variants={{ hide: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { delay: 0.95 } }, out: { opacity: 0 } }}>
+                <a href="#cotizar" className="btn btn--primary">
+                  Solicitar cotización <ArrowRight size={18} />
+                </a>
+                <a href="#servicios" className="btn btn--glass">
+                  Ver servicios
+                </a>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+
+      <div className="hero__controls container">
+        <div className="hero__count">
+          <strong>0{i + 1}</strong> / 0{SLIDES.length}
+        </div>
+        <div className="hero__bars">
+          {SLIDES.map((sl, k) => (
+            <button key={k} onClick={() => setI(k)} aria-label={`Diapositiva ${k + 1}`} className={k === i ? 'is-active' : k < i ? 'is-done' : ''}>
+              <span style={{ animationDuration: `${DURATION}ms`, animationPlayState: paused ? 'paused' : 'running' }} />
+              <em>{sl.tag}</em>
+            </button>
+          ))}
+        </div>
+        <div className="hero__arrows">
+          <button onClick={prev} aria-label="Anterior">
+            <ArrowLeft size={20} />
+          </button>
+          <button onClick={next} aria-label="Siguiente">
+            <ArrowRight size={20} />
+          </button>
+        </div>
       </div>
-      <a href="#cotizar" className="scroll-hint" aria-label="Bajar">
-        <span />
-      </a>
     </section>
   )
 }
 
-/* ---------- Barra de cotización (estilo buscador de pasajes) ---------- */
+/* ---------- Cotizador ---------- */
 function QuoteBar() {
   const [f, setF] = useState({ origen: '', destino: '', fecha: '', pax: '', tipo: 'Personal corporativo' })
   const up = (k) => (e) => setF({ ...f, [k]: e.target.value })
@@ -150,15 +253,18 @@ function QuoteBar() {
     window.open(waLink(msg), '_blank', 'noopener')
   }
   return (
-    <div className="container" id="cotizar">
+    <div className="container quote-wrap" id="cotizar">
       <Reveal y={60}>
         <form className="quote" onSubmit={submit}>
-          <div className="quote__tabs">
-            {['Personal corporativo', 'Minero', 'Turnos industriales', 'Evento / viaje'].map((t) => (
-              <button type="button" key={t} className={f.tipo === t ? 'is-active' : ''} onClick={() => setF({ ...f, tipo: t })}>
-                <span>{t}</span>
-              </button>
-            ))}
+          <div className="quote__head">
+            <h3>Cotiza tu servicio</h3>
+            <div className="quote__tabs">
+              {['Personal corporativo', 'Minero', 'Turnos industriales', 'Evento / viaje'].map((t) => (
+                <button type="button" key={t} className={f.tipo === t ? 'is-active' : ''} onClick={() => setF({ ...f, tipo: t })}>
+                  {t}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="quote__fields">
             <label>
@@ -191,39 +297,151 @@ function QuoteBar() {
   )
 }
 
-function Stats() {
+/* ---------- Sectores / clientes ---------- */
+function Clients() {
+  const row = [...SECTORS, ...SECTORS]
   return (
-    <section className="stats container">
-      {STATS.map((s, k) => (
-        <Reveal key={s.label} delay={k * 0.1} className="stat">
-          <strong>
-            <Counter value={s.value} suffix={s.suffix} />
-          </strong>
-          <span>{s.label}</span>
-        </Reveal>
-      ))}
+    <section className="clients">
+      <div className="container clients__inner">
+        <h3>
+          Sectores que
+          <br />
+          <span>confían en nosotros</span>
+        </h3>
+        <div className="marquee">
+          <div className="marquee__track">
+            {row.map((s, k) => (
+              <span key={k} className="client-logo">
+                <ShieldCheck size={22} /> {s}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
 
+/* ---------- Nosotros ---------- */
+function About() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const imgY = useTransform(scrollYProgress, [0, 1], [60, -60])
+  const dotsY = useTransform(scrollYProgress, [0, 1], [-40, 60])
+  return (
+    <section className="section about" id="nosotros" ref={ref}>
+      <div className="container about__inner">
+        <div className="about__visual">
+          <motion.div className="deco-dots" style={{ y: dotsY }} />
+          <div className="deco-lines" />
+          <motion.div style={{ y: imgY }}>
+            <motion.div className="about__img" initial={{ clipPath: 'inset(0 100% 0 0 round 28px)' }} whileInView={{ clipPath: 'inset(0 0% 0 0 round 28px)' }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}>
+              <Photo src="/img/nosotros.jpg" alt="Flota de Corporación Delvis" scene="base" vehicle="bus" />
+            </motion.div>
+          </motion.div>
+          <a className="play" href={waLink('Hola, quiero conocer más sobre Corporación Delvis.')} target="_blank" rel="noopener noreferrer" aria-label="Conócenos">
+            <Play size={26} fill="currentColor" />
+          </a>
+          <motion.div className="about__badge" initial={{ scale: 0, rotate: -20 }} whileInView={{ scale: 1, rotate: 0 }} viewport={{ once: true }} transition={{ type: 'spring', delay: 0.6 }}>
+            <strong>
+              <Counter value={15} suffix="+" />
+            </strong>
+            <span>años en movimiento</span>
+          </motion.div>
+        </div>
+        <div className="about__copy">
+          <Reveal>
+            <span className="chip-title">Nosotros</span>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h2>
+              Más de 15 años <em>moviendo</em> a las <em>empresas</em> del Perú
+            </h2>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="lead">
+              <strong>Corporación Delvis</strong> es tu aliado en el transporte de personal. Planificamos rutas, asignamos la flota adecuada y supervisamos cada viaje para que tu equipo llegue <strong>seguro y a tiempo</strong>, cumpliendo la normativa vigente del <strong>MTC</strong>.
+            </p>
+          </Reveal>
+          <div className="about__feats">
+            <Reveal delay={0.24} className="feat">
+              <span>
+                <Satellite size={26} />
+              </span>
+              <p>
+                <strong>100% de la flota</strong> con GPS y monitoreo 24/7
+              </p>
+            </Reveal>
+            <Reveal delay={0.32} className="feat">
+              <span>
+                <ShieldCheck size={26} />
+              </span>
+              <p>
+                <strong>Conductores certificados</strong> y capacitación continua
+              </p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.4}>
+            <a href="#contacto" className="btn btn--dark">
+              Conversemos <ArrowRight size={18} />
+            </a>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Cifras ---------- */
+function Stats() {
+  return (
+    <section className="stats-band">
+      <div className="stats-band__road" aria-hidden="true">
+        <div className="road__lines" />
+      </div>
+      <div className="container stats">
+        {STATS.map((s, k) => (
+          <Reveal key={s.label} delay={k * 0.1} className="stat">
+            <strong>
+              <Counter value={s.value} suffix={s.suffix} />
+            </strong>
+            <span>{s.label}</span>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Servicios ---------- */
 function Services() {
   return (
-    <section className="section" id="servicios">
+    <section className="section section--soft" id="servicios">
       <div className="container">
-        <SectionTitle kicker="Nuestros servicios" title="Movilidad a la medida de tu operación" text="Desde rutas urbanas para oficinas hasta operaciones mineras en altura: planificamos, operamos y supervisamos el traslado de tu personal." />
+        <div className="head-row">
+          <SectionTitle kicker="Nuestros servicios" title="Movilidad a la medida de tu operación" />
+          <Reveal delay={0.2}>
+            <p className="head-row__text">Desde rutas urbanas para oficinas hasta operaciones mineras en altura: planificamos, operamos y supervisamos el traslado de tu personal.</p>
+          </Reveal>
+        </div>
         <div className="services">
           {SERVICES.map((s, k) => (
-            <Reveal key={s.title} delay={(k % 3) * 0.1}>
+            <Reveal key={s.title} delay={(k % 3) * 0.12}>
               <TiltCard className="service">
-                <div className="service__icon">
-                  <Icon name={s.icon} size={28} />
+                <div className="service__img">
+                  <Photo src={s.img} alt={s.title} scene={s.scene} vehicle={s.vehicle} />
+                  <span className="service__num">0{k + 1}</span>
                 </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <a href="#cotizar" className="service__link">
-                  Cotizar <ArrowRight size={16} />
-                </a>
-                <span className="service__num">0{k + 1}</span>
+                <div className="service__body">
+                  <div className="service__icon">
+                    <Icon name={s.icon} size={26} />
+                  </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <a href="#cotizar" className="service__link">
+                    Cotizar <ArrowRight size={16} />
+                  </a>
+                </div>
               </TiltCard>
             </Reveal>
           ))}
@@ -233,10 +451,12 @@ function Services() {
   )
 }
 
+/* ---------- Flota ---------- */
 function Fleet() {
   const [sel, setSel] = useState(FLEET[0])
   return (
     <section className="section section--dark" id="flota">
+      <div className="big-word" aria-hidden="true">FLOTA</div>
       <div className="container">
         <SectionTitle light kicker="Nuestra flota" title="Unidades modernas para cada necesidad" text="Toda la flota cuenta con GPS, revisión técnica vigente y mantenimiento preventivo programado." />
         <div className="fleet">
@@ -251,7 +471,7 @@ function Fleet() {
           <div className="fleet__stage">
             <div className="fleet__glow" />
             <AnimatePresence mode="wait">
-              <motion.div key={sel.key} className="fleet__vehicle" initial={{ x: -300, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 300, opacity: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+              <motion.div key={sel.key} className="fleet__vehicle" initial={{ x: -320, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 320, opacity: 0 }} transition={{ duration: 0.7, ease: EASE }}>
                 <Vehicle kind={sel.kind} />
               </motion.div>
             </AnimatePresence>
@@ -284,6 +504,7 @@ function Fleet() {
   )
 }
 
+/* ---------- Seguridad ---------- */
 function Safety() {
   return (
     <section className="section" id="seguridad">
@@ -318,7 +539,7 @@ function Safety() {
             <rect width="400" height="300" fill="url(#g)" />
             <path d="M0 210 L120 180 L200 220 L400 150" stroke="rgba(255,255,255,.12)" strokeWidth="10" fill="none" />
             <path d="M150 0 L170 120 L140 300" stroke="rgba(255,255,255,.12)" strokeWidth="8" fill="none" />
-            <motion.path id="ruta" d="M30 260 C 90 240, 110 160, 170 150 S 260 90, 360 50" stroke="#ff6b00" strokeWidth="4" fill="none" strokeLinecap="round" strokeDasharray="1" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, ease: 'easeInOut' }} />
+            <motion.path d="M30 260 C 90 240, 110 160, 170 150 S 260 90, 360 50" stroke="#ff6b00" strokeWidth="4" fill="none" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, ease: 'easeInOut' }} />
             <circle cx="30" cy="260" r="7" fill="#ffc400" />
             <circle cx="360" cy="50" r="9" fill="#22c55e" />
             <circle cx="360" cy="50" r="9" fill="none" stroke="#22c55e" className="ping" />
@@ -346,15 +567,25 @@ function Safety() {
   )
 }
 
+/* ---------- Proceso (línea que se dibuja con el scroll) ---------- */
 function Process() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] })
+  const w = useSpring(scrollYProgress, { stiffness: 80, damping: 20 })
+  const busLeft = useTransform(w, (v) => `${v * 100}%`)
   return (
-    <section className="section section--soft" id="proceso">
+    <section className="section section--soft" id="proceso" ref={ref}>
       <div className="container">
         <SectionTitle center kicker="Cómo trabajamos" title="De la solicitud a la ruta en marcha" />
         <div className="steps">
-          <motion.div className="steps__line" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease: 'easeInOut' }} />
+          <div className="steps__track">
+            <motion.div className="steps__line" style={{ scaleX: w }} />
+            <motion.div className="steps__bus" style={{ left: busLeft }}>
+              <Vehicle kind="van" />
+            </motion.div>
+          </div>
           {STEPS.map((s, k) => (
-            <Reveal key={s.n} delay={0.2 + k * 0.2} className="step">
+            <Reveal key={s.n} delay={0.15 + k * 0.15} className="step">
               <span className="step__n">{s.n}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
@@ -366,24 +597,58 @@ function Process() {
   )
 }
 
-function Sectors() {
-  const row = [...SECTORS, ...SECTORS]
+/* ---------- Testimonios ---------- */
+function Testimonials() {
+  const [i, setI] = useState(0)
+  const [dir, setDir] = useState(1)
+  const go = (d) => {
+    setDir(d)
+    setI((v) => (v + d + TESTIMONIALS.length) % TESTIMONIALS.length)
+  }
+  useEffect(() => {
+    const t = setTimeout(() => go(1), 6000)
+    return () => clearTimeout(t)
+  }, [i])
+  const t = TESTIMONIALS[i]
   return (
-    <section className="sectors" aria-label="Sectores que atendemos">
-      <p>Sectores que confían en nuestra movilidad</p>
-      <div className="marquee">
-        <div className="marquee__track">
-          {row.map((s, k) => (
-            <span key={k}>
-              {s} <i>✦</i>
+    <section className="section testimonials">
+      <div className="container testimonials__inner">
+        <div>
+          <SectionTitle kicker="Testimonios" title="Lo que dicen las empresas que movemos" />
+          <Reveal className="testimonials__nav">
+            <button onClick={() => go(-1)} aria-label="Anterior">
+              <ArrowLeft size={20} />
+            </button>
+            <button onClick={() => go(1)} aria-label="Siguiente">
+              <ArrowRight size={20} />
+            </button>
+            <span>
+              0{i + 1} / 0{TESTIMONIALS.length}
             </span>
-          ))}
+          </Reveal>
+        </div>
+        <div className="testimonial-stage">
+          <div className="testimonial-back" />
+          <AnimatePresence mode="wait" custom={dir}>
+            <motion.figure key={i} className="testimonial" custom={dir} initial={{ opacity: 0, x: dir * 80, rotate: dir * 3 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -dir * 80, rotate: -dir * 3 }} transition={{ duration: 0.55, ease: EASE }}>
+              <Quote className="testimonial__q" size={44} />
+              <blockquote>{t.quote}</blockquote>
+              <figcaption>
+                <span className="avatar">{t.company.split(' ').pop()[0]}</span>
+                <span>
+                  <strong>{t.role}</strong>
+                  <small>{t.company}</small>
+                </span>
+              </figcaption>
+            </motion.figure>
+          </AnimatePresence>
         </div>
       </div>
     </section>
   )
 }
 
+/* ---------- Cobertura ---------- */
 function Coverage() {
   return (
     <section className="section" id="cobertura">
@@ -416,22 +681,23 @@ function Coverage() {
   )
 }
 
+/* ---------- CTA ---------- */
 function CTA() {
   return (
     <section className="cta">
       <div className="cta__bus" aria-hidden="true">
-        <Vehicle kind="van" />
+        <Vehicle kind="bus" />
       </div>
       <div className="container cta__inner">
         <Reveal>
-          <h2>¿Listo para mejorar la movilidad de tu personal?</h2>
-          <p>Recibe una propuesta en menos de 24 horas.</p>
+          <h2>¿Buscas el mejor transporte para tu personal?</h2>
+          <p>Te enviamos una propuesta a medida en menos de 24 horas.</p>
         </Reveal>
         <Reveal delay={0.15} className="cta__btns">
-          <a className="btn btn--dark" href={waLink('Hola, quiero una cotización de transporte de personal.')} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--light" href={waLink('Hola, quiero una cotización de transporte de personal.')} target="_blank" rel="noopener noreferrer">
             <MessageCircle size={18} /> Escríbenos por WhatsApp
           </a>
-          <a className="btn btn--outline" href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>
+          <a className="btn btn--outline-light" href={`tel:${tel}`}>
             <Phone size={18} /> {CONTACT.phone}
           </a>
         </Reveal>
@@ -440,6 +706,7 @@ function CTA() {
   )
 }
 
+/* ---------- Contacto ---------- */
 function Contact() {
   const [sent, setSent] = useState(false)
   const submit = (e) => {
@@ -455,31 +722,46 @@ function Contact() {
         <div>
           <SectionTitle kicker="Contacto" title="Conversemos sobre tu operación" text="Déjanos tus datos y un asesor comercial se comunicará contigo." />
           <Reveal className="contact__info">
-            <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>
-              <Phone size={20} /> {CONTACT.phone}
+            <a href={`tel:${tel}`}>
+              <span>
+                <Phone size={20} />
+              </span>
+              <div>
+                <small>Llámanos</small>
+                {CONTACT.phone}
+              </div>
             </a>
             <a href={`mailto:${CONTACT.email}`}>
-              <Mail size={20} /> {CONTACT.email}
+              <span>
+                <Mail size={20} />
+              </span>
+              <div>
+                <small>Escríbenos</small>
+                {CONTACT.email}
+              </div>
             </a>
-            <span>
-              <MapPin size={20} /> {CONTACT.address}
-            </span>
-            <span>
-              <Clock size={20} /> {CONTACT.hours}
-            </span>
+            <div>
+              <span>
+                <MapPin size={20} />
+              </span>
+              <div>
+                <small>Oficina</small>
+                {CONTACT.address}
+              </div>
+            </div>
           </Reveal>
         </div>
         <Reveal x={40} y={0}>
           <form className="form" onSubmit={submit}>
             <div className="form__row">
-              <input name="nombre" required placeholder="Nombre y apellido" />
-              <input name="empresa" required placeholder="Empresa" />
+              <Field name="nombre" label="Nombre y apellido" />
+              <Field name="empresa" label="Empresa" />
             </div>
             <div className="form__row">
-              <input name="telefono" required placeholder="Teléfono" />
-              <input name="correo" type="email" required placeholder="Correo corporativo" />
+              <Field name="telefono" label="Teléfono" />
+              <Field name="correo" type="email" label="Correo corporativo" />
             </div>
-            <textarea name="mensaje" rows="4" placeholder="Cuéntanos: número de colaboradores, horarios, sedes…" />
+            <Field name="mensaje" label="Cuéntanos: colaboradores, horarios, sedes…" textarea />
             <button className="btn btn--primary" type="submit">
               {sent ? 'Abriendo tu correo…' : 'Enviar solicitud'} <Send size={18} />
             </button>
@@ -490,68 +772,123 @@ function Contact() {
   )
 }
 
+function Field({ name, label, type = 'text', textarea }) {
+  const El = textarea ? 'textarea' : 'input'
+  return (
+    <label className="field">
+      <El name={name} type={textarea ? undefined : type} required={!textarea} placeholder=" " rows={textarea ? 4 : undefined} />
+      <span>{label}</span>
+    </label>
+  )
+}
+
+/* ---------- Footer ---------- */
 function Footer() {
   return (
     <footer className="footer">
+      <div className="footer__wave" aria-hidden="true" />
       <div className="container footer__inner">
         <div>
           <Logo light />
           <p>Transporte de personal corporativo, minero e industrial con seguridad y puntualidad.</p>
+          <div className="footer__social">
+            {SOCIAL.map((s) => (
+              <a key={s.name} href={s.href} aria-label={s.name}>
+                {s.name[0]}
+              </a>
+            ))}
+          </div>
         </div>
         <div>
           <h5>Empresa</h5>
-          {NAV.slice(0, 4).map((n) => (
+          {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`}>
               {n.label}
             </a>
           ))}
         </div>
         <div>
-          <h5>Servicios</h5>
-          {SERVICES.slice(0, 4).map((s) => (
-            <a key={s.title} href="#servicios">
-              {s.title}
-            </a>
-          ))}
+          <h5>Atención al cliente</h5>
+          <a href={`tel:${tel}`}>
+            <Phone size={15} /> {CONTACT.phone}
+          </a>
+          <a href={`mailto:${CONTACT.email}`}>
+            <Mail size={15} /> {CONTACT.email}
+          </a>
+          <span>
+            <MapPin size={15} /> {CONTACT.address}
+          </span>
         </div>
         <div>
-          <h5>Contacto</h5>
-          <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          <span>{CONTACT.address}</span>
+          <h5>Cumplimos con</h5>
+          <div className="footer__badges">
+            {COMPLIANCE.map((c) => (
+              <span key={c}>{c}</span>
+            ))}
+          </div>
+          <a className="book" href="#contacto">
+            📖 Libro de reclamaciones
+          </a>
         </div>
       </div>
       <div className="container footer__bottom">
-        <span>© {YEAR} Corporación Delvis. Todos los derechos reservados.</span>
-        <a href="#contacto">Libro de reclamaciones</a>
+        <span>© {YEAR} Corporación Delvis S.A.C. Todos los derechos reservados.</span>
+        <span>Políticas de privacidad · Términos y condiciones</span>
       </div>
     </footer>
   )
 }
 
+/* ---------- Asistente flotante ---------- */
+function ChatBubble() {
+  const [show, setShow] = useState(true)
+  return (
+    <div className="chat">
+      <AnimatePresence>
+        {show && (
+          <motion.div className="chat__bubble" initial={{ opacity: 0, x: 20, scale: 0.8 }} animate={{ opacity: 1, x: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ delay: 3, type: 'spring' }}>
+            <button onClick={() => setShow(false)} aria-label="Cerrar">
+              <X size={12} />
+            </button>
+            <a href={waLink('Hola, tengo una consulta.')} target="_blank" rel="noopener noreferrer">
+              ¿Tienes una consulta?
+              <small>Respondemos al instante</small>
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <motion.a className="chat__btn" href={waLink('Hola Corporación Delvis, necesito información.')} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 2.4, type: 'spring' }} whileHover={{ scale: 1.08 }}>
+        <MessageCircle size={28} />
+      </motion.a>
+    </div>
+  )
+}
+
 export default function App() {
   const [loading, setLoading] = useState(true)
+  useSmoothScroll()
   return (
     <>
       <AnimatePresence>{loading && <Preloader onDone={() => setLoading(false)} />}</AnimatePresence>
-      <Navbar />
+      <Cursor />
+      <Header />
       <main>
-        <Hero />
+        <HeroSlider ready={!loading} />
         <QuoteBar />
+        <Clients />
+        <About />
         <Stats />
         <Services />
         <Fleet />
         <Safety />
-        <Sectors />
         <Process />
+        <Testimonials />
         <Coverage />
         <CTA />
         <Contact />
       </main>
       <Footer />
-      <motion.a className="wa-float" href={waLink('Hola Corporación Delvis, necesito información.')} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 2.5, type: 'spring' }} whileHover={{ scale: 1.1 }}>
-        <MessageCircle size={28} />
-      </motion.a>
+      <ChatBubble />
     </>
   )
 }

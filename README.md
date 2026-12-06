@@ -23,3 +23,14 @@ Todos los textos, cifras, teléfono, WhatsApp, correo, flota, servicios y ciudad
 Preloader animado · Hero con bus animado y palabras rotativas · Cotizador (envía a WhatsApp) ·
 Contadores · Servicios (tarjetas 3D) · Flota con pestañas · Seguridad con mapa GPS animado ·
 Sectores (marquesina) · Proceso · Cobertura · CTA · Formulario de contacto · Botón flotante de WhatsApp.
+
+## Fotos
+
+Coloca fotos reales (JPG, horizontales, ~1600 px de ancho) en `web/public/img/` con estos nombres.
+Mientras no existan, se muestra una escena ilustrada animada en su lugar.
+
+| Archivo | Dónde aparece |
+|---|---|
+| `hero-1.jpg`, `hero-2.jpg`, `hero-3.jpg` | Slider principal (corporativo, minería, turnos) |
+| `nosotros.jpg` | Sección Nosotros |
+| `servicio-corporativo.jpg`, `servicio-minero.jpg`, `servicio-industrial.jpg`, `servicio-aeropuerto.jpg`, `servicio-eventos.jpg`, `servicio-rutas.jpg` | Tarjetas de servicios |

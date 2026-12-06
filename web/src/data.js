@@ -8,10 +8,10 @@ export const CONTACT = {
 }
 
 export const NAV = [
+  { id: 'nosotros', label: 'Nosotros' },
   { id: 'servicios', label: 'Servicios' },
   { id: 'flota', label: 'Flota' },
   { id: 'seguridad', label: 'Seguridad' },
-  { id: 'proceso', label: 'Cómo trabajamos' },
   { id: 'cobertura', label: 'Cobertura' },
   { id: 'contacto', label: 'Contacto' },
 ]
@@ -26,31 +26,37 @@ export const STATS = [
 export const SERVICES = [
   {
     icon: 'Building2',
+    img: '/img/servicio-corporativo.jpg', scene: 'ciudad', vehicle: 'minibus',
     title: 'Personal corporativo',
     text: 'Rutas fijas casa–oficina con paraderos optimizados, horarios puntuales y unidades confortables.',
   },
   {
     icon: 'Mountain',
+    img: '/img/servicio-minero.jpg', scene: 'mina', vehicle: 'pickup',
     title: 'Transporte minero',
     text: 'Unidades 4x4 y buses preparados para altura, conductores con experiencia en vías de montaña.',
   },
   {
     icon: 'Factory',
+    img: '/img/servicio-industrial.jpg', scene: 'base', vehicle: 'bus',
     title: 'Industrial por turnos',
     text: 'Cobertura de turnos rotativos 24/7 para plantas, almacenes y parques industriales.',
   },
   {
     icon: 'Plane',
+    img: '/img/servicio-aeropuerto.jpg', scene: 'ciudad', vehicle: 'van',
     title: 'Traslados aeropuerto',
     text: 'Recojo y traslado de ejecutivos y delegaciones con seguimiento de vuelos en tiempo real.',
   },
   {
     icon: 'PartyPopper',
+    img: '/img/servicio-eventos.jpg', scene: 'costa', vehicle: 'bus',
     title: 'Eventos y turismo',
     text: 'Movilidad para congresos, team buildings, viajes corporativos y excursiones.',
   },
   {
     icon: 'Route',
+    img: '/img/servicio-rutas.jpg', scene: 'costa', vehicle: 'van',
     title: 'Rutas a medida',
     text: 'Diseñamos la ruta según la ubicación de tu personal y la reajustamos cuando tu operación crece.',
   },
@@ -124,3 +130,48 @@ export const CITIES = [
   { name: 'Junín', x: 40, y: 54 },
   { name: 'Cajamarca', x: 20, y: 30 },
 ]
+
+// Slider principal. Coloca las fotos reales en web/public/img/ con estos nombres.
+export const SLIDES = [
+  {
+    img: '/img/hero-1.jpg',
+    scene: 'costa',
+    vehicle: 'bus',
+    tag: 'Transporte de personal',
+    title: ['Movemos a tu equipo', 'con seguridad y puntualidad'],
+    text: 'Rutas corporativas diseñadas a la medida, flota moderna y monitoreo GPS las 24 horas.',
+  },
+  {
+    img: '/img/hero-2.jpg',
+    scene: 'mina',
+    vehicle: 'pickup',
+    tag: 'Operaciones mineras',
+    title: ['Experiencia en altura', 'y vías de montaña'],
+    text: 'Camionetas 4x4 y buses equipados para mina, con conductores capacitados para cada operación.',
+  },
+  {
+    img: '/img/hero-3.jpg',
+    scene: 'ciudad',
+    vehicle: 'minibus',
+    tag: 'Turnos 24/7',
+    title: ['Tu operación no se detiene,', 'nosotros tampoco'],
+    text: 'Cobertura de turnos rotativos día y noche para plantas, almacenes y centros de distribución.',
+  },
+]
+
+// Ejemplos: reemplazar por testimonios reales de clientes.
+export const TESTIMONIALS = [
+  { quote: 'Desde que trabajamos con Delvis la puntualidad de ingreso de nuestro personal mejoró notablemente. El reporte mensual nos da control total.', role: 'Jefe de Recursos Humanos', company: 'Empresa del sector retail' },
+  { quote: 'Sus conductores conocen las vías de montaña y las unidades llegan en óptimas condiciones. Para nosotros la seguridad es lo primero.', role: 'Superintendente de Operaciones', company: 'Empresa minera' },
+  { quote: 'Cubren nuestros tres turnos sin fallar. Cuando hubo un imprevisto, enviaron una unidad de respaldo en minutos.', role: 'Gerente de Planta', company: 'Empresa de manufactura' },
+]
+
+export const SOCIAL = [
+  { name: 'Facebook', href: '#' },
+  { name: 'Instagram', href: '#' },
+  { name: 'TikTok', href: '#' },
+  { name: 'LinkedIn', href: '#' },
+]
+
+// Confirmar con la empresa antes de publicar.
+export const COMPLIANCE = ['MTC', 'SUTRAN', 'SOAT', 'SCTR']
