@@ -631,48 +631,35 @@ img, svg { display: block; max-width: 100%; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 
-/* ================= V3 · PALETA AZUL + ÍCONOS 3D + EFECTOS ================= */
-.i3d { display: block; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(6,22,52,.28)); transition: transform .6s cubic-bezier(.34,1.56,.64,1), filter .4s; user-select: none; pointer-events: none; }
+/* ================= V3 · PALETA AZUL + ÍCONOS DE LÍNEA + EFECTOS ================= */
+.ico { display: block; flex: none; transition: color .35s, transform .45s cubic-bezier(.22,1,.36,1); }
 
-/* baldosas tipo vidrio para los íconos */
+/* contenedores de íconos: minimalistas, borde fino */
 .service__icon, .safety__icon, .svc__icon, .feat > span, .contact__info span {
-  background: linear-gradient(145deg, #ffffff 0%, #e6efff 60%, #cfe0ff 100%) !important;
-  border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 14px 30px -14px rgba(29,78,216,.55), inset 0 -4px 10px rgba(47,107,255,.12), inset 0 2px 0 #fff !important;
-  color: var(--accent);
+  background: #fff !important; color: var(--accent) !important;
+  border: 1px solid var(--line); box-shadow: 0 10px 24px -16px rgba(10,33,82,.45) !important;
+  transition: background .35s, color .35s, border-color .35s, transform .45s cubic-bezier(.22,1,.36,1);
 }
-.service__icon { width: 76px; height: 76px; margin-top: -38px; border-radius: 22px; }
-.service__icon .i3d { width: 48px; height: 48px; }
-.service:hover .service__icon { background: linear-gradient(145deg,#fff,#dbe8ff) !important; }
-.service:hover .service__icon .i3d, .safety__item:hover .safety__icon .i3d, .feat:hover .i3d, .contact__info a:hover .i3d, .svc:hover .i3d { transform: translateY(-6px) rotate(-8deg) scale(1.12); filter: drop-shadow(0 16px 14px rgba(6,22,52,.35)); }
-.safety__icon { width: 58px; height: 58px; border-radius: 18px; }
-.safety__icon .i3d { width: 36px; height: 36px; }
-.svc__icon { width: 54px; height: 54px; }
-.svc__icon .i3d { width: 34px; height: 34px; }
-.svc.is-active .svc__icon { background: linear-gradient(145deg,#fff,#bcd3ff) !important; box-shadow: 0 0 0 3px var(--accent), 0 14px 30px -12px rgba(47,107,255,.8) !important; }
-.feat > span { width: 64px; height: 64px; border-radius: 20px; }
-.contact__info span { width: 56px !important; height: 56px !important; border-radius: 18px !important; display: grid; place-items: center; }
-.quote__tabs .i3d { width: 20px; height: 20px; filter: none; }
-.booking .i3d { filter: drop-shadow(0 4px 6px rgba(6,22,52,.25)); }
+.service__icon { width: 64px; height: 64px; margin-top: -32px; border-radius: 16px; }
+.service:hover .service__icon { background: var(--accent) !important; color: #fff !important; border-color: var(--accent); transform: translateZ(40px) translateY(-4px); }
+.safety__icon { width: 50px; height: 50px; border-radius: 14px; }
+.safety__item:hover .safety__icon, .feat:hover > span, .contact__info a:hover span { background: var(--accent) !important; color: #fff !important; border-color: var(--accent); }
+.svc__icon { width: 48px; height: 48px; }
+.svc.is-active .svc__icon { background: var(--accent) !important; color: #fff !important; border-color: var(--accent); }
+.feat > span { width: 58px; height: 58px; border-radius: 16px; }
+.contact__info span { width: 52px !important; height: 52px !important; border-radius: 14px !important; display: grid; place-items: center; }
+.quote__tabs .ico { display: inline-block; vertical-align: -3px; }
 
 /* cifras */
-.stat__icon { margin: 0 auto .6rem; animation: bob3d 4s ease-in-out infinite; }
-.stat:nth-child(2) .stat__icon { animation-delay: .6s } .stat:nth-child(3) .stat__icon { animation-delay: 1.2s } .stat:nth-child(4) .stat__icon { animation-delay: 1.8s }
-@keyframes bob3d { 0%,100% { transform: translateY(0) rotate(-3deg) } 50% { transform: translateY(-10px) rotate(3deg) } }
-
-/* proceso */
-.step__icon { margin: -.6rem auto .8rem; }
-.step:hover .step__icon { transform: translateY(-8px) scale(1.15) rotate(-6deg); }
+.stat__icon { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto .8rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); color: var(--accent-3); background: rgba(255,255,255,.05); }
 
 /* flota */
-.fleet__tabs button { position: relative; padding-right: 4.2rem; }
-.fleet__ic { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); }
-.fleet__tabs button:hover .fleet__ic, .fleet__tabs button.is-active .fleet__ic { transform: translateY(-50%) scale(1.2) rotate(-6deg); }
+.fleet__tabs button { position: relative; padding-right: 4rem; }
+.fleet__ic { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); opacity: .75; }
+.fleet__tabs button.is-active .fleet__ic { opacity: 1; }
 
 /* hero glass */
-.glass--a .glass__ic { float: left; margin: 0 .55rem 0 0; }
-.booking__main, .ticket { outline: 1px solid rgba(255,255,255,.35); outline-offset: -1px; }
-.glass--b > .i3d { flex: none; }
+.glass__check { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); flex: none; }
 
 /* aurora */
 .reserve, .stats-band, .cta, #flota { position: relative; isolation: isolate; overflow: hidden; }
@@ -683,17 +670,6 @@ img, svg { display: block; max-width: 100%; }
 .aurora i:nth-child(3) { background: #7c3aed; left: 30%; bottom: -35%; animation-duration: 26s; animation-delay: -12s; opacity: .28; }
 @keyframes aurora { 0% { transform: translate(0,0) scale(1) } 50% { transform: translate(8%, 10%) scale(1.2) } 100% { transform: translate(-6%, -4%) scale(.9) } }
 
-/* íconos 3D flotantes en Reservas */
-.floaters { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.reserve > .container { position: relative; z-index: 1; }
-.floater { position: absolute; opacity: .9; animation: floaty 9s ease-in-out infinite; filter: drop-shadow(0 20px 20px rgba(0,0,0,.4)); }
-.floater--0 { left: 4%; top: 12%; }
-.floater--1 { right: 6%; top: 9%; animation-delay: -2s; }
-.floater--2 { left: 7%; bottom: 14%; animation-delay: -4s; }
-.floater--3 { right: 4%; bottom: 22%; animation-delay: -1s; }
-.floater--4 { left: 47%; top: 4%; animation-delay: -5s; opacity: .55; }
-.floater--5 { right: 20%; bottom: 4%; animation-delay: -3s; opacity: .6; }
-@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-6deg) } 50% { transform: translateY(-22px) rotate(6deg) } }
 
 /* spotlight que sigue al cursor en secciones oscuras */
 .section--dark::after, .reserve::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(500px circle at var(--cx, -999px) var(--cy, -999px), rgba(91,140,255,.16), transparent 60%); }
@@ -710,8 +686,87 @@ img, svg { display: block; max-width: 100%; }
 @keyframes spinAng { to { --ang: 360deg } }
 
 @media (max-width: 760px) {
-  .floater { width: 44px !important; height: 44px !important; opacity: .35; }
-  .floater--4, .floater--5 { display: none; }
   .aurora i { filter: blur(60px); }
 }
-@media (prefers-reduced-motion: reduce) { .aurora i, .floater, .stat__icon, .booking::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .aurora i, .booking::before { animation: none; } }
+
+/* ================= V4 · HERO Y DESTINOS ================= */
+/* estelas de luz tipo carretera de noche */
+.hero__trails { position: absolute; left: 0; right: 0; bottom: 18%; height: 30%; z-index: 1; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
+.hero__trails i { position: absolute; left: -40%; height: 2px; width: 38%; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(34,211,238,.9), #fff); filter: drop-shadow(0 0 6px rgba(34,211,238,.9)); animation: trail 3.8s cubic-bezier(.55,0,.45,1) infinite; opacity: 0; }
+.hero__trails i:nth-child(1) { top: 20%; animation-delay: .2s; }
+.hero__trails i:nth-child(2) { top: 38%; animation-delay: 1.4s; width: 26%; background: linear-gradient(90deg, transparent, rgba(91,140,255,.9), #fff); }
+.hero__trails i:nth-child(3) { top: 55%; animation-delay: 2.3s; }
+.hero__trails i:nth-child(4) { top: 70%; animation-delay: .9s; width: 20%; }
+.hero__trails i:nth-child(5) { top: 84%; animation-delay: 3s; background: linear-gradient(90deg, transparent, rgba(91,140,255,.9), #fff); }
+.hero__trails i:nth-child(6) { top: 30%; animation-delay: 2.8s; width: 14%; height: 1px; }
+.hero__trails i:nth-child(7) { top: 62%; animation-delay: 1.9s; width: 30%; height: 1px; }
+@keyframes trail { 0% { transform: translateX(0); opacity: 0 } 10% { opacity: 1 } 80% { opacity: .9 } 100% { transform: translateX(400%); opacity: 0 } }
+
+/* ruta animada */
+.hero__route { position: absolute; z-index: 1; right: 2%; top: 16%; width: min(54vw, 860px); height: auto; pointer-events: none; opacity: .9; }
+.hero__pulse { fill: rgba(34,211,238,.25); stroke: rgba(34,211,238,.6); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite; }
+@keyframes pulse { 0% { transform: scale(.4); opacity: 1 } 100% { transform: scale(2.4); opacity: 0 } }
+.hero__stop { fill: #fff; font: 700 15px 'Plus Jakarta Sans', sans-serif; paint-order: stroke; stroke: rgba(6,22,52,.7); stroke-width: 4px; }
+.hero__floats { z-index: 2; }
+
+/* brillo que recorre la última línea del titular */
+.hero h1 .line:last-child > span { background-size: 200% 100%; animation: shimmer 5s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0 } }
+
+/* chips de confianza */
+.hero__trust { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 1.8rem; padding: 0; }
+.hero__trust li { display: inline-flex; align-items: center; gap: .45rem; font-size: .88rem; font-weight: 600; color: rgba(255,255,255,.85); }
+.hero__trust svg { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: rgba(34,211,238,.18); color: var(--accent-3); }
+
+/* contador que rueda */
+.hero__num { display: inline-flex; overflow: hidden; height: 1.6rem; line-height: 1.6rem; vertical-align: bottom; }
+.hero__num strong { display: block; }
+
+/* indicador de scroll */
+.hero__scroll { position: absolute; z-index: 3; right: 2.2rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: .8rem; color: rgba(255,255,255,.7); text-decoration: none; }
+.hero__scroll span { width: 1px; height: 70px; background: rgba(255,255,255,.2); position: relative; overflow: hidden; }
+.hero__scroll span::after { content: ''; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: var(--accent-3); animation: scrollLine 2s cubic-bezier(.65,0,.35,1) infinite; }
+.hero__scroll em { font-style: normal; font-size: .7rem; letter-spacing: .25em; text-transform: uppercase; writing-mode: vertical-rl; }
+@keyframes scrollLine { to { top: 100% } }
+
+/* filtros de destinos */
+.dest-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: -1rem 0 2rem; padding: .35rem; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; width: fit-content; }
+.dest-filters button { position: relative; border: 0; background: none; cursor: pointer; padding: .6rem 1.1rem; border-radius: 999px; font: inherit; font-weight: 700; font-size: .9rem; color: var(--navy); display: inline-flex; gap: .45rem; align-items: center; transition: color .3s; }
+.dest-filters button > span, .dest-filters button > small { position: relative; z-index: 1; }
+.dest-filters button small { font-size: .72rem; min-width: 1.4rem; height: 1.4rem; display: grid; place-items: center; border-radius: 999px; background: rgba(47,107,255,.12); color: var(--accent); transition: background .3s, color .3s; }
+.dest-filters button.is-active { color: #fff; }
+.dest-filters button.is-active small { background: rgba(255,255,255,.22); color: #fff; }
+.dest-filters__pill { position: absolute; inset: 0; border-radius: 999px; background: var(--navy); box-shadow: 0 10px 22px -10px rgba(6,22,52,.7); }
+
+/* mini-ruta en cada destino */
+.dest { will-change: clip-path; }
+.dest__img { transform-origin: center; }
+.dest__route { position: absolute; z-index: 3; top: 1rem; right: 1rem; display: flex; align-items: center; gap: .5rem; padding: .4rem .7rem; border-radius: 999px; background: rgba(6,22,52,.55); backdrop-filter: blur(8px); font-size: .72rem; font-weight: 700; opacity: 0; transform: translateY(-8px); transition: opacity .4s, transform .5s cubic-bezier(.22,1,.36,1); }
+.dest__route i { position: relative; width: 60px; height: 2px; background: rgba(255,255,255,.25); border-radius: 2px; }
+.dest__route i::before { content: ''; position: absolute; inset: 0; background: var(--accent-3); transform-origin: left; transform: scaleX(0); transition: transform 1.1s cubic-bezier(.65,0,.35,1) .15s; }
+.dest__route b { position: absolute; top: 50%; left: 0; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px var(--accent-3); transition: left 1.1s cubic-bezier(.65,0,.35,1) .15s; }
+.dest button:hover .dest__route, .dest button:focus-visible .dest__route { opacity: 1; transform: none; }
+.dest button:hover .dest__route i::before, .dest button:focus-visible .dest__route i::before { transform: scaleX(1); }
+.dest button:hover .dest__route b, .dest button:focus-visible .dest__route b { left: calc(100% - 8px); }
+.dest button::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: 24px; box-shadow: inset 0 0 0 0 var(--accent-3); transition: box-shadow .4s; pointer-events: none; }
+.dest button:hover::after { box-shadow: inset 0 0 0 2px rgba(34,211,238,.8); }
+
+@media (max-width: 980px) { .hero__route { opacity: .45; width: 90vw; right: -10%; top: 30%; } .hero__scroll { display: none; } }
+@media (max-width: 760px) {
+  .hero__route .hero__stop { display: none; }
+  .hero__trust { gap: .4rem 1rem; }
+  .dest-filters { width: 100%; border-radius: 18px; }
+  .dest-filters button { flex: 1 0 auto; justify-content: center; }
+  .dest__route { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero__trails, .hero__pulse, .hero__scroll span::after { animation: none; display: none; } .hero h1 .line:last-child > span { animation: none; } }
+
+/* ajustes V4 */
+.dest-filters button { transition: color .3s, background .35s, box-shadow .35s; }
+.dest-filters button.is-active { background: var(--navy); box-shadow: 0 10px 22px -10px rgba(6,22,52,.7); }
+.dest__meta span span { background: none; padding: 0; backdrop-filter: none; border-radius: 0; font-size: inherit; }
+.hero__trails { left: 45%; }
+.glass--b { top: 22%; right: 0; }
+.hero__route { top: 12%; }
+@media (max-width: 760px) { .hero__trust, .hero__trails { display: none; } }

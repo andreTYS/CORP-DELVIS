@@ -1,15 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { SplitText } from './fx.jsx'
-// Íconos 3D (Microsoft Fluent Emoji, licencia MIT) en public/icons/*.webp
-const ALIAS = {
-  Building2: 'office', Mountain: 'mountain', Factory: 'factory', Plane: 'airplane', PartyPopper: 'party', Route: 'motorway',
-  Satellite: 'satellite', Gauge: 'stopwatch', BadgeCheck: 'medal', Wrench: 'wrench', ShieldCheck: 'shield', Moon: 'moon',
+import {
+  Buildings, Mountains, Factory, AirplaneTilt, CalendarCheck, Path, GpsFix, Gauge, SealCheck, Wrench, ShieldCheck, Moon, Phone, EnvelopeSimple, MapPin, Medal, Bus, UsersThree, Clock, ClipboardText, MapTrifold, ChartLineUp, Van, Jeep, CalendarBlank, ChatCircleDots, DeviceMobile, Circle,
+} from '@phosphor-icons/react'
+
+// Íconos de línea (Phosphor Icons, MIT): minimalistas y coherentes en todo el sitio.
+const ICONS = {
+  Building2: Buildings, Mountain: Mountains, Factory, Plane: AirplaneTilt, PartyPopper: CalendarCheck, Route: Path,
+  Satellite: GpsFix, Gauge, BadgeCheck: SealCheck, Wrench, ShieldCheck, Moon,
+  satellite: GpsFix, shield: ShieldCheck, phone: Phone, email: EnvelopeSimple, pin: MapPin, alarm: Clock, medal: Medal,
+  bus: Bus, minibus: Bus, car: Van, van: Van, pickup: Jeep, worker: UsersThree, clipboard: ClipboardText, map: MapTrifold,
+  chart: ChartLineUp, calendar: CalendarBlank, chat: ChatCircleDots, mobile: DeviceMobile,
 }
 
-export const Icon = ({ name, size = 32, className = '' }) => {
-  const file = ALIAS[name] || name
-  return <img className={`i3d ${className}`} src={`icons/${file}.webp`} width={size} height={size} alt="" aria-hidden="true" loading="lazy" draggable="false" />
+export const Icon = ({ name, size = 24, weight = 'duotone', className = '' }) => {
+  const C = ICONS[name] || Circle
+  return <C size={size} weight={weight} className={`ico ${className}`} aria-hidden="true" />
 }
 
 export function Logo({ light = false }) {
