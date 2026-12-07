@@ -39,3 +39,14 @@ Para usar fotos propias, reemplaza los archivos manteniendo el nombre; si falta 
 ## Íconos
 
 Íconos de [Phosphor Icons](https://phosphoricons.com) (licencia MIT), paquete `@phosphor-icons/react`.
+
+## Logo
+
+Archivos en `web/public/brand/`:
+
+- `logo-mark.svg`: isotipo en vector, para usar a cualquier tamaño.
+- `logo-isotipo.png`: isotipo en 512 px, para redes sociales y avatar.
+- `logo-horizontal.png`: logo completo para fondos claros.
+- `logo-horizontal-blanco.png`: logo completo para fondos oscuros.
+
+Los íconos de redes sociales y WhatsApp vienen de `react-icons` (Font Awesome, licencia CC BY 4.0).

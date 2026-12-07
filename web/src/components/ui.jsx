@@ -1,3 +1,4 @@
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaTiktok, FaWhatsapp, FaYoutube } from 'react-icons/fa6'
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { SplitText } from './fx.jsx'
@@ -19,14 +20,34 @@ export const Icon = ({ name, size = 24, weight = 'duotone', className = '' }) =>
   return <C size={size} weight={weight} className={`ico ${className}`} aria-hidden="true" />
 }
 
+const BRANDS = { Facebook: FaFacebookF, Instagram: FaInstagram, TikTok: FaTiktok, LinkedIn: FaLinkedinIn, WhatsApp: FaWhatsapp, YouTube: FaYoutube }
+export const BrandIcon = ({ name, size = 16 }) => {
+  const C = BRANDS[name]
+  return C ? <C size={size} aria-hidden="true" /> : null
+}
+
+// Isotipo: una ruta que dibuja la "D" de Delvis, con su punto de partida.
+export function LogoMark({ size = 40 }) {
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" className="logo__mark">
+      <defs>
+        <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#3b82ff" />
+          <stop offset="1" stopColor="#1840c8" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#logo-g)" />
+      <path className="logo__road" d="M20 48.5 V15.5 H30.5 A16.5 16.5 0 0 1 30.5 48.5 H27" fill="none" stroke="#fff" strokeWidth="9" strokeLinejoin="round" />
+      <path className="logo__lane" d="M20 48.5 V15.5 H30.5 A16.5 16.5 0 0 1 30.5 48.5 H27" fill="none" stroke="#1d4ed8" strokeWidth="1.6" strokeDasharray="3.2 3.2" />
+      <circle className="logo__dot" cx="20" cy="49.5" r="5.4" fill="#22d3ee" stroke="#fff" strokeWidth="2.2" />
+    </svg>
+  )
+}
+
 export function Logo({ light = false }) {
   return (
     <a href="#inicio" className={`logo ${light ? 'logo--light' : ''}`} aria-label="Corporación Delvis, inicio">
-      <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#2f6bff" />
-        <path d="M16 14h16c11 0 18 7 18 18s-7 18-18 18H16z" fill="#0a1a33" />
-        <path d="M25 23h7c5 0 9 4 9 9s-4 9-9 9h-7z" fill="#2f6bff" />
-      </svg>
+      <LogoMark />
       <span>
         <small>Corporación</small>
         <strong>DELVIS</strong>
