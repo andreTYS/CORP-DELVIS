@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import Lenis from 'lenis'
-import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Menu, MessageCircle, Phone, Play, Quote, Send, ShieldCheck, Users, X, Satellite } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Menu, MessageCircle, Phone, Play, Quote, Send, ShieldCheck, Users, X } from 'lucide-react'
 import Vehicle from './components/Vehicle.jsx'
 import { Photo } from './components/Scene.jsx'
 import { BookingProvider, BookingWizard, useBooking } from './components/Booking.jsx'
@@ -53,6 +53,8 @@ function Cursor() {
     const move = (e) => {
       x.set(e.clientX)
       y.set(e.clientY)
+      document.documentElement.style.setProperty('--cx', `${e.clientX}px`)
+      document.documentElement.style.setProperty('--cy', `${e.clientY}px`)
       setHover(!!e.target.closest('a, button, input, textarea, label'))
     }
     window.addEventListener('mousemove', move)
@@ -198,14 +200,15 @@ function HeroSlider({ ready }) {
       {ready && (
         <div className="hero__floats container" aria-hidden="true">
           <motion.div className="glass glass--a" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.8, ease: EASE }}>
+            <Icon name="satellite" size={30} className="glass__ic" />
             <span className="live" /> <strong>GPS en vivo</strong>
             <small>Unidad D-024 · 58 km/h</small>
             <svg viewBox="0 0 160 40">
-              <motion.path d="M5 30 C 40 30, 50 8, 80 12 S 130 30, 155 8" stroke="#ffc400" strokeWidth="3" fill="none" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.6, duration: 1.6 }} />
+              <motion.path d="M5 30 C 40 30, 50 8, 80 12 S 130 30, 155 8" stroke="#22d3ee" strokeWidth="3" fill="none" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.6, duration: 1.6 }} />
             </svg>
           </motion.div>
           <motion.div className="glass glass--b" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.45, duration: 0.8, ease: EASE }}>
-            <Check size={18} />
+            <Icon name="alarm" size={38} />
             <div>
               <strong>Llegada 06:58</strong>
               <small>Ruta Norte · 42 pasajeros</small>
@@ -379,7 +382,13 @@ function Destinations() {
 function Reserve() {
   return (
     <section className="section reserve" id="reservar">
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="reserve__bg" aria-hidden="true" />
+      <div className="floaters" aria-hidden="true">
+        {['bus', 'pin', 'calendar', 'chat', 'email', 'mobile'].map((n, k) => (
+          <Icon key={n} name={n} size={k % 2 ? 64 : 84} className={`floater floater--${k}`} />
+        ))}
+      </div>
       <div className="container">
         <SectionTitle light center kicker="Reserva en línea" title="Arma tu reserva y recibe tu cotización" text="Cuatro pasos y te la enviamos por WhatsApp o correo. Sin compromiso." />
         <Reveal y={60}>
@@ -459,7 +468,7 @@ function About() {
           <div className="about__feats">
             <Reveal delay={0.24} className="feat">
               <span>
-                <Satellite size={26} />
+                <Icon name="satellite" size={34} />
               </span>
               <p>
                 <strong>100% de la flota</strong> con GPS y monitoreo 24/7
@@ -467,7 +476,7 @@ function About() {
             </Reveal>
             <Reveal delay={0.32} className="feat">
               <span>
-                <ShieldCheck size={26} />
+                <Icon name="shield" size={34} />
               </span>
               <p>
                 <strong>Conductores certificados</strong> y capacitación continua
@@ -489,12 +498,14 @@ function About() {
 function Stats() {
   return (
     <section className="stats-band">
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="stats-band__road" aria-hidden="true">
         <div className="road__lines" />
       </div>
       <div className="container stats">
         {STATS.map((s, k) => (
           <Reveal key={s.label} delay={k * 0.1} className="stat">
+            <Icon name={s.icon} size={52} className="stat__icon" />
             <strong>
               <Counter value={s.value} suffix={s.suffix} />
             </strong>
@@ -566,6 +577,7 @@ function Fleet() {
   const [sel, setSel] = useState(FLEET[0])
   return (
     <section className="section section--dark" id="flota">
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="big-word" aria-hidden="true">FLOTA</div>
       <div className="container">
         <SectionTitle light kicker="Nuestra flota" title="Unidades modernas para cada necesidad" text="Toda la flota cuenta con GPS, revisión técnica vigente y mantenimiento preventivo programado." />
@@ -573,6 +585,7 @@ function Fleet() {
           <div className="fleet__tabs" role="tablist">
             {FLEET.map((v) => (
               <button key={v.key} role="tab" aria-selected={sel.key === v.key} className={sel.key === v.key ? 'is-active' : ''} onClick={() => setSel(v)}>
+                <Icon name={{ bus: 'bus', minibus: 'minibus', van: 'car', pickup: 'pickup' }[v.kind] || 'bus'} size={34} className="fleet__ic" />
                 <span>{v.name}</span>
                 <small>{v.seats} asientos</small>
               </button>
@@ -649,11 +662,11 @@ function Safety() {
             <rect width="400" height="300" fill="url(#g)" />
             <path d="M0 210 L120 180 L200 220 L400 150" stroke="rgba(255,255,255,.12)" strokeWidth="10" fill="none" />
             <path d="M150 0 L170 120 L140 300" stroke="rgba(255,255,255,.12)" strokeWidth="8" fill="none" />
-            <motion.path d="M30 260 C 90 240, 110 160, 170 150 S 260 90, 360 50" stroke="#ff6b00" strokeWidth="4" fill="none" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, ease: 'easeInOut' }} />
-            <circle cx="30" cy="260" r="7" fill="#ffc400" />
+            <motion.path d="M30 260 C 90 240, 110 160, 170 150 S 260 90, 360 50" stroke="#2f6bff" strokeWidth="4" fill="none" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, ease: 'easeInOut' }} />
+            <circle cx="30" cy="260" r="7" fill="#22d3ee" />
             <circle cx="360" cy="50" r="9" fill="#22c55e" />
             <circle cx="360" cy="50" r="9" fill="none" stroke="#22c55e" className="ping" />
-            <circle r="8" fill="#fff" stroke="#ff6b00" strokeWidth="4">
+            <circle r="8" fill="#fff" stroke="#2f6bff" strokeWidth="4">
               <animateMotion dur="6s" repeatCount="indefinite" path="M30 260 C 90 240, 110 160, 170 150 S 260 90, 360 50" />
             </circle>
           </svg>
@@ -697,6 +710,7 @@ function Process() {
           {STEPS.map((s, k) => (
             <Reveal key={s.n} delay={0.15 + k * 0.15} className="step">
               <span className="step__n">{s.n}</span>
+              <Icon name={s.icon} size={44} className="step__icon" />
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </Reveal>
@@ -776,7 +790,7 @@ function Coverage() {
         <Reveal x={60} y={0} className="map">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="map__svg" aria-hidden="true">
             {CITIES.filter((c) => c.name !== 'Lima').map((c, k) => (
-              <motion.line key={c.name} x1="30" y1="58" x2={c.x} y2={c.y} stroke="#ff6b00" strokeWidth=".4" strokeDasharray="1.5 1.5" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + k * 0.1, duration: 1 }} />
+              <motion.line key={c.name} x1="30" y1="58" x2={c.x} y2={c.y} stroke="#2f6bff" strokeWidth=".4" strokeDasharray="1.5 1.5" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + k * 0.1, duration: 1 }} />
             ))}
           </svg>
           {CITIES.map((c, k) => (
@@ -795,6 +809,7 @@ function Coverage() {
 function CTA() {
   return (
     <section className="cta">
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="cta__bus" aria-hidden="true">
         <Vehicle kind="bus" />
       </div>
@@ -834,7 +849,7 @@ function Contact() {
           <Reveal className="contact__info">
             <a href={`tel:${tel}`}>
               <span>
-                <Phone size={20} />
+                <Icon name="phone" size={30} />
               </span>
               <div>
                 <small>Llámanos</small>
@@ -843,7 +858,7 @@ function Contact() {
             </a>
             <a href={`mailto:${CONTACT.email}`}>
               <span>
-                <Mail size={20} />
+                <Icon name="email" size={30} />
               </span>
               <div>
                 <small>Escríbenos</small>
@@ -852,7 +867,7 @@ function Contact() {
             </a>
             <div>
               <span>
-                <MapPin size={20} />
+                <Icon name="pin" size={30} />
               </span>
               <div>
                 <small>Oficina</small>

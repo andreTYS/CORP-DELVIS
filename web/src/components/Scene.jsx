@@ -3,10 +3,10 @@ import Vehicle from './Vehicle.jsx'
 
 // Escenas ilustradas animadas que sirven de respaldo cuando aún no hay foto real.
 const SKIES = {
-  costa: ['#1b2a5c', '#c2410c', '#fdba74'],
+  costa: ['#0b1f4d', '#2563eb', '#a5d8ff'],
   mina: ['#0c4a6e', '#38bdf8', '#e0f2fe'],
   ciudad: ['#020617', '#0f2747', '#1e3a8a'],
-  base: ['#0f172a', '#334155', '#fb923c'],
+  base: ['#0f172a', '#1e3a8a', '#38bdf8'],
 }
 
 function Mountains({ variant }) {
@@ -25,8 +25,8 @@ function Mountains({ variant }) {
       </g>
     )
   }
-  const far = variant === 'mina' ? '#64748b' : '#7c2d12'
-  const near = variant === 'mina' ? '#475569' : '#431407'
+  const far = variant === 'mina' ? '#64748b' : '#1e3a8a'
+  const near = variant === 'mina' ? '#475569' : '#0f1f4a'
   return (
     <g>
       <path d="M0 420 L180 250 L320 380 L520 200 L700 360 L900 230 L1100 390 L1300 220 L1600 400 V560 H0Z" fill={far} opacity=".7" />
@@ -58,7 +58,7 @@ export function Scene({ variant = 'costa', vehicle = 'bus' }) {
       {variant === 'ciudad' ? (
         Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={(i * 397) % 1600} cy={(i * 131) % 300} r={i % 3 ? 1.2 : 2} fill="#fff" className="twinkle" style={{ animationDelay: `${(i % 7) * 0.4}s` }} />)
       ) : (
-        <circle cx={variant === 'mina' ? 1250 : 1150} cy={variant === 'mina' ? 140 : 330} r={variant === 'mina' ? 60 : 110} fill={variant === 'mina' ? '#fef9c3' : '#fde68a'} opacity=".9" />
+        <circle cx={variant === 'mina' ? 1250 : 1150} cy={variant === 'mina' ? 140 : 330} r={variant === 'mina' ? 60 : 110} fill={variant === 'mina' ? '#fef9c3' : '#e0f2fe'} opacity=".9" />
       )}
       <g className="clouds">
         <ellipse cx="300" cy="140" rx="120" ry="22" fill="#fff" opacity=".18" />

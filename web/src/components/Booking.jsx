@@ -301,9 +301,9 @@ function Ticket({ d, r }) {
         </div>
         <svg viewBox="0 0 120 30" className="ticket__line" aria-hidden="true">
           <path d="M5 15 H115" stroke="currentColor" strokeWidth="2" strokeDasharray="4 5" />
-          <circle cx="5" cy="15" r="4" fill="var(--yellow)" />
-          <circle cx="115" cy="15" r="4" fill="var(--orange)" />
-          <circle r="5" fill="#fff" stroke="var(--orange)" strokeWidth="3">
+          <circle cx="5" cy="15" r="4" fill="var(--accent-3)" />
+          <circle cx="115" cy="15" r="4" fill="var(--accent)" />
+          <circle r="5" fill="#fff" stroke="var(--accent)" strokeWidth="3">
             <animateMotion dur="2.6s" repeatCount="indefinite" path="M5 15 H115" />
           </circle>
         </svg>
