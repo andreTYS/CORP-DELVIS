@@ -8,11 +8,11 @@ export const CONTACT = {
 }
 
 export const NAV = [
-  { id: 'nosotros', label: 'Nosotros' },
+  { id: 'destinos', label: 'Destinos' },
   { id: 'servicios', label: 'Servicios' },
+  { id: 'reservar', label: 'Reservar' },
   { id: 'flota', label: 'Flota' },
   { id: 'seguridad', label: 'Seguridad' },
-  { id: 'cobertura', label: 'Cobertura' },
   { id: 'contacto', label: 'Contacto' },
 ]
 
@@ -186,4 +186,24 @@ export const PHOTO_CREDITS = [
   { file: 'servicio-minero.jpg', title: 'Mina Cerro de Pasco', author: 'HighVoltage 5576', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Mina_Cerro_de_Pasco1.jpg' },
   { file: 'servicio-industrial.jpg', title: 'Big truck looks small in an open pit mine', author: 'Rob and Stephanie Levy', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Big_truck_looks_small_in_an_open_pit_mine.jpg' },
   { file: 'servicio-rutas.jpg', title: 'Pan-American Highway (Peru)', author: 'PsamatheM', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:14-Pan-American_Highway_(Peru)-nX-11.jpg' },
+]
+
+// Destinos frecuentes (distancias y tiempos aproximados desde Lima).
+export const DESTINATIONS = [
+  { name: 'Aeropuerto Jorge Chávez', region: 'Callao', km: 20, time: '40 min', tag: 'Aeropuerto', img: 'img/hero-3.jpg', servicio: 'Aeropuerto' },
+  { name: 'Lurín – Chilca', region: 'Parques industriales', km: 50, time: '1 h', tag: 'Industrial', img: 'img/servicio-rutas.jpg', servicio: 'Turnos industriales' },
+  { name: 'Huachipa – Ate', region: 'Lima Este', km: 20, time: '45 min', tag: 'Corporativo', img: 'img/nosotros.jpg', servicio: 'Personal corporativo' },
+  { name: 'Ica – Pisco', region: 'Costa sur', km: 300, time: '4 h', tag: 'Agroindustria', img: 'img/hero-1.jpg', servicio: 'Personal corporativo' },
+  { name: 'Cerro de Pasco', region: 'Sierra central', km: 310, time: '7 h', tag: 'Minería', img: 'img/servicio-minero.jpg', servicio: 'Minero' },
+  { name: 'Huancayo – La Oroya', region: 'Carretera Central', km: 300, time: '6 h', tag: 'Minería', img: 'img/hero-2.jpg', servicio: 'Minero' },
+  { name: 'Arequipa', region: 'Sur', km: 1010, time: '15 h', tag: 'Minería', img: 'img/servicio-industrial.jpg', servicio: 'Minero' },
+  { name: 'Trujillo', region: 'Norte', km: 560, time: '9 h', tag: 'Evento / viaje', img: 'img/servicio-eventos.jpg', servicio: 'Evento / viaje' },
+]
+
+export const SERVICE_TYPES = [
+  { key: 'Personal corporativo', icon: 'Building2', text: 'Rutas casa–oficina' },
+  { key: 'Minero', icon: 'Mountain', text: 'Operaciones en altura' },
+  { key: 'Turnos industriales', icon: 'Factory', text: 'Turnos rotativos 24/7' },
+  { key: 'Aeropuerto', icon: 'Plane', text: 'Traslados y recojos' },
+  { key: 'Evento / viaje', icon: 'PartyPopper', text: 'Congresos y excursiones' },
 ]
