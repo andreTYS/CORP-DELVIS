@@ -175,3 +175,15 @@ export const SOCIAL = [
 
 // Confirmar con la empresa antes de publicar.
 export const COMPLIANCE = ['MTC', 'SUTRAN', 'SOAT', 'SCTR']
+
+// Fotos de Wikimedia Commons (licencias libres). Mantener estos créditos mientras se usen.
+export const PHOTO_CREDITS = [
+  { file: 'hero-1.jpg', title: 'Pan-American Highway (Peru)', author: 'PsamatheM', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:14-Pan-American_Highway_(Peru)-nX-10.jpg' },
+  { file: 'hero-2.jpg, servicio-eventos.jpg', title: 'View of road over the Altiplano in Peru', author: 'Jimmy Harris', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:View_of_road_over_the_Altiplano_in_Peru.jpg' },
+  { file: 'hero-3.jpg, servicio-aeropuerto.jpg', title: 'Miraflores - Lima, Peru at Night', author: 'geezaweezer', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Miraflores_-_Lima,_Peru_at_Night.jpg' },
+  { file: 'nosotros.jpg', title: 'Carretera Central', author: 'Juan Lozada', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Carretera_Central_-_panoramio.jpg' },
+  { file: 'servicio-corporativo.jpg', title: 'Bus interior seats', author: 'YauoKami Hogerw 332', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:HK_YLD_TMD_Bus_B2_interior_seats_January_2025_R12S_01.jpg' },
+  { file: 'servicio-minero.jpg', title: 'Mina Cerro de Pasco', author: 'HighVoltage 5576', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Mina_Cerro_de_Pasco1.jpg' },
+  { file: 'servicio-industrial.jpg', title: 'Big truck looks small in an open pit mine', author: 'Rob and Stephanie Levy', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Big_truck_looks_small_in_an_open_pit_mine.jpg' },
+  { file: 'servicio-rutas.jpg', title: 'Pan-American Highway (Peru)', author: 'PsamatheM', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:14-Pan-American_Highway_(Peru)-nX-11.jpg' },
+]

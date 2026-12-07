@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Menu, 
 import Vehicle from './components/Vehicle.jsx'
 import { Photo } from './components/Scene.jsx'
 import { Counter, Icon, Logo, Reveal, SectionTitle, TiltCard } from './components/ui.jsx'
-import { CITIES, COMPLIANCE, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, TESTIMONIALS } from './data.js'
+import { CITIES, COMPLIANCE, PHOTO_CREDITS, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, TESTIMONIALS } from './data.js'
 
 const YEAR = new Date().getFullYear()
 const EASE = [0.22, 1, 0.36, 1]
@@ -835,6 +835,19 @@ function Footer() {
         <span>© {YEAR} Corporación Delvis S.A.C. Todos los derechos reservados.</span>
         <span>Políticas de privacidad · Términos y condiciones</span>
       </div>
+      <details className="container credits">
+        <summary>Créditos de fotografías</summary>
+        <ul>
+          {PHOTO_CREDITS.map((c) => (
+            <li key={c.url}>
+              <a href={c.url} target="_blank" rel="noopener noreferrer">
+                {c.title}
+              </a>{' '}
+              — {c.author} · {c.license}
+            </li>
+          ))}
+        </ul>
+      </details>
     </footer>
   )
 }

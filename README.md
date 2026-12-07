@@ -27,7 +27,8 @@ Sectores (marquesina) · Proceso · Cobertura · CTA · Formulario de contacto �
 ## Fotos
 
 Coloca fotos reales (JPG, horizontales, ~1600 px de ancho) en `web/public/img/` con estos nombres.
-Mientras no existan, se muestra una escena ilustrada animada en su lugar.
+Ya incluye fotos de stock libres de Wikimedia Commons (créditos en `web/src/data.js` → `PHOTO_CREDITS`, visibles en el pie de página).
+Para usar fotos propias, reemplaza los archivos manteniendo el nombre; si falta alguno se muestra una escena ilustrada.
 
 | Archivo | Dónde aparece |
 |---|---|
