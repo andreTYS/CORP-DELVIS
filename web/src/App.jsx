@@ -4,8 +4,10 @@ import Lenis from 'lenis'
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Menu, MessageCircle, Phone, Play, Quote, Send, ShieldCheck, Users, X, Satellite } from 'lucide-react'
 import Vehicle from './components/Vehicle.jsx'
 import { Photo } from './components/Scene.jsx'
+import { BookingProvider, BookingWizard, useBooking } from './components/Booking.jsx'
+import { Magnetic, SplitText } from './components/fx.jsx'
 import { Counter, Icon, Logo, Reveal, SectionTitle, TiltCard } from './components/ui.jsx'
-import { CITIES, COMPLIANCE, PHOTO_CREDITS, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, TESTIMONIALS } from './data.js'
+import { CITIES, COMPLIANCE, PHOTO_CREDITS, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, TESTIMONIALS, DESTINATIONS, SERVICE_TYPES } from './data.js'
 
 const YEAR = new Date().getFullYear()
 const EASE = [0.22, 1, 0.36, 1]
@@ -187,8 +189,30 @@ function HeroSlider({ ready }) {
             </div>
           </motion.div>
           <div className="hero__shade" />
+          <div className="hero__sweep" aria-hidden="true">
+            <span /> <span /> <span />
+          </div>
         </motion.div>
       </AnimatePresence>
+      <div className="hero__grain" aria-hidden="true" />
+      {ready && (
+        <div className="hero__floats container" aria-hidden="true">
+          <motion.div className="glass glass--a" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.8, ease: EASE }}>
+            <span className="live" /> <strong>GPS en vivo</strong>
+            <small>Unidad D-024 · 58 km/h</small>
+            <svg viewBox="0 0 160 40">
+              <motion.path d="M5 30 C 40 30, 50 8, 80 12 S 130 30, 155 8" stroke="#ffc400" strokeWidth="3" fill="none" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.6, duration: 1.6 }} />
+            </svg>
+          </motion.div>
+          <motion.div className="glass glass--b" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.45, duration: 0.8, ease: EASE }}>
+            <Check size={18} />
+            <div>
+              <strong>Llegada 06:58</strong>
+              <small>Ruta Norte · 42 pasajeros</small>
+            </div>
+          </motion.div>
+        </div>
+      )}
 
       <motion.div className="container hero__content" style={{ y: contentY, opacity: contentO }}>
         <AnimatePresence mode="wait">
@@ -206,12 +230,16 @@ function HeroSlider({ ready }) {
               </h1>
               <motion.p variants={{ hide: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { delay: 0.8 } }, out: { opacity: 0 } }}>{s.text}</motion.p>
               <motion.div className="hero__ctas" variants={{ hide: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { delay: 0.95 } }, out: { opacity: 0 } }}>
-                <a href="#cotizar" className="btn btn--primary">
-                  Solicitar cotización <ArrowRight size={18} />
-                </a>
-                <a href="#servicios" className="btn btn--glass">
-                  Ver servicios
-                </a>
+                <Magnetic>
+                  <a href="#reservar" className="btn btn--primary">
+                    Reservar / cotizar <ArrowRight size={18} />
+                  </a>
+                </Magnetic>
+                <Magnetic>
+                  <a href="#destinos" className="btn btn--glass">
+                    Ver destinos
+                  </a>
+                </Magnetic>
               </motion.div>
             </motion.div>
           )}
@@ -243,25 +271,30 @@ function HeroSlider({ ready }) {
   )
 }
 
-/* ---------- Cotizador ---------- */
+/* ---------- Barra rápida: precarga el asistente de reserva ---------- */
 function QuoteBar() {
-  const [f, setF] = useState({ origen: '', destino: '', fecha: '', pax: '', tipo: 'Personal corporativo' })
+  const { data, open } = useBooking()
+  const [f, setF] = useState({ origen: '', destino: '', fecha: '', pax: '' })
+  const [tipo, setTipo] = useState(data.servicio)
   const up = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const submit = (e) => {
     e.preventDefault()
-    const msg = `Hola Corporación Delvis, quiero cotizar:\n• Servicio: ${f.tipo}\n• Origen: ${f.origen}\n• Destino: ${f.destino}\n• Fecha de inicio: ${f.fecha}\n• Pasajeros: ${f.pax}`
-    window.open(waLink(msg), '_blank', 'noopener')
+    const patch = { servicio: tipo, destino: f.destino }
+    if (f.origen) patch.origen = f.origen
+    if (f.fecha) patch.fecha = f.fecha
+    if (+f.pax > 0) patch.pax = +f.pax
+    open(patch, f.fecha && f.pax ? 3 : 2)
   }
   return (
     <div className="container quote-wrap" id="cotizar">
       <Reveal y={60}>
         <form className="quote" onSubmit={submit}>
           <div className="quote__head">
-            <h3>Cotiza tu servicio</h3>
+            <h3>Reserva tu traslado</h3>
             <div className="quote__tabs">
-              {['Personal corporativo', 'Minero', 'Turnos industriales', 'Evento / viaje'].map((t) => (
-                <button type="button" key={t} className={f.tipo === t ? 'is-active' : ''} onClick={() => setF({ ...f, tipo: t })}>
-                  {t}
+              {SERVICE_TYPES.map((t) => (
+                <button type="button" key={t.key} className={tipo === t.key ? 'is-active' : ''} onClick={() => setTipo(t.key)}>
+                  <Icon name={t.icon} size={15} /> {t.key}
                 </button>
               ))}
             </div>
@@ -270,12 +303,17 @@ function QuoteBar() {
             <label>
               <MapPin size={18} />
               <span>Origen</span>
-              <input required placeholder="Ej. San Juan de Lurigancho" value={f.origen} onChange={up('origen')} />
+              <input placeholder="Lima" value={f.origen} onChange={up('origen')} />
             </label>
             <label>
               <MapPin size={18} />
               <span>Destino</span>
-              <input required placeholder="Ej. Planta Lurín" value={f.destino} onChange={up('destino')} />
+              <input required list="destinos-q" placeholder="¿A dónde vamos?" value={f.destino} onChange={up('destino')} />
+              <datalist id="destinos-q">
+                {DESTINATIONS.map((x) => (
+                  <option key={x.name} value={x.name} />
+                ))}
+              </datalist>
             </label>
             <label>
               <CalendarDays size={18} />
@@ -288,12 +326,67 @@ function QuoteBar() {
               <input type="number" min="1" placeholder="40" value={f.pax} onChange={up('pax')} />
             </label>
             <button className="btn btn--primary quote__submit" type="submit">
-              Cotizar <ArrowRight size={18} />
+              Reservar <ArrowRight size={18} />
             </button>
           </div>
         </form>
       </Reveal>
     </div>
+  )
+}
+
+/* ---------- Destinos frecuentes ---------- */
+function Destinations() {
+  const { open } = useBooking()
+  return (
+    <section className="section destinations" id="destinos">
+      <div className="container">
+        <div className="head-row">
+          <SectionTitle kicker="Destinos frecuentes" title="¿A dónde llevamos a tu equipo hoy?" />
+          <Reveal delay={0.2}>
+            <p className="head-row__text">Elige un destino y arma tu reserva en segundos. Atendemos rutas urbanas, parques industriales, aeropuerto y operaciones mineras en todo el país.</p>
+          </Reveal>
+        </div>
+        <div className="dest-grid">
+          {DESTINATIONS.map((x, k) => (
+            <Reveal key={x.name} delay={(k % 4) * 0.08} className={`dest ${k === 0 || k === 4 ? 'dest--wide' : ''}`}>
+              <button type="button" onClick={() => open({ destino: x.name, servicio: x.servicio }, 1)} aria-label={`Reservar a ${x.name}`}>
+                <div className="dest__img designed">
+                  <Photo src={x.img} alt={x.name} scene="costa" />
+                </div>
+                <span className="dest__tag">{x.tag}</span>
+                <div className="dest__info">
+                  <small>{x.region}</small>
+                  <strong>{x.name}</strong>
+                  <div className="dest__meta">
+                    <span>≈ {x.km} km</span>
+                    <span>≈ {x.time}</span>
+                  </div>
+                </div>
+                <span className="dest__go">
+                  Reservar <ArrowRight size={16} />
+                </span>
+              </button>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- Reserva ---------- */
+function Reserve() {
+  return (
+    <section className="section reserve" id="reservar">
+      <div className="reserve__bg" aria-hidden="true" />
+      <div className="container">
+        <SectionTitle light center kicker="Reserva en línea" title="Arma tu reserva y recibe tu cotización" text="Cuatro pasos y te la enviamos por WhatsApp o correo. Sin compromiso." />
+        <Reveal y={60}>
+          <BookingWizard />
+        </Reveal>
+      </div>
+    </section>
   )
 }
 
@@ -413,39 +506,56 @@ function Stats() {
   )
 }
 
-/* ---------- Servicios ---------- */
+/* ---------- Servicios: scroll horizontal fijado ---------- */
 function Services() {
+  const ref = useRef(null)
+  const track = useRef(null)
+  const [dist, setDist] = useState(0)
+  useEffect(() => {
+    const m = () => track.current && setDist(Math.max(0, track.current.scrollWidth - window.innerWidth + 64))
+    m()
+    window.addEventListener('resize', m)
+    return () => window.removeEventListener('resize', m)
+  }, [])
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const x = useSpring(useTransform(scrollYProgress, [0, 1], [0, -dist]), { stiffness: 90, damping: 25 })
+  const bar = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
   return (
-    <section className="section section--soft" id="servicios">
-      <div className="container">
-        <div className="head-row">
+    <section className="hscroll" id="servicios" ref={ref} style={{ height: `calc(100vh + ${dist}px)` }}>
+      <div className="hscroll__sticky">
+        <div className="container hscroll__head">
           <SectionTitle kicker="Nuestros servicios" title="Movilidad a la medida de tu operación" />
-          <Reveal delay={0.2}>
-            <p className="head-row__text">Desde rutas urbanas para oficinas hasta operaciones mineras en altura: planificamos, operamos y supervisamos el traslado de tu personal.</p>
-          </Reveal>
+          <div className="hscroll__progress">
+            <motion.span style={{ width: bar }} />
+          </div>
         </div>
-        <div className="services">
+        <motion.div className="hscroll__track" ref={track} style={{ x }}>
           {SERVICES.map((s, k) => (
-            <Reveal key={s.title} delay={(k % 3) * 0.12}>
-              <TiltCard className="service">
-                <div className="service__img">
-                  <Photo src={s.img} alt={s.title} scene={s.scene} vehicle={s.vehicle} />
-                  <span className="service__num">0{k + 1}</span>
+            <TiltCard key={s.title} className="service">
+              <div className="service__img designed">
+                <Photo src={s.img} alt={s.title} scene={s.scene} vehicle={s.vehicle} />
+                <span className="service__num">0{k + 1}</span>
+              </div>
+              <div className="service__body">
+                <div className="service__icon">
+                  <Icon name={s.icon} size={26} />
                 </div>
-                <div className="service__body">
-                  <div className="service__icon">
-                    <Icon name={s.icon} size={26} />
-                  </div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  <a href="#cotizar" className="service__link">
-                    Cotizar <ArrowRight size={16} />
-                  </a>
-                </div>
-              </TiltCard>
-            </Reveal>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <a href="#reservar" className="service__link">
+                  Reservar <ArrowRight size={16} />
+                </a>
+              </div>
+            </TiltCard>
           ))}
-        </div>
+          <div className="service service--cta">
+            <h3>¿Necesitas algo distinto?</h3>
+            <p>Diseñamos una solución a la medida de tu operación.</p>
+            <a href="#reservar" className="btn btn--primary">
+              Cuéntanos <ArrowRight size={18} />
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   )
@@ -690,7 +800,7 @@ function CTA() {
       </div>
       <div className="container cta__inner">
         <Reveal>
-          <h2>¿Buscas el mejor transporte para tu personal?</h2>
+          <SplitText text="¿Buscas el mejor transporte para tu personal?" />
           <p>Te enviamos una propuesta a medida en menos de 24 horas.</p>
         </Reveal>
         <Reveal delay={0.15} className="cta__btns">
@@ -881,7 +991,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   useSmoothScroll()
   return (
-    <>
+    <BookingProvider>
       <AnimatePresence>{loading && <Preloader onDone={() => setLoading(false)} />}</AnimatePresence>
       <Cursor />
       <Header />
@@ -889,9 +999,11 @@ export default function App() {
         <HeroSlider ready={!loading} />
         <QuoteBar />
         <Clients />
+        <Destinations />
         <About />
         <Stats />
         <Services />
+        <Reserve />
         <Fleet />
         <Safety />
         <Process />
@@ -902,6 +1014,6 @@ export default function App() {
       </main>
       <Footer />
       <ChatBubble />
-    </>
+    </BookingProvider>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { SplitText } from './fx.jsx'
 import { Building2, Mountain, Factory, Plane, PartyPopper, Route, Satellite, Gauge, BadgeCheck, Wrench, ShieldCheck, Moon, Circle } from 'lucide-react'
 
 const Icons = { Building2, Mountain, Factory, Plane, PartyPopper, Route, Satellite, Gauge, BadgeCheck, Wrench, ShieldCheck, Moon, Circle }
@@ -46,9 +47,7 @@ export function SectionTitle({ kicker, title, text, light = false, center = fals
       <Reveal>
         <span className="kicker">{kicker}</span>
       </Reveal>
-      <Reveal delay={0.08}>
-        <h2>{title}</h2>
-      </Reveal>
+      <SplitText text={title} delay={0.1} />
       {text && (
         <Reveal delay={0.16}>
           <p>{text}</p>
