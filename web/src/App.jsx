@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, animate, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import Lenis from 'lenis'
 import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Menu, Phone, Play, Quote, Send, ShieldCheck, Users, X } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa6'
-import Vehicle from './components/Vehicle.jsx'
+import { VehiclePhoto } from './components/Vehicle.jsx'
 import { Photo } from './components/Scene.jsx'
 import { BookingProvider, BookingWizard, useBooking } from './components/Booking.jsx'
 import { Magnetic, SplitText } from './components/fx.jsx'
-import { BrandIcon, Counter, Icon, Logo, Reveal, SectionTitle, TiltCard } from './components/ui.jsx'
+import { BrandIcon, Counter, Icon, Logo, LogoMark, Reveal, SectionTitle, TiltCard } from './components/ui.jsx'
 import { CITIES, COMPLIANCE, PHOTO_CREDITS, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, TESTIMONIALS, DESTINATIONS, SERVICE_TYPES } from './data.js'
 
 const YEAR = new Date().getFullYear()
@@ -32,7 +32,16 @@ function useSmoothScroll() {
       const el = document.querySelector(a.getAttribute('href'))
       if (!el) return
       e.preventDefault()
-      lenis.scrollTo(el, { offset: -90 })
+      const w = document.querySelector('.wipe')
+      if (!a.hasAttribute('data-wipe') || !w || w.classList.contains('is-in')) return lenis.scrollTo(el, { offset: -90 })
+      w.classList.remove('is-out')
+      w.classList.add('is-in')
+      setTimeout(() => {
+        lenis.scrollTo(el, { offset: -90, immediate: true })
+        w.classList.add('is-out')
+        w.classList.remove('is-in')
+        setTimeout(() => w.classList.remove('is-out'), 1000)
+      }, 820)
     }
     document.addEventListener('click', onClick)
     return () => {
@@ -64,23 +73,77 @@ function Cursor() {
   return <motion.div className={`cursor ${hover ? 'is-hover' : ''}`} style={{ x: sx, y: sy }} aria-hidden="true" />
 }
 
-/* ---------- Preloader ---------- */
+/* ---------- Preloader: logo que se dibuja, contador y salida en persianas ---------- */
+const PANELS = 5
+const WORD = 'DELVIS'.split('')
+
 function Preloader({ onDone }) {
+  const [n, setN] = useState(0)
   useEffect(() => {
-    const t = setTimeout(onDone, 1900)
-    return () => clearTimeout(t)
+    const c = animate(0, 100, { duration: 1.8, ease: [0.65, 0, 0.35, 1], onUpdate: (v) => setN(Math.round(v)) })
+    const t = setTimeout(onDone, 2150)
+    return () => {
+      c.stop()
+      clearTimeout(t)
+    }
   }, [onDone])
   return (
-    <motion.div className="preloader" exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}>
-      <motion.div className="preloader__logo" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: EASE }}>
-        <Logo light />
-      </motion.div>
-      <div className="preloader__road">
-        <motion.div className="preloader__bus" initial={{ x: '-20%' }} animate={{ x: '520%' }} transition={{ duration: 1.8, ease: [0.65, 0, 0.35, 1] }}>
-          <Vehicle kind="van" />
-        </motion.div>
+    <motion.div className="preloader" exit={{ pointerEvents: 'none' }}>
+      <div className="shutter">
+        {Array.from({ length: PANELS }).map((_, k) => (
+          <motion.i key={k} exit={{ y: '-101%' }} transition={{ duration: 0.85, delay: 0.15 + k * 0.07, ease: [0.76, 0, 0.24, 1] }} />
+        ))}
       </div>
+      <motion.div className="preloader__inner" exit={{ opacity: 0, y: -60 }} transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}>
+        <div className="logo logo--light">
+          <LogoMark size={76} />
+          <span>
+            <motion.small initial={{ opacity: 0, letterSpacing: '.8em' }} animate={{ opacity: 0.75, letterSpacing: '.42em' }} transition={{ delay: 0.5, duration: 1, ease: EASE }}>
+              Corporación
+            </motion.small>
+            <strong className="preloader__word">
+              {WORD.map((l, k) => (
+                <span key={k}>
+                  <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: 0.35 + k * 0.06, duration: 0.8, ease: EASE }}>
+                    {l}
+                  </motion.span>
+                </span>
+              ))}
+            </strong>
+          </span>
+        </div>
+        <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }}>
+          Transporte de personal · Moquegua
+        </motion.p>
+      </motion.div>
+      <motion.div className="preloader__foot" exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+        <span>Cargando experiencia</span>
+        <strong>
+          {String(n).padStart(3, '0')}
+          <em>%</em>
+        </strong>
+      </motion.div>
+      <motion.div className="preloader__bar" style={{ scaleX: n / 100 }} exit={{ opacity: 0 }} />
+      <motion.div className="preloader__van" style={{ left: `${n}%` }} exit={{ x: '60vw', opacity: 0, transition: { duration: 0.6, ease: [0.55, 0, 1, 0.45] } }}>
+        <VehiclePhoto kind="van" idle={false} />
+      </motion.div>
     </motion.div>
+  )
+}
+
+/* Transición en persianas para los botones importantes (misma salida del preloader) */
+function Wipe() {
+  return (
+    <div className="wipe" aria-hidden="true">
+      <div className="shutter">
+        {Array.from({ length: PANELS }).map((_, k) => (
+          <i key={k} style={{ '--k': k }} />
+        ))}
+      </div>
+      <div className="wipe__logo">
+        <LogoMark size={64} />
+      </div>
+    </div>
   )
 }
 
@@ -139,7 +202,7 @@ function Header() {
                 {n.label}
               </a>
             ))}
-            <a className="btn btn--primary btn--sm nav__cta" href="#cotizar" onClick={() => setOpen(false)}>
+            <a className="btn btn--primary btn--sm nav__cta" data-wipe href="#cotizar" onClick={() => setOpen(false)}>
               Cotizar servicio <ArrowRight size={16} />
             </a>
           </nav>
@@ -265,12 +328,12 @@ function HeroSlider({ ready }) {
               <motion.p variants={{ hide: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { delay: 0.8 } }, out: { opacity: 0 } }}>{s.text}</motion.p>
               <motion.div className="hero__ctas" variants={{ hide: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { delay: 0.95 } }, out: { opacity: 0 } }}>
                 <Magnetic>
-                  <a href="#reservar" className="btn btn--primary">
+                  <a href="#reservar" data-wipe className="btn btn--primary">
                     Reservar / cotizar <ArrowRight size={18} />
                   </a>
                 </Magnetic>
                 <Magnetic>
-                  <a href="#destinos" className="btn btn--glass">
+                  <a href="#destinos" data-wipe className="btn btn--glass">
                     Ver destinos
                   </a>
                 </Magnetic>
@@ -442,7 +505,7 @@ function Destinations() {
   const [f, setF] = useState('Todos')
   const list = DESTINATIONS.filter(DEST_FILTERS.find((d) => d.key === f).test)
   return (
-    <section className="section destinations" id="destinos">
+    <section className="section destinations bg bg--topo" id="destinos">
       <div className="container">
         <div className="head-row">
           <SectionTitle kicker="Destinos frecuentes" title="¿A dónde llevamos a tu equipo hoy?" />
@@ -490,7 +553,7 @@ function Reserve() {
 function Clients() {
   const row = [...SECTORS, ...SECTORS]
   return (
-    <section className="clients">
+    <section className="clients bg bg--band">
       <div className="container clients__inner">
         <h3>
           Sectores que
@@ -518,7 +581,7 @@ function About() {
   const imgY = useTransform(scrollYProgress, [0, 1], [60, -60])
   const dotsY = useTransform(scrollYProgress, [0, 1], [-40, 60])
   return (
-    <section className="section about" id="nosotros" ref={ref}>
+    <section className="section about bg bg--routes" id="nosotros" ref={ref}>
       <div className="container about__inner">
         <div className="about__visual">
           <motion.div className="deco-dots" style={{ y: dotsY }} />
@@ -571,7 +634,7 @@ function About() {
             </Reveal>
           </div>
           <Reveal delay={0.4}>
-            <a href="#contacto" className="btn btn--dark">
+            <a href="#contacto" data-wipe className="btn btn--dark">
               Conversemos <ArrowRight size={18} />
             </a>
           </Reveal>
@@ -698,7 +761,7 @@ function Services() {
           <div className="service service--cta">
             <h3>¿Necesitas algo distinto?</h3>
             <p>Diseñamos una solución a la medida de tu operación.</p>
-            <a href="#reservar" className="btn btn--primary">
+            <a href="#reservar" data-wipe className="btn btn--primary">
               Cuéntanos <ArrowRight size={18} />
             </a>
           </div>
@@ -777,9 +840,7 @@ function Fleet() {
                 animate={{ x: ['-130%', '6%', '0%'], skewX: [8, -3, 0], filter: ['blur(6px)', 'blur(0px)', 'blur(0px)'], transition: { duration: 1.2, times: [0, 0.7, 1], ease: 'easeOut' } }}
                 exit={{ x: '140%', skewX: -8, filter: 'blur(6px)', transition: { duration: 0.55, ease: [0.55, 0, 1, 0.45] } }}
               >
-                <div className={moving ? '' : 'idle'}>
-                  <Vehicle kind={sel.kind} />
-                </div>
+                <VehiclePhoto kind={sel.kind} idle={!moving} />
                 <span className="fleet__beam" />
               </motion.div>
             </AnimatePresence>
@@ -834,7 +895,7 @@ function Fleet() {
 /* ---------- Seguridad ---------- */
 function Safety() {
   return (
-    <section className="section" id="seguridad">
+    <section className="section bg bg--grid" id="seguridad">
       <div className="container safety">
         <div>
           <SectionTitle kicker="Seguridad primero" title="Cada viaje, monitoreado de principio a fin" text="Nuestra central de monitoreo trabaja las 24 horas para que tu personal llegue seguro y a tiempo." />
@@ -901,14 +962,14 @@ function Process() {
   const w = useSpring(scrollYProgress, { stiffness: 80, damping: 20 })
   const busLeft = useTransform(w, (v) => `${v * 100}%`)
   return (
-    <section className="section section--soft" id="proceso" ref={ref}>
+    <section className="section section--soft bg bg--routes" id="proceso" ref={ref}>
       <div className="container">
         <SectionTitle center kicker="Cómo trabajamos" title="De la solicitud a la ruta en marcha" />
         <div className="steps">
           <div className="steps__track">
             <motion.div className="steps__line" style={{ scaleX: w }} />
             <motion.div className="steps__bus" style={{ left: busLeft }}>
-              <Vehicle kind="van" />
+              <VehiclePhoto kind="van" />
             </motion.div>
           </div>
           {STEPS.map((s, k) => (
@@ -939,7 +1000,7 @@ function Testimonials() {
   }, [i])
   const t = TESTIMONIALS[i]
   return (
-    <section className="section testimonials">
+    <section className="section testimonials bg bg--topo bg--flip">
       <div className="container testimonials__inner">
         <div>
           <SectionTitle kicker="Testimonios" title="Lo que dicen las empresas que movemos" />
@@ -980,7 +1041,7 @@ function Testimonials() {
 const HQ = CITIES.find((c) => c.hq)
 function Coverage() {
   return (
-    <section className="section" id="cobertura">
+    <section className="section bg bg--grid bg--left" id="cobertura">
       <div className="container coverage">
         <div>
           <SectionTitle kicker="Cobertura" title="Base en Moquegua, cobertura en todo el sur" text="Desde nuestra base en Moquegua atendemos las principales operaciones mineras e industriales del sur: Cuajone, Quellaveco, Toquepala, Ilo, Tacna, Arequipa y Puno." />
@@ -1019,7 +1080,7 @@ function CTA() {
     <section className="cta">
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="cta__bus" aria-hidden="true">
-        <Vehicle kind="bus" />
+        <VehiclePhoto kind="van" idle={false} />
       </div>
       <div className="container cta__inner">
         <Reveal>
@@ -1050,7 +1111,7 @@ function Contact() {
     setSent(true)
   }
   return (
-    <section className="section" id="contacto">
+    <section className="section bg bg--topo" id="contacto">
       <div className="container contact">
         <div>
           <SectionTitle kicker="Contacto" title="Conversemos sobre tu operación" text="Déjanos tus datos y un asesor comercial se comunicará contigo." />
@@ -1217,6 +1278,7 @@ export default function App() {
     <BookingProvider>
       <AnimatePresence>{loading && <Preloader onDone={() => setLoading(false)} />}</AnimatePresence>
       <Cursor />
+      <Wipe />
       <Header />
       <main>
         <HeroSlider ready={!loading} />

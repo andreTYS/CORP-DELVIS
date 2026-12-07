@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowLeftRight, CalendarDays, Check, Clock, Mail, MapPin, Minus, Plus, Repeat, User } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa6'
-import Vehicle from './Vehicle.jsx'
+import { VehiclePhoto } from './Vehicle.jsx'
 import { Icon } from './ui.jsx'
 import { CONTACT, DESTINATIONS, SERVICE_TYPES } from '../data.js'
 
@@ -323,7 +323,7 @@ function Ticket({ d, r }) {
       <div className="ticket__vehicle">
         <AnimatePresence mode="wait">
           <motion.div key={r.kind} initial={{ x: -120, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 140, opacity: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-            <Vehicle kind={r.kind} />
+            <VehiclePhoto kind={r.kind} />
           </motion.div>
         </AnimatePresence>
         <div className="ticket__road" />

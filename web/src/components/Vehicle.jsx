@@ -78,3 +78,15 @@ export default function Vehicle({ kind = 'bus', spin = true, className = '' }) {
     </svg>
   )
 }
+
+// Fotos reales recortadas (public/img/flota). Se animan con CSS: suspensión, sombra y reflejo.
+const PHOTO_ALT = { bus: 'Bus ejecutivo', minibus: 'Minibús', van: 'Van Sprinter', pickup: 'Camioneta 4x4' }
+export function VehiclePhoto({ kind = 'van', className = '', idle = true }) {
+  return (
+    <div className={`vphoto vphoto--${kind} ${idle ? 'is-idle' : ''} ${className}`}>
+      <span className="vphoto__shadow" aria-hidden="true" />
+      <img src={`img/flota/${kind}.webp`} alt={PHOTO_ALT[kind] || 'Unidad'} draggable="false" />
+      <span className="vphoto__shine" aria-hidden="true" style={{ WebkitMaskImage: `url(img/flota/${kind}.webp)`, maskImage: `url(img/flota/${kind}.webp)` }} />
+    </div>
+  )
+}
