@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowLeftRight, CalendarDays, Check, Clock, Mail, MapPin, MessageCircle, Minus, Plus, Repeat, User } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowLeftRight, CalendarDays, Check, Clock, Mail, MapPin, Minus, Plus, Repeat, User } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa6'
 import Vehicle from './Vehicle.jsx'
 import { Icon } from './ui.jsx'
 import { CONTACT, DESTINATIONS, SERVICE_TYPES } from '../data.js'
@@ -9,7 +10,7 @@ import { CONTACT, DESTINATIONS, SERVICE_TYPES } from '../data.js'
 const BookingCtx = createContext(null)
 const INITIAL = {
   servicio: 'Personal corporativo',
-  origen: 'Lima',
+  origen: 'Moquegua',
   destino: '',
   viaje: 'Ida y vuelta',
   frecuencia: 'Diario (L–V)',
@@ -219,7 +220,7 @@ export function BookingWizard() {
                       <input value={d.empresa} onChange={(e) => set({ empresa: e.target.value })} placeholder="Razón social" />
                     </label>
                     <label className={`bf ${touched && !d.telefono.trim() ? 'is-error' : ''}`}>
-                      <MessageCircle size={18} />
+                      <FaWhatsapp size={18} />
                       <span>Teléfono / WhatsApp</span>
                       <input type="tel" value={d.telefono} onChange={(e) => set({ telefono: e.target.value })} placeholder="+51 9…" />
                     </label>
@@ -232,7 +233,7 @@ export function BookingWizard() {
                   {valid ? (
                     <div className="send">
                       <a className="send__btn send__btn--wa" href={wa} target="_blank" rel="noopener noreferrer">
-                        <MessageCircle size={22} />
+                        <FaWhatsapp size={24} />
                         <span>
                           Enviar por WhatsApp<small>Respuesta inmediata</small>
                         </span>

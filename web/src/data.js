@@ -3,7 +3,7 @@ export const CONTACT = {
   phone: '+51 999 999 999',
   whatsapp: '51999999999',
   email: 'ventas@corporaciondelvis.com',
-  address: 'Lima, Perú',
+  address: 'Moquegua, Perú',
   hours: 'Lun – Sáb · 7:00 a 19:00 · Operación 24/7',
 }
 
@@ -70,6 +70,7 @@ export const FLEET = [
     kind: 'bus',
     features: ['Aire acondicionado', 'Asientos reclinables', 'Cinturón en cada asiento', 'Cámaras internas'],
     use: 'Rutas de alta demanda y viajes interprovinciales.',
+    specs: { Capacidad: 100, Confort: 95, 'Todo terreno': 45 },
   },
   {
     key: 'minibus',
@@ -78,6 +79,7 @@ export const FLEET = [
     kind: 'minibus',
     features: ['Ideal para turnos', 'Ingreso a zonas urbanas', 'GPS + botón de pánico', 'Wi-Fi a bordo'],
     use: 'Rutas urbanas y plantas industriales.',
+    specs: { Capacidad: 60, Confort: 80, 'Todo terreno': 55 },
   },
   {
     key: 'van',
@@ -86,6 +88,7 @@ export const FLEET = [
     kind: 'van',
     features: ['Ágil en ciudad', 'Traslados ejecutivos', 'Puertos USB', 'Climatizada'],
     use: 'Grupos pequeños, aeropuerto y gerencias.',
+    specs: { Capacidad: 30, Confort: 90, 'Todo terreno': 50 },
   },
   {
     key: 'pickup',
@@ -94,6 +97,7 @@ export const FLEET = [
     kind: 'pickup',
     features: ['Doble cabina 4x4', 'Equipada para mina', 'Circulina y pértiga', 'Kit de emergencia'],
     use: 'Operaciones mineras y supervisión de campo.',
+    specs: { Capacidad: 10, Confort: 70, 'Todo terreno': 100 },
   },
 ]
 
@@ -118,17 +122,18 @@ export const SECTORS = [
   'Logística', 'Salud', 'Banca', 'Call centers', 'Educación', 'Hidrocarburos',
 ]
 
+// Mapa regional (coordenadas relativas en %). Base de operaciones: Moquegua.
 export const CITIES = [
-  { name: 'Lima', x: 30, y: 58 },
-  { name: 'Trujillo', x: 18, y: 36 },
-  { name: 'Chiclayo', x: 12, y: 28 },
-  { name: 'Piura', x: 8, y: 18 },
-  { name: 'Áncash', x: 24, y: 46 },
-  { name: 'Ica', x: 36, y: 70 },
-  { name: 'Arequipa', x: 58, y: 84 },
-  { name: 'Cusco', x: 62, y: 66 },
-  { name: 'Junín', x: 40, y: 54 },
-  { name: 'Cajamarca', x: 20, y: 30 },
+  { name: 'Moquegua', x: 50, y: 60, hq: true },
+  { name: 'Cuajone', x: 64, y: 47 },
+  { name: 'Quellaveco', x: 72, y: 55 },
+  { name: 'Toquepala', x: 63, y: 72 },
+  { name: 'Ilo', x: 28, y: 80 },
+  { name: 'Tacna', x: 72, y: 88 },
+  { name: 'Arequipa', x: 32, y: 30 },
+  { name: 'Puno', x: 82, y: 26 },
+  { name: 'Cusco', x: 66, y: 9 },
+  { name: 'Lima', x: 10, y: 8 },
 ]
 
 // Slider principal. Coloca las fotos reales en web/public/img/ con estos nombres.
@@ -188,16 +193,16 @@ export const PHOTO_CREDITS = [
   { file: 'servicio-rutas.jpg', title: 'Pan-American Highway (Peru)', author: 'PsamatheM', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:14-Pan-American_Highway_(Peru)-nX-11.jpg' },
 ]
 
-// Destinos frecuentes (distancias y tiempos aproximados desde Lima).
+// Destinos frecuentes (distancias y tiempos aproximados desde Moquegua).
 export const DESTINATIONS = [
-  { name: 'Aeropuerto Jorge Chávez', region: 'Callao', km: 20, time: '40 min', tag: 'Aeropuerto', img: 'img/hero-3.jpg', servicio: 'Aeropuerto' },
-  { name: 'Lurín – Chilca', region: 'Parques industriales', km: 50, time: '1 h', tag: 'Industrial', img: 'img/servicio-rutas.jpg', servicio: 'Turnos industriales' },
-  { name: 'Huachipa – Ate', region: 'Lima Este', km: 20, time: '45 min', tag: 'Corporativo', img: 'img/nosotros.jpg', servicio: 'Personal corporativo' },
-  { name: 'Ica – Pisco', region: 'Costa sur', km: 300, time: '4 h', tag: 'Agroindustria', img: 'img/hero-1.jpg', servicio: 'Personal corporativo' },
-  { name: 'Cerro de Pasco', region: 'Sierra central', km: 310, time: '7 h', tag: 'Minería', img: 'img/servicio-minero.jpg', servicio: 'Minero' },
-  { name: 'Huancayo – La Oroya', region: 'Carretera Central', km: 300, time: '6 h', tag: 'Minería', img: 'img/hero-2.jpg', servicio: 'Minero' },
-  { name: 'Arequipa', region: 'Sur', km: 1010, time: '15 h', tag: 'Minería', img: 'img/servicio-industrial.jpg', servicio: 'Minero' },
-  { name: 'Trujillo', region: 'Norte', km: 560, time: '9 h', tag: 'Evento / viaje', img: 'img/servicio-eventos.jpg', servicio: 'Evento / viaje' },
+  { name: 'Mina Cuajone', region: 'Torata, Moquegua', km: 35, time: '1 h', tag: 'Minería', img: 'img/servicio-minero.jpg', servicio: 'Minero' },
+  { name: 'Mina Quellaveco', region: 'Moquegua', km: 40, time: '1 h', tag: 'Minería', img: 'img/hero-2.jpg', servicio: 'Minero' },
+  { name: 'Moquegua – Samegua', region: 'Rutas urbanas', km: 8, time: '20 min', tag: 'Corporativo', img: 'img/nosotros.jpg', servicio: 'Personal corporativo' },
+  { name: 'Ilo – Puerto y fundición', region: 'Costa de Moquegua', km: 95, time: '1 h 20', tag: 'Industrial', img: 'img/servicio-rutas.jpg', servicio: 'Turnos industriales' },
+  { name: 'Mina Toquepala', region: 'Ilabaya, Tacna', km: 120, time: '2 h 30', tag: 'Minería', img: 'img/servicio-industrial.jpg', servicio: 'Minero' },
+  { name: 'Aeropuerto de Tacna', region: 'Tacna', km: 160, time: '2 h 15', tag: 'Aeropuerto', img: 'img/hero-3.jpg', servicio: 'Aeropuerto' },
+  { name: 'Arequipa', region: 'Sur', km: 230, time: '3 h 30', tag: 'Corporativo', img: 'img/hero-1.jpg', servicio: 'Personal corporativo' },
+  { name: 'Puno', region: 'Altiplano', km: 270, time: '5 h', tag: 'Evento / viaje', img: 'img/servicio-eventos.jpg', servicio: 'Evento / viaje' },
 ]
 
 export const SERVICE_TYPES = [
