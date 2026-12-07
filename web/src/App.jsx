@@ -152,6 +152,41 @@ function Header() {
   )
 }
 
+/* Ruta animada sobre el hero: trazo que se dibuja, unidad que recorre y paraderos que laten */
+const ROUTE_D = 'M40 520 C 180 500, 220 380, 340 360 S 520 300, 560 200 S 700 80, 820 60'
+const STOPS = [
+  { x: 40, y: 520, label: 'Paradero 1' },
+  { x: 340, y: 360, label: 'Paradero 2' },
+  { x: 560, y: 200, label: 'Paradero 3' },
+  { x: 820, y: 60, label: 'Planta', end: true },
+]
+function HeroRoute() {
+  return (
+    <svg className="hero__route" viewBox="0 0 860 580" aria-hidden="true">
+      <defs>
+        <linearGradient id="rg" x1="0" x2="1">
+          <stop offset="0" stopColor="#22d3ee" stopOpacity="0" />
+          <stop offset=".3" stopColor="#22d3ee" />
+          <stop offset="1" stopColor="#5b8cff" />
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+      </defs>
+      <path d={ROUTE_D} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" />
+      <motion.path d={ROUTE_D} fill="none" stroke="url(#rg)" strokeWidth="3" strokeLinecap="round" filter="url(#glow)" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.9, duration: 2.4, ease: [0.65, 0, 0.35, 1] }} />
+      {STOPS.map((p, k) => (
+        <motion.g key={p.label} initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1 + k * 0.55, duration: 0.5, ease: EASE }} style={{ transformOrigin: `${p.x}px ${p.y}px` }}>
+          <circle cx={p.x} cy={p.y} r="16" className="hero__pulse" style={{ animationDelay: `${k * 0.6}s` }} />
+          <circle cx={p.x} cy={p.y} r="6" fill="#fff" stroke="#2f6bff" strokeWidth="3" />
+          <text x={p.end ? p.x - 14 : p.x + 14} y={p.y - 14} textAnchor={p.end ? 'end' : 'start'} className="hero__stop">{p.label}</text>
+        </motion.g>
+      ))}
+      <circle r="7" fill="#22d3ee" filter="url(#glow)">
+        <animateMotion dur="7s" begin="3.3s" repeatCount="indefinite" path={ROUTE_D} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1" />
+      </circle>
+    </svg>
+  )
+}
+
 /* ---------- Hero slider (Ken Burns + texto por líneas) ---------- */
 const DURATION = 7000
 
@@ -197,18 +232,14 @@ function HeroSlider({ ready }) {
         </motion.div>
       </AnimatePresence>
       <div className="hero__grain" aria-hidden="true" />
+      <div className="hero__trails" aria-hidden="true">
+        {Array.from({ length: 7 }).map((_, k) => <i key={k} />)}
+      </div>
+      {ready && <HeroRoute />}
       {ready && (
         <div className="hero__floats container" aria-hidden="true">
-          <motion.div className="glass glass--a" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.8, ease: EASE }}>
-            <Icon name="satellite" size={30} className="glass__ic" />
-            <span className="live" /> <strong>GPS en vivo</strong>
-            <small>Unidad D-024 · 58 km/h</small>
-            <svg viewBox="0 0 160 40">
-              <motion.path d="M5 30 C 40 30, 50 8, 80 12 S 130 30, 155 8" stroke="#22d3ee" strokeWidth="3" fill="none" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.6, duration: 1.6 }} />
-            </svg>
-          </motion.div>
           <motion.div className="glass glass--b" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.45, duration: 0.8, ease: EASE }}>
-            <Icon name="alarm" size={38} />
+            <span className="glass__check"><Icon name="alarm" size={20} weight="bold" /></span>
             <div>
               <strong>Llegada 06:58</strong>
               <small>Ruta Norte · 42 pasajeros</small>
@@ -244,14 +275,32 @@ function HeroSlider({ ready }) {
                   </a>
                 </Magnetic>
               </motion.div>
+              <ul className="hero__trust">
+                {['Flota con GPS 24/7', 'Autorizados por el MTC', 'SOAT y SCTR vigentes'].map((t, k) => (
+                  <motion.li key={t} variants={{ hide: { opacity: 0, x: -14 }, show: { opacity: 1, x: 0, transition: { delay: 1.15 + k * 0.12 } }, out: { opacity: 0 } }}>
+                    <Check size={14} strokeWidth={3} /> {t}
+                  </motion.li>
+                ))}
+              </ul>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.div>
 
+      <a href="#destinos" className="hero__scroll" aria-label="Bajar a destinos">
+        <span />
+        <em>Scroll</em>
+      </a>
       <div className="hero__controls container">
         <div className="hero__count">
-          <strong>0{i + 1}</strong> / 0{SLIDES.length}
+          <span className="hero__num">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.strong key={i} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.5, ease: EASE }}>
+                0{i + 1}
+              </motion.strong>
+            </AnimatePresence>
+          </span>{' '}
+          / 0{SLIDES.length}
         </div>
         <div className="hero__bars">
           {SLIDES.map((sl, k) => (
@@ -339,8 +388,59 @@ function QuoteBar() {
 }
 
 /* ---------- Destinos frecuentes ---------- */
+const DEST_FILTERS = [
+  { key: 'Todos', test: () => true },
+  { key: 'Lima y Callao', test: (x) => x.km <= 60 },
+  { key: 'Provincias', test: (x) => x.km > 60 && x.servicio !== 'Minero' },
+  { key: 'Minería', test: (x) => x.servicio === 'Minero' },
+]
+
+function DestCard({ x, k, wide, onPick }) {
+  return (
+    <motion.div
+      layout
+      className={`dest ${wide ? 'dest--wide' : ''}`}
+      initial="hide"
+      whileInView="show"
+      exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.25 } }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ layout: { duration: 0.6, ease: EASE } }}
+    >
+      <motion.button
+        type="button"
+        onClick={onPick}
+        aria-label={`Reservar a ${x.name}`}
+        variants={{ hide: { clipPath: 'inset(100% 0% 0% 0% round 24px)' }, show: { clipPath: 'inset(0% 0% 0% 0% round 24px)', transition: { duration: 0.9, delay: (k % 4) * 0.08, ease: [0.76, 0, 0.24, 1] } } }}
+      >
+        <motion.div className="dest__img designed" variants={{ hide: { scale: 1.35 }, show: { scale: 1, transition: { duration: 1.6, delay: (k % 4) * 0.08, ease: EASE } } }}>
+          <Photo src={x.img} alt={x.name} scene="costa" />
+        </motion.div>
+        <span className="dest__tag">{x.tag}</span>
+        <div className="dest__route" aria-hidden="true">
+          <span>Lima</span>
+          <i><b /></i>
+          <span>{x.name.split(' – ')[0].replace('Aeropuerto ', '')}</span>
+        </div>
+        <div className="dest__info">
+          <small>{x.region}</small>
+          <strong>{x.name}</strong>
+          <div className="dest__meta">
+            <span>≈ <Counter value={x.km} /> km</span>
+            <span>≈ {x.time}</span>
+          </div>
+        </div>
+        <span className="dest__go">
+          Reservar <ArrowRight size={16} />
+        </span>
+      </motion.button>
+    </motion.div>
+  )
+}
+
 function Destinations() {
   const { open } = useBooking()
+  const [f, setF] = useState('Todos')
+  const list = DESTINATIONS.filter(DEST_FILTERS.find((d) => d.key === f).test)
   return (
     <section className="section destinations" id="destinos">
       <div className="container">
@@ -350,29 +450,21 @@ function Destinations() {
             <p className="head-row__text">Elige un destino y arma tu reserva en segundos. Atendemos rutas urbanas, parques industriales, aeropuerto y operaciones mineras en todo el país.</p>
           </Reveal>
         </div>
-        <div className="dest-grid">
-          {DESTINATIONS.map((x, k) => (
-            <Reveal key={x.name} delay={(k % 4) * 0.08} className={`dest ${k === 0 || k === 4 ? 'dest--wide' : ''}`}>
-              <button type="button" onClick={() => open({ destino: x.name, servicio: x.servicio }, 1)} aria-label={`Reservar a ${x.name}`}>
-                <div className="dest__img designed">
-                  <Photo src={x.img} alt={x.name} scene="costa" />
-                </div>
-                <span className="dest__tag">{x.tag}</span>
-                <div className="dest__info">
-                  <small>{x.region}</small>
-                  <strong>{x.name}</strong>
-                  <div className="dest__meta">
-                    <span>≈ {x.km} km</span>
-                    <span>≈ {x.time}</span>
-                  </div>
-                </div>
-                <span className="dest__go">
-                  Reservar <ArrowRight size={16} />
-                </span>
-              </button>
-            </Reveal>
+        <Reveal className="dest-filters" delay={0.1}>
+          {DEST_FILTERS.map((d) => (
+            <button key={d.key} type="button" className={f === d.key ? 'is-active' : ''} onClick={() => setF(d.key)}>
+              <span>{d.key}</span>
+              <small>{DESTINATIONS.filter(d.test).length}</small>
+            </button>
           ))}
-        </div>
+        </Reveal>
+        <motion.div layout className="dest-grid">
+          <AnimatePresence mode="popLayout">
+            {list.map((x, k) => (
+              <DestCard key={x.name} x={x} k={k} wide={f === 'Todos' && (k === 0 || k === 4)} onPick={() => open({ destino: x.name, servicio: x.servicio }, 1)} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   )
@@ -384,11 +476,6 @@ function Reserve() {
     <section className="section reserve" id="reservar">
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="reserve__bg" aria-hidden="true" />
-      <div className="floaters" aria-hidden="true">
-        {['bus', 'pin', 'calendar', 'chat', 'email', 'mobile'].map((n, k) => (
-          <Icon key={n} name={n} size={k % 2 ? 64 : 84} className={`floater floater--${k}`} />
-        ))}
-      </div>
       <div className="container">
         <SectionTitle light center kicker="Reserva en línea" title="Arma tu reserva y recibe tu cotización" text="Cuatro pasos y te la enviamos por WhatsApp o correo. Sin compromiso." />
         <Reveal y={60}>
@@ -468,7 +555,7 @@ function About() {
           <div className="about__feats">
             <Reveal delay={0.24} className="feat">
               <span>
-                <Icon name="satellite" size={34} />
+                <Icon name="satellite" size={28} />
               </span>
               <p>
                 <strong>100% de la flota</strong> con GPS y monitoreo 24/7
@@ -476,7 +563,7 @@ function About() {
             </Reveal>
             <Reveal delay={0.32} className="feat">
               <span>
-                <Icon name="shield" size={34} />
+                <Icon name="shield" size={28} />
               </span>
               <p>
                 <strong>Conductores certificados</strong> y capacitación continua
@@ -505,7 +592,7 @@ function Stats() {
       <div className="container stats">
         {STATS.map((s, k) => (
           <Reveal key={s.label} delay={k * 0.1} className="stat">
-            <Icon name={s.icon} size={52} className="stat__icon" />
+            <span className="stat__icon"><Icon name={s.icon} size={26} weight="light" /></span>
             <strong>
               <Counter value={s.value} suffix={s.suffix} />
             </strong>
@@ -549,7 +636,7 @@ function Services() {
               </div>
               <div className="service__body">
                 <div className="service__icon">
-                  <Icon name={s.icon} size={26} />
+                  <Icon name={s.icon} size={28} />
                 </div>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
@@ -585,7 +672,7 @@ function Fleet() {
           <div className="fleet__tabs" role="tablist">
             {FLEET.map((v) => (
               <button key={v.key} role="tab" aria-selected={sel.key === v.key} className={sel.key === v.key ? 'is-active' : ''} onClick={() => setSel(v)}>
-                <Icon name={{ bus: 'bus', minibus: 'minibus', van: 'car', pickup: 'pickup' }[v.kind] || 'bus'} size={34} className="fleet__ic" />
+                <Icon name={{ bus: 'bus', minibus: 'minibus', van: 'car', pickup: 'pickup' }[v.kind] || 'bus'} size={26} weight="light" className="fleet__ic" />
                 <span>{v.name}</span>
                 <small>{v.seats} asientos</small>
               </button>
@@ -710,7 +797,7 @@ function Process() {
           {STEPS.map((s, k) => (
             <Reveal key={s.n} delay={0.15 + k * 0.15} className="step">
               <span className="step__n">{s.n}</span>
-              <Icon name={s.icon} size={44} className="step__icon" />
+              
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </Reveal>
@@ -849,7 +936,7 @@ function Contact() {
           <Reveal className="contact__info">
             <a href={`tel:${tel}`}>
               <span>
-                <Icon name="phone" size={30} />
+                <Icon name="phone" size={22} />
               </span>
               <div>
                 <small>Llámanos</small>
@@ -858,7 +945,7 @@ function Contact() {
             </a>
             <a href={`mailto:${CONTACT.email}`}>
               <span>
-                <Icon name="email" size={30} />
+                <Icon name="email" size={22} />
               </span>
               <div>
                 <small>Escríbenos</small>
@@ -867,7 +954,7 @@ function Contact() {
             </a>
             <div>
               <span>
-                <Icon name="pin" size={30} />
+                <Icon name="pin" size={22} />
               </span>
               <div>
                 <small>Oficina</small>

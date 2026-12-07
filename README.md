@@ -36,6 +36,6 @@ Para usar fotos propias, reemplaza los archivos manteniendo el nombre; si falta 
 | `nosotros.jpg` | Sección Nosotros |
 | `servicio-corporativo.jpg`, `servicio-minero.jpg`, `servicio-industrial.jpg`, `servicio-aeropuerto.jpg`, `servicio-eventos.jpg`, `servicio-rutas.jpg` | Tarjetas de servicios |
 
-## Íconos 3D
+## Íconos
 
-Los íconos de `web/public/icons/` provienen de [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (licencia MIT).
+Íconos de [Phosphor Icons](https://phosphoricons.com) (licencia MIT), paquete `@phosphor-icons/react`.
