@@ -35,3 +35,7 @@ Para usar fotos propias, reemplaza los archivos manteniendo el nombre; si falta 
 | `hero-1.jpg`, `hero-2.jpg`, `hero-3.jpg` | Slider principal (corporativo, minería, turnos) |
 | `nosotros.jpg` | Sección Nosotros |
 | `servicio-corporativo.jpg`, `servicio-minero.jpg`, `servicio-industrial.jpg`, `servicio-aeropuerto.jpg`, `servicio-eventos.jpg`, `servicio-rutas.jpg` | Tarjetas de servicios |
+
+## Íconos 3D
+
+Los íconos de `web/public/icons/` provienen de [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (licencia MIT).

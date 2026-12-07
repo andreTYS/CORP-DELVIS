@@ -1,22 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { SplitText } from './fx.jsx'
-import { Building2, Mountain, Factory, Plane, PartyPopper, Route, Satellite, Gauge, BadgeCheck, Wrench, ShieldCheck, Moon, Circle } from 'lucide-react'
+// Íconos 3D (Microsoft Fluent Emoji, licencia MIT) en public/icons/*.webp
+const ALIAS = {
+  Building2: 'office', Mountain: 'mountain', Factory: 'factory', Plane: 'airplane', PartyPopper: 'party', Route: 'motorway',
+  Satellite: 'satellite', Gauge: 'stopwatch', BadgeCheck: 'medal', Wrench: 'wrench', ShieldCheck: 'shield', Moon: 'moon',
+}
 
-const Icons = { Building2, Mountain, Factory, Plane, PartyPopper, Route, Satellite, Gauge, BadgeCheck, Wrench, ShieldCheck, Moon, Circle }
-
-export const Icon = ({ name, ...props }) => {
-  const C = Icons[name] || Icons.Circle
-  return <C {...props} />
+export const Icon = ({ name, size = 32, className = '' }) => {
+  const file = ALIAS[name] || name
+  return <img className={`i3d ${className}`} src={`icons/${file}.webp`} width={size} height={size} alt="" aria-hidden="true" loading="lazy" draggable="false" />
 }
 
 export function Logo({ light = false }) {
   return (
     <a href="#inicio" className={`logo ${light ? 'logo--light' : ''}`} aria-label="Corporación Delvis, inicio">
       <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#ff6b00" />
+        <rect width="64" height="64" rx="14" fill="#2f6bff" />
         <path d="M16 14h16c11 0 18 7 18 18s-7 18-18 18H16z" fill="#0a1a33" />
-        <path d="M25 23h7c5 0 9 4 9 9s-4 9-9 9h-7z" fill="#ff6b00" />
+        <path d="M25 23h7c5 0 9 4 9 9s-4 9-9 9h-7z" fill="#2f6bff" />
       </svg>
       <span>
         <small>Corporación</small>

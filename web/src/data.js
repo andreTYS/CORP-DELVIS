@@ -17,10 +17,10 @@ export const NAV = [
 ]
 
 export const STATS = [
-  { value: 15, suffix: '+', label: 'Años de experiencia' },
-  { value: 120, suffix: '+', label: 'Unidades en flota' },
-  { value: 3, suffix: 'M+', label: 'Pasajeros trasladados' },
-  { value: 99, suffix: '%', label: 'Puntualidad en rutas' },
+  { value: 15, suffix: '+', label: 'Años de experiencia', icon: 'medal' },
+  { value: 120, suffix: '+', label: 'Unidades en flota', icon: 'bus' },
+  { value: 3, suffix: 'M+', label: 'Pasajeros trasladados', icon: 'worker' },
+  { value: 99, suffix: '%', label: 'Puntualidad en rutas', icon: 'alarm' },
 ]
 
 export const SERVICES = [
@@ -107,10 +107,10 @@ export const SAFETY = [
 ]
 
 export const STEPS = [
-  { n: '01', title: 'Nos cuentas tu necesidad', text: 'Número de colaboradores, horarios, sedes y tipo de operación.' },
-  { n: '02', title: 'Diseñamos la ruta', text: 'Georreferenciamos a tu personal y proponemos paraderos y tiempos.' },
-  { n: '03', title: 'Asignamos flota y equipo', text: 'Unidades adecuadas, conductores titulares y un supervisor dedicado.' },
-  { n: '04', title: 'Operamos y reportamos', text: 'Reportes de asistencia, puntualidad e incidencias cada mes.' },
+  { n: '01', icon: 'clipboard', title: 'Nos cuentas tu necesidad', text: 'Número de colaboradores, horarios, sedes y tipo de operación.' },
+  { n: '02', icon: 'map', title: 'Diseñamos la ruta', text: 'Georreferenciamos a tu personal y proponemos paraderos y tiempos.' },
+  { n: '03', icon: 'bus', title: 'Asignamos flota y equipo', text: 'Unidades adecuadas, conductores titulares y un supervisor dedicado.' },
+  { n: '04', icon: 'chart', title: 'Operamos y reportamos', text: 'Reportes de asistencia, puntualidad e incidencias cada mes.' },
 ]
 
 export const SECTORS = [

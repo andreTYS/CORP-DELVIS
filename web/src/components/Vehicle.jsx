@@ -36,11 +36,11 @@ export default function Vehicle({ kind = 'bus', spin = true, className = '' }) {
         <path d={`M150 ${bottom - 55} L175 ${top + 25} H260 L300 ${bottom - 55} H${W} V${bottom} H150 Z`} fill="#f8fafc" />
         <path d={`M182 ${top + 33} H220 V${bottom - 58} H166 Z`} fill="#0f2747" />
         <path d={`M228 ${top + 33} H256 L288 ${bottom - 58} H228 Z`} fill="#0f2747" />
-        <rect x="10" y={bottom - 30} width={W - 10} height="10" fill="#ff6b00" />
-        <rect x="10" y={bottom - 20} width={W - 10} height="5" fill="#ffc400" />
+        <rect x="10" y={bottom - 30} width={W - 10} height="10" fill="#2f6bff" />
+        <rect x="10" y={bottom - 20} width={W - 10} height="5" fill="#22d3ee" />
         <rect x={W - 12} y={bottom - 48} width="12" height="10" rx="2" fill="#fde68a" />
-        <rect x="200" y={top + 14} width="30" height="8" rx="3" fill="#ff6b00" className="beacon" />
-        <line x1="20" y1={bottom - 55} x2="5" y2={top - 5} stroke="#ff6b00" strokeWidth="3" />
+        <rect x="200" y={top + 14} width="30" height="8" rx="3" fill="#2f6bff" className="beacon" />
+        <line x1="20" y1={bottom - 55} x2="5" y2={top - 5} stroke="#2f6bff" strokeWidth="3" />
         <rect x="1" y={top - 9} width="9" height="6" fill="#ef4444" className="beacon" />
         {s.wheels.map((x) => <Wheel key={x} cx={x} cy={bottom + 6} spin={spin} />)}
       </svg>
@@ -65,9 +65,9 @@ export default function Vehicle({ kind = 'bus', spin = true, className = '' }) {
       {/* puerta */}
       <rect x={W - 90} y={top + 14} width="32" height={bottom - top - 22} rx="4" fill="#0f2747" opacity=".9" />
       {/* librea */}
-      <path d={`M10 ${bottom - 48} H${W * 0.55} L${W * 0.62} ${bottom - 25} H10 Z`} fill="#ff6b00" />
-      <path d={`M${W * 0.57} ${bottom - 48} H${W * 0.62} L${W * 0.69} ${bottom - 25} H${W * 0.64} Z`} fill="#ffc400" />
-      <path d={`M${W * 0.64} ${bottom - 48} H${W * 0.66} L${W * 0.73} ${bottom - 25} H${W * 0.71} Z`} fill="#ff6b00" />
+      <path d={`M10 ${bottom - 48} H${W * 0.55} L${W * 0.62} ${bottom - 25} H10 Z`} fill="#2f6bff" />
+      <path d={`M${W * 0.57} ${bottom - 48} H${W * 0.62} L${W * 0.69} ${bottom - 25} H${W * 0.64} Z`} fill="#22d3ee" />
+      <path d={`M${W * 0.64} ${bottom - 48} H${W * 0.66} L${W * 0.73} ${bottom - 25} H${W * 0.71} Z`} fill="#2f6bff" />
       <text x="40" y={bottom - 30} fontFamily="Montserrat, sans-serif" fontWeight="900" fontSize={s.h * 0.13} fill="#fff" letterSpacing="2">
         DELVIS
       </text>
