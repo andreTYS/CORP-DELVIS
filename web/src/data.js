@@ -26,37 +26,37 @@ export const STATS = [
 export const SERVICES = [
   {
     icon: 'Building2',
-    img: '/img/servicio-corporativo.jpg', scene: 'ciudad', vehicle: 'minibus',
+    img: 'img/servicio-corporativo.jpg', scene: 'ciudad', vehicle: 'minibus',
     title: 'Personal corporativo',
     text: 'Rutas fijas casa–oficina con paraderos optimizados, horarios puntuales y unidades confortables.',
   },
   {
     icon: 'Mountain',
-    img: '/img/servicio-minero.jpg', scene: 'mina', vehicle: 'pickup',
+    img: 'img/servicio-minero.jpg', scene: 'mina', vehicle: 'pickup',
     title: 'Transporte minero',
     text: 'Unidades 4x4 y buses preparados para altura, conductores con experiencia en vías de montaña.',
   },
   {
     icon: 'Factory',
-    img: '/img/servicio-industrial.jpg', scene: 'base', vehicle: 'bus',
+    img: 'img/servicio-industrial.jpg', scene: 'base', vehicle: 'bus',
     title: 'Industrial por turnos',
     text: 'Cobertura de turnos rotativos 24/7 para plantas, almacenes y parques industriales.',
   },
   {
     icon: 'Plane',
-    img: '/img/servicio-aeropuerto.jpg', scene: 'ciudad', vehicle: 'van',
+    img: 'img/servicio-aeropuerto.jpg', scene: 'ciudad', vehicle: 'van',
     title: 'Traslados aeropuerto',
     text: 'Recojo y traslado de ejecutivos y delegaciones con seguimiento de vuelos en tiempo real.',
   },
   {
     icon: 'PartyPopper',
-    img: '/img/servicio-eventos.jpg', scene: 'costa', vehicle: 'bus',
+    img: 'img/servicio-eventos.jpg', scene: 'costa', vehicle: 'bus',
     title: 'Eventos y turismo',
     text: 'Movilidad para congresos, team buildings, viajes corporativos y excursiones.',
   },
   {
     icon: 'Route',
-    img: '/img/servicio-rutas.jpg', scene: 'costa', vehicle: 'van',
+    img: 'img/servicio-rutas.jpg', scene: 'costa', vehicle: 'van',
     title: 'Rutas a medida',
     text: 'Diseñamos la ruta según la ubicación de tu personal y la reajustamos cuando tu operación crece.',
   },
@@ -134,7 +134,7 @@ export const CITIES = [
 // Slider principal. Coloca las fotos reales en web/public/img/ con estos nombres.
 export const SLIDES = [
   {
-    img: '/img/hero-1.jpg',
+    img: 'img/hero-1.jpg',
     scene: 'costa',
     vehicle: 'bus',
     tag: 'Transporte de personal',
@@ -142,7 +142,7 @@ export const SLIDES = [
     text: 'Rutas corporativas diseñadas a la medida, flota moderna y monitoreo GPS las 24 horas.',
   },
   {
-    img: '/img/hero-2.jpg',
+    img: 'img/hero-2.jpg',
     scene: 'mina',
     vehicle: 'pickup',
     tag: 'Operaciones mineras',
@@ -150,7 +150,7 @@ export const SLIDES = [
     text: 'Camionetas 4x4 y buses equipados para mina, con conductores capacitados para cada operación.',
   },
   {
-    img: '/img/hero-3.jpg',
+    img: 'img/hero-3.jpg',
     scene: 'ciudad',
     vehicle: 'minibus',
     tag: 'Turnos 24/7',
