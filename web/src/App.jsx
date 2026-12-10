@@ -7,7 +7,7 @@ import { VehiclePhoto } from './components/Vehicle.jsx'
 import { Photo } from './components/Scene.jsx'
 import { BookingProvider, BookingWizard, useBooking } from './components/Booking.jsx'
 import { Magnetic, SplitText } from './components/fx.jsx'
-import { BrandIcon, Counter, Icon, Logo, LogoMark, Reveal, SectionTitle, TiltCard } from './components/ui.jsx'
+import { BrandIcon, Counter, Icon, Logo, LogoImg, LogoMark, Reveal, SectionTitle, TiltCard } from './components/ui.jsx'
 import { CITIES, COMPLIANCE, PHOTO_CREDITS, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, TESTIMONIALS, DESTINATIONS, SERVICE_TYPES } from './data.js'
 
 const YEAR = new Date().getFullYear()
@@ -75,7 +75,6 @@ function Cursor() {
 
 /* ---------- Preloader: logo que se dibuja, contador y salida en persianas ---------- */
 const PANELS = 5
-const WORD = 'DELVIS'.split('')
 
 function Preloader({ onDone }) {
   const [n, setN] = useState(0)
@@ -95,25 +94,17 @@ function Preloader({ onDone }) {
         ))}
       </div>
       <motion.div className="preloader__inner" exit={{ opacity: 0, y: -60 }} transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}>
-        <div className="logo logo--light">
-          <LogoMark size={76} />
-          <span>
-            <motion.small initial={{ opacity: 0, letterSpacing: '.8em' }} animate={{ opacity: 0.75, letterSpacing: '.42em' }} transition={{ delay: 0.5, duration: 1, ease: EASE }}>
-              Corporación
-            </motion.small>
-            <strong className="preloader__word">
-              {WORD.map((l, k) => (
-                <span key={k}>
-                  <motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ delay: 0.35 + k * 0.06, duration: 0.8, ease: EASE }}>
-                    {l}
-                  </motion.span>
-                </span>
-              ))}
-            </strong>
-          </span>
-        </div>
+        <motion.div
+          className="preloader__logo"
+          initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0 }}
+          animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
+          transition={{ delay: 0.25, duration: 1.1, ease: EASE }}
+        >
+          <LogoImg light />
+          <motion.span className="preloader__sheen" initial={{ x: '-120%' }} animate={{ x: '220%' }} transition={{ delay: 1.1, duration: 1.1, ease: 'easeInOut' }} />
+        </motion.div>
         <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }}>
-          Transporte de personal · Moquegua
+          Transporte de personal minero · Sur del Perú
         </motion.p>
       </motion.div>
       <motion.div className="preloader__foot" exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
@@ -141,7 +132,7 @@ function Wipe() {
         ))}
       </div>
       <div className="wipe__logo">
-        <LogoMark size={64} />
+        <LogoMark size={70} />
       </div>
     </div>
   )
@@ -215,38 +206,74 @@ function Header() {
   )
 }
 
-/* Ruta animada sobre el hero: trazo que se dibuja, unidad que recorre y paraderos que laten */
-const ROUTE_D = 'M40 520 C 180 500, 220 380, 340 360 S 520 300, 560 200 S 700 80, 820 60'
-const STOPS = [
-  { x: 40, y: 520, label: 'Paradero 1' },
-  { x: 340, y: 360, label: 'Paradero 2' },
-  { x: 560, y: 200, label: 'Paradero 3' },
-  { x: 820, y: 60, label: 'Planta', end: true },
-]
+/* Red de cobertura animada en la portada: desde Moquegua hacia cada punto de alcance */
+const NET_HQ = CITIES.find((c) => c.hq)
+const netPt = (c) => ({ x: c.x * 14, y: c.y * 7 })
+const NET = CITIES.filter((c) => !c.hq).map((c, k) => {
+  const a = netPt(NET_HQ)
+  const b = netPt(c)
+  const mx = (a.x + b.x) / 2
+  const my = (a.y + b.y) / 2
+  const dx = b.x - a.x
+  const dy = b.y - a.y
+  const bend = (k % 2 ? 1 : -1) * 0.22
+  const d = `M${a.x} ${a.y} Q ${mx - dy * bend} ${my + dx * bend} ${b.x} ${b.y}`
+  return { ...c, ...b, d, len: Math.hypot(dx, dy) }
+})
+
 function HeroRoute() {
+  const hq = netPt(NET_HQ)
   return (
-    <svg className="hero__route" viewBox="0 0 860 580" aria-hidden="true">
+    <svg className="hero__route" viewBox="20 10 1180 650" aria-hidden="true">
       <defs>
         <linearGradient id="rg" x1="0" x2="1">
-          <stop offset="0" stopColor="#22d3ee" stopOpacity="0" />
-          <stop offset=".3" stopColor="#22d3ee" />
+          <stop offset="0" stopColor="#22d3ee" />
           <stop offset="1" stopColor="#5b8cff" />
         </linearGradient>
         <filter id="glow"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       </defs>
-      <path d={ROUTE_D} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" />
-      <motion.path d={ROUTE_D} fill="none" stroke="url(#rg)" strokeWidth="3" strokeLinecap="round" filter="url(#glow)" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.9, duration: 2.4, ease: [0.65, 0, 0.35, 1] }} />
-      {STOPS.map((p, k) => (
-        <motion.g key={p.label} initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.1 + k * 0.55, duration: 0.5, ease: EASE }} style={{ transformOrigin: `${p.x}px ${p.y}px` }}>
-          <circle cx={p.x} cy={p.y} r="16" className="hero__pulse" style={{ animationDelay: `${k * 0.6}s` }} />
-          <circle cx={p.x} cy={p.y} r="6" fill="#fff" stroke="#2f6bff" strokeWidth="3" />
-          <text x={p.end ? p.x - 14 : p.x + 14} y={p.y - 14} textAnchor={p.end ? 'end' : 'start'} className="hero__stop">{p.label}</text>
-        </motion.g>
+      {NET.map((r, k) => (
+        <g key={r.name}>
+          <path d={r.d} fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round" />
+          <motion.path d={r.d} fill="none" stroke={r.mine ? '#22d3ee' : 'url(#rg)'} strokeWidth={r.mine ? 3.5 : 2.5} strokeLinecap="round" filter="url(#glow)" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ delay: 0.8 + k * 0.2, duration: 1.2, ease: [0.65, 0, 0.35, 1] }} />
+          <circle r="5" fill="#fff" filter="url(#glow)" opacity="0">
+            <animateMotion dur={`${2.6 + r.len / 260}s`} begin={`${2.2 + k * 0.35}s`} repeatCount="indefinite" path={r.d} />
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur={`${2.6 + r.len / 260}s`} begin={`${2.2 + k * 0.35}s`} repeatCount="indefinite" />
+          </circle>
+          <motion.g initial={{ opacity: 0, scale: 0.3 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.6 + k * 0.2, duration: 0.5, ease: EASE }} style={{ transformOrigin: `${r.x}px ${r.y}px` }}>
+            <circle cx={r.x} cy={r.y} r="15" className="hero__pulse" style={{ animationDelay: `${k * 0.3}s` }} />
+            {r.mine ? (
+              <rect x={r.x - 7} y={r.y - 7} width="14" height="14" rx="3" transform={`rotate(45 ${r.x} ${r.y})`} fill="#22d3ee" stroke="#fff" strokeWidth="2.5" />
+            ) : (
+              <circle cx={r.x} cy={r.y} r="6" fill="#fff" stroke="#2f6bff" strokeWidth="3" />
+            )}
+            <text x={r.x + (r.x < hq.x ? -14 : 14)} y={r.y - 12} textAnchor={r.x < hq.x ? 'end' : 'start'} className={`hero__stop ${r.mine ? 'is-mine' : ''}`}>
+              {r.mine ? `Mina ${r.name}` : r.name}
+            </text>
+          </motion.g>
+        </g>
       ))}
-      <circle r="7" fill="#22d3ee" filter="url(#glow)">
-        <animateMotion dur="7s" begin="3.3s" repeatCount="indefinite" path={ROUTE_D} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1" />
-      </circle>
+      <motion.g initial={{ opacity: 0, scale: 0.3 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5, duration: 0.6, ease: EASE }} style={{ transformOrigin: `${hq.x}px ${hq.y}px` }}>
+        <circle cx={hq.x} cy={hq.y} r="26" className="hero__pulse" />
+        <circle cx={hq.x} cy={hq.y} r="11" fill="#2f6bff" stroke="#fff" strokeWidth="4" />
+        <text x={hq.x - 20} y={hq.y + 36} textAnchor="end" className="hero__stop is-hq">Moquegua · Sede</text>
+      </motion.g>
     </svg>
+  )
+}
+
+/* Unidades blancas de la flota que entran con cada diapositiva */
+function HeroUnits({ units, k }) {
+  return (
+    <div className="hero__units" aria-hidden="true">
+      <AnimatePresence initial={false} mode="popLayout">
+        <motion.div key={k} className={`hero__unitrow n${units.length}`} initial={{ x: '70vw', skewX: -8, filter: 'blur(8px)' }} animate={{ x: 0, skewX: 0, filter: 'blur(0px)' }} exit={{ x: '-60vw', opacity: 0, skewX: 6 }} transition={{ duration: 1.1, ease: [0.2, 0.9, 0.2, 1] }}>
+          {units.map((u) => (
+            <VehiclePhoto key={u} kind={u} className={`hero__unit hero__unit--${u}`} />
+          ))}
+        </motion.div>
+      </AnimatePresence>
+    </div>
   )
 }
 
@@ -299,18 +326,7 @@ function HeroSlider({ ready }) {
         {Array.from({ length: 7 }).map((_, k) => <i key={k} />)}
       </div>
       {ready && <HeroRoute />}
-      {ready && (
-        <div className="hero__floats container" aria-hidden="true">
-          <motion.div className="glass glass--b" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.45, duration: 0.8, ease: EASE }}>
-            <span className="glass__check"><Icon name="alarm" size={20} weight="bold" /></span>
-            <div>
-              <strong>Llegada 06:58</strong>
-              <small>Ruta Norte · 42 pasajeros</small>
-            </div>
-          </motion.div>
-        </div>
-      )}
-
+      {ready && <HeroUnits units={s.units} k={i} />}
       <motion.div className="container hero__content" style={{ y: contentY, opacity: contentO }}>
         <AnimatePresence mode="wait">
           {ready && (
@@ -508,9 +524,9 @@ function Destinations() {
     <section className="section destinations bg bg--topo" id="destinos">
       <div className="container">
         <div className="head-row">
-          <SectionTitle kicker="Destinos frecuentes" title="¿A dónde llevamos a tu equipo hoy?" />
+          <SectionTitle kicker="Minas y rutas" title="Llevamos a tu personal a mina, todos los días" />
           <Reveal delay={0.2}>
-            <p className="head-row__text">Elige un destino y arma tu reserva en segundos. Atendemos rutas urbanas, parques industriales, aeropuerto y operaciones mineras en todo el país.</p>
+            <p className="head-row__text">Cuajone, Quellaveco y Toquepala son nuestras rutas principales. Elige un destino y arma tu reserva en segundos.</p>
           </Reveal>
         </div>
         <Reveal className="dest-filters" delay={0.1}>
@@ -739,7 +755,7 @@ function Services() {
           SERVICIOS
         </motion.div>
         <div className="container hscroll__head">
-          <SectionTitle kicker="Nuestros servicios" title="Movilidad a la medida de tu operación" />
+          <SectionTitle kicker="Nuestros servicios" title="Especialistas en transporte para minería" />
           <div className="hscroll__meta">
             <span className="hscroll__count">
               <AnimatePresence mode="popLayout" initial={false}>
@@ -805,7 +821,7 @@ function Fleet() {
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <motion.div className="big-word" style={{ x: wordX }} aria-hidden="true">FLOTA</motion.div>
       <div className="container">
-        <SectionTitle light kicker="Nuestra flota" title="Unidades modernas para cada necesidad" text="Toda la flota cuenta con GPS, revisión técnica vigente y mantenimiento preventivo programado." />
+        <SectionTitle light kicker="Nuestra flota" title="Nuestras unidades" text="Buses, minibuses, vans y camionetas 4x4 blancas, con GPS, revisión técnica vigente y equipamiento para ingresar a mina. Las camionetas también se alquilan." />
         <div className="fleet" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
           <div className="fleet__tabs" role="tablist">
             {FLEET.map((v, k) => (
@@ -1044,7 +1060,7 @@ function Coverage() {
     <section className="section bg bg--grid bg--left" id="cobertura">
       <div className="container coverage">
         <div>
-          <SectionTitle kicker="Cobertura" title="Base en Moquegua, cobertura en todo el sur" text="Desde nuestra base en Moquegua atendemos las principales operaciones mineras e industriales del sur: Cuajone, Quellaveco, Toquepala, Ilo, Tacna, Arequipa y Puno." />
+          <SectionTitle kicker="Cobertura" title="Cobertura en las principales minas del sur" text="Llegamos a Cuajone, Quellaveco y Toquepala, a la fundición y el puerto de Ilo, a Tacna y Arequipa, y realizamos traslados a Cusco y Lima cuando tu operación lo requiere." />
           <Reveal className="chips">
             {CITIES.map((c) => (
               <span key={c.name} className="chip">
@@ -1065,7 +1081,7 @@ function Coverage() {
           {CITIES.map((c, k) => (
             <motion.div key={c.name} className={`map__pin ${c.hq ? 'is-hq' : ''}`} style={{ left: `${c.x}%`, top: `${c.y}%` }} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 + k * 0.1, type: 'spring' }}>
               <span />
-              <em>{c.hq ? 'Moquegua · Base' : c.name}</em>
+              <em>{c.hq ? 'Moquegua · Sede' : c.name}</em>
             </motion.div>
           ))}
         </Reveal>
@@ -1184,7 +1200,7 @@ function Footer() {
       <div className="container footer__inner">
         <div>
           <Logo light />
-          <p>Transporte de personal corporativo, minero e industrial con seguridad y puntualidad.</p>
+          <p>Transporte de personal minero, alquiler de camionetas 4x4 y movilidad corporativa en el sur del Perú.</p>
           <div className="footer__social">
             {SOCIAL.map((s) => (
               <a key={s.name} href={s.href} aria-label={s.name}>
@@ -1284,12 +1300,12 @@ export default function App() {
         <HeroSlider ready={!loading} />
         <QuoteBar />
         <Clients />
+        <Services />
+        <Fleet />
         <Destinations />
         <About />
         <Stats />
-        <Services />
         <Reserve />
-        <Fleet />
         <Safety />
         <Process />
         <Testimonials />

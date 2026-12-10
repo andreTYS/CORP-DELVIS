@@ -8,10 +8,10 @@ export const CONTACT = {
 }
 
 export const NAV = [
-  { id: 'destinos', label: 'Destinos' },
   { id: 'servicios', label: 'Servicios' },
+  { id: 'flota', label: 'Unidades' },
+  { id: 'destinos', label: 'Minas y rutas' },
   { id: 'reservar', label: 'Reservar' },
-  { id: 'flota', label: 'Flota' },
   { id: 'seguridad', label: 'Seguridad' },
   { id: 'contacto', label: 'Contacto' },
 ]
@@ -25,34 +25,34 @@ export const STATS = [
 
 export const SERVICES = [
   {
+    icon: 'Mountain',
+    img: 'img/servicio-minero.jpg', scene: 'mina', vehicle: 'bus',
+    title: 'Transporte de personal minero',
+    text: 'Traslado de trabajadores a Cuajone, Quellaveco y Toquepala en buses y minibuses preparados para altura, con conductores acreditados en vías de montaña.',
+  },
+  {
+    icon: 'Truck',
+    img: 'img/hero-2.jpg', scene: 'mina', vehicle: 'pickup',
+    title: 'Alquiler de camionetas 4x4',
+    text: 'Camionetas doble cabina equipadas para mina (circulina, pértiga, jaula antivuelco, kit de emergencia), con o sin conductor, por día, mes o proyecto.',
+  },
+  {
     icon: 'Building2',
     img: 'img/servicio-corporativo.jpg', scene: 'ciudad', vehicle: 'minibus',
     title: 'Personal corporativo',
     text: 'Rutas fijas casa–oficina con paraderos optimizados, horarios puntuales y unidades confortables.',
   },
   {
-    icon: 'Mountain',
-    img: 'img/servicio-minero.jpg', scene: 'mina', vehicle: 'pickup',
-    title: 'Transporte minero',
-    text: 'Unidades 4x4 y buses preparados para altura, conductores con experiencia en vías de montaña.',
-  },
-  {
     icon: 'Factory',
     img: 'img/servicio-industrial.jpg', scene: 'base', vehicle: 'bus',
-    title: 'Industrial por turnos',
-    text: 'Cobertura de turnos rotativos 24/7 para plantas, almacenes y parques industriales.',
+    title: 'Turnos mineros e industriales',
+    text: 'Cambios de guardia 24/7 para mina, fundición de Ilo, plantas y almacenes, con unidades de respaldo.',
   },
   {
     icon: 'Plane',
     img: 'img/servicio-aeropuerto.jpg', scene: 'ciudad', vehicle: 'van',
     title: 'Traslados aeropuerto',
     text: 'Recojo y traslado de ejecutivos y delegaciones con seguimiento de vuelos en tiempo real.',
-  },
-  {
-    icon: 'PartyPopper',
-    img: 'img/servicio-eventos.jpg', scene: 'costa', vehicle: 'bus',
-    title: 'Eventos y turismo',
-    text: 'Movilidad para congresos, team buildings, viajes corporativos y excursiones.',
   },
   {
     icon: 'Route',
@@ -69,7 +69,7 @@ export const FLEET = [
     seats: 50,
     kind: 'bus',
     features: ['Aire acondicionado', 'Asientos reclinables', 'Cinturón en cada asiento', 'Cámaras internas'],
-    use: 'Rutas de alta demanda y viajes interprovinciales.',
+    use: 'Traslado de personal a mina y cambios de guardia.',
     specs: { Capacidad: 100, Confort: 95, 'Todo terreno': 45 },
   },
   {
@@ -78,7 +78,7 @@ export const FLEET = [
     seats: 30,
     kind: 'minibus',
     features: ['Ideal para turnos', 'Ingreso a zonas urbanas', 'GPS + botón de pánico', 'Wi-Fi a bordo'],
-    use: 'Rutas urbanas y plantas industriales.',
+    use: 'Turnos en mina, fundición y plantas industriales.',
     specs: { Capacidad: 60, Confort: 80, 'Todo terreno': 55 },
   },
   {
@@ -92,11 +92,11 @@ export const FLEET = [
   },
   {
     key: 'pickup',
-    name: 'Camioneta 4x4',
+    name: 'Camioneta 4x4 · Alquiler',
     seats: 4,
     kind: 'pickup',
-    features: ['Doble cabina 4x4', 'Equipada para mina', 'Circulina y pértiga', 'Kit de emergencia'],
-    use: 'Operaciones mineras y supervisión de campo.',
+    features: ['Doble cabina 4x4', 'Jaula antivuelco', 'Circulina y pértiga', 'Disponible en alquiler'],
+    use: 'Alquiler para operaciones mineras y supervisión de campo, con o sin conductor.',
     specs: { Capacidad: 10, Confort: 70, 'Todo terreno': 100 },
   },
 ]
@@ -118,20 +118,19 @@ export const STEPS = [
 ]
 
 export const SECTORS = [
-  'Minería', 'Agroindustria', 'Retail', 'Manufactura', 'Construcción', 'Energía',
-  'Logística', 'Salud', 'Banca', 'Call centers', 'Educación', 'Hidrocarburos',
+  'Minería', 'Contratistas mineros', 'Fundición y refinería', 'Construcción', 'Energía',
+  'Hidrocarburos', 'Agroindustria', 'Logística', 'Manufactura', 'Puertos', 'Gobierno regional', 'Salud',
 ]
 
-// Mapa regional (coordenadas relativas en %). Base de operaciones: Moquegua.
+// Mapa regional de cobertura (coordenadas relativas en %). Sede: Moquegua.
 export const CITIES = [
   { name: 'Moquegua', x: 50, y: 60, hq: true },
-  { name: 'Cuajone', x: 64, y: 47 },
-  { name: 'Quellaveco', x: 72, y: 55 },
-  { name: 'Toquepala', x: 63, y: 72 },
+  { name: 'Cuajone', x: 64, y: 47, mine: true },
+  { name: 'Quellaveco', x: 72, y: 55, mine: true },
+  { name: 'Toquepala', x: 63, y: 72, mine: true },
   { name: 'Ilo', x: 28, y: 80 },
   { name: 'Tacna', x: 72, y: 88 },
   { name: 'Arequipa', x: 32, y: 30 },
-  { name: 'Puno', x: 82, y: 26 },
   { name: 'Cusco', x: 66, y: 9 },
   { name: 'Lima', x: 10, y: 8 },
 ]
@@ -139,28 +138,31 @@ export const CITIES = [
 // Slider principal. Coloca las fotos reales en web/public/img/ con estos nombres.
 export const SLIDES = [
   {
-    img: 'img/hero-1.jpg',
-    scene: 'costa',
+    img: 'img/servicio-minero.jpg',
+    scene: 'mina',
     vehicle: 'bus',
-    tag: 'Transporte de personal',
-    title: ['Movemos a tu equipo', 'con seguridad y puntualidad'],
-    text: 'Rutas corporativas diseñadas a la medida, flota moderna y monitoreo GPS las 24 horas.',
+    units: ['bus', 'van'],
+    tag: 'Transporte de personal minero',
+    title: ['Tu personal llega a mina', 'seguro y a tiempo'],
+    text: 'Buses, minibuses y vans blancas con GPS para Cuajone, Quellaveco y Toquepala. Conductores con experiencia en vías de montaña.',
   },
   {
     img: 'img/hero-2.jpg',
     scene: 'mina',
     vehicle: 'pickup',
-    tag: 'Operaciones mineras',
-    title: ['Experiencia en altura', 'y vías de montaña'],
-    text: 'Camionetas 4x4 y buses equipados para mina, con conductores capacitados para cada operación.',
+    units: ['pickup'],
+    tag: 'Alquiler de camionetas 4x4',
+    title: ['Camionetas 4x4', 'listas para mina'],
+    text: 'Doble cabina con circulina, pértiga y jaula antivuelco. Alquiler por día, mes o proyecto, con o sin conductor.',
   },
   {
-    img: 'img/hero-3.jpg',
-    scene: 'ciudad',
+    img: 'img/hero-1.jpg',
+    scene: 'costa',
     vehicle: 'minibus',
+    units: ['minibus', 'pickup'],
     tag: 'Turnos 24/7',
-    title: ['Tu operación no se detiene,', 'nosotros tampoco'],
-    text: 'Cobertura de turnos rotativos día y noche para plantas, almacenes y centros de distribución.',
+    title: ['Cambios de guardia', 'sin detener tu operación'],
+    text: 'Cubrimos turnos rotativos día y noche en mina, fundición, puerto y plantas, con unidades de respaldo.',
   },
 ]
 
@@ -201,18 +203,17 @@ export const PHOTO_CREDITS = [
 export const DESTINATIONS = [
   { name: 'Mina Cuajone', region: 'Torata, Moquegua', km: 35, time: '1 h', tag: 'Minería', img: 'img/servicio-minero.jpg', servicio: 'Minero' },
   { name: 'Mina Quellaveco', region: 'Moquegua', km: 40, time: '1 h', tag: 'Minería', img: 'img/hero-2.jpg', servicio: 'Minero' },
+  { name: 'Mina Toquepala', region: 'Ilabaya, Tacna', km: 120, time: '2 h 30', tag: 'Minería', img: 'img/servicio-industrial.jpg', servicio: 'Minero' },
   { name: 'Moquegua – Samegua', region: 'Rutas urbanas', km: 8, time: '20 min', tag: 'Corporativo', img: 'img/nosotros.jpg', servicio: 'Personal corporativo' },
   { name: 'Ilo – Puerto y fundición', region: 'Costa de Moquegua', km: 95, time: '1 h 20', tag: 'Industrial', img: 'img/servicio-rutas.jpg', servicio: 'Turnos industriales' },
-  { name: 'Mina Toquepala', region: 'Ilabaya, Tacna', km: 120, time: '2 h 30', tag: 'Minería', img: 'img/servicio-industrial.jpg', servicio: 'Minero' },
   { name: 'Aeropuerto de Tacna', region: 'Tacna', km: 160, time: '2 h 15', tag: 'Aeropuerto', img: 'img/hero-3.jpg', servicio: 'Aeropuerto' },
   { name: 'Arequipa', region: 'Sur', km: 230, time: '3 h 30', tag: 'Corporativo', img: 'img/hero-1.jpg', servicio: 'Personal corporativo' },
-  { name: 'Puno', region: 'Altiplano', km: 270, time: '5 h', tag: 'Evento / viaje', img: 'img/servicio-eventos.jpg', servicio: 'Evento / viaje' },
 ]
 
 export const SERVICE_TYPES = [
+  { key: 'Minero', icon: 'Mountain', text: 'Personal a mina' },
+  { key: 'Alquiler de camioneta', icon: 'Truck', text: 'Camionetas 4x4 para mina' },
   { key: 'Personal corporativo', icon: 'Building2', text: 'Rutas casa–oficina' },
-  { key: 'Minero', icon: 'Mountain', text: 'Operaciones en altura' },
   { key: 'Turnos industriales', icon: 'Factory', text: 'Turnos rotativos 24/7' },
   { key: 'Aeropuerto', icon: 'Plane', text: 'Traslados y recojos' },
-  { key: 'Evento / viaje', icon: 'PartyPopper', text: 'Congresos y excursiones' },
 ]

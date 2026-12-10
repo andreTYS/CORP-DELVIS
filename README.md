@@ -42,11 +42,14 @@ Para usar fotos propias, reemplaza los archivos manteniendo el nombre; si falta 
 
 ## Logo
 
-Archivos en `web/public/brand/`:
+Logo oficial de la empresa, en `web/public/brand/`:
 
-- `logo-mark.svg`: isotipo en vector, para usar a cualquier tamaño.
-- `logo-isotipo.png`: isotipo en 512 px, para redes sociales y avatar.
-- `logo-horizontal.png`: logo completo para fondos claros.
-- `logo-horizontal-blanco.png`: logo completo para fondos oscuros.
+- `delvis-logo-original.jpg`: archivo original entregado por la empresa.
+- `delvis-logo.png` / `.webp`: logo completo con fondo transparente, para fondos claros.
+- `delvis-logo-blanco.png` / `.webp`: versión blanca para fondos oscuros.
+- `delvis-icono.png` y `delvis-icono-blanco.png`: solo el símbolo (edificios), para favicon y avatar.
+- `anterior/`: propuesta de logo anterior, ya no se usa en la web.
+
+Para la mejor calidad, conviene reemplazarlos por el logo en vector (SVG, AI o PDF) cuando la empresa lo tenga.
 
 Los íconos de redes sociales y WhatsApp vienen de `react-icons` (Font Awesome, licencia CC BY 4.0).

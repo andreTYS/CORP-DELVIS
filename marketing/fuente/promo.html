@@ -1,0 +1,176 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#061634}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 70% at 80% 0%,#133a8a 0%,#061634 60%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:44px 44px}
+.scene{position:absolute;inset:0;opacity:0;animation:show var(--len) var(--at) linear both}
+@keyframes show{0%{opacity:0}3%{opacity:1}97%{opacity:1}100%{opacity:0}}
+.a{animation:var(--k,up) var(--dur,.8s) cubic-bezier(.2,.8,.2,1) calc(var(--at) + var(--d,0s)) both}
+@keyframes up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-140px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(140px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes mask{from{clip-path:inset(0 0 100% 0);transform:translateY(40px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes wipeR{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.brand{font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.02em}
+.accent{color:#22d3ee}
+.chip{display:inline-flex;align-items:center;gap:16px;padding:18px 34px;border-radius:99px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);font-weight:700;font-size:34px;backdrop-filter:blur(10px)}
+.chip i{width:16px;height:16px;border-radius:50%;background:#22d3ee;box-shadow:0 0 18px #22d3ee}
+
+/* shutter */
+.shutter{position:absolute;inset:0;display:flex;z-index:50;pointer-events:none}
+.shutter b{flex:1;margin-right:-1px;background:#061634;background-image:radial-gradient(rgba(255,255,255,.06) 2px,transparent 2px);background-size:44px 44px;position:relative;animation:shut .9s cubic-bezier(.76,0,.24,1) calc(var(--t) + var(--k)*70ms) both}
+.shutter b::after{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#2f6bff,#22d3ee)}
+@keyframes shut{from{transform:none}to{transform:translateY(-101%)}}
+.shutter.pass b{animation:pass 2.2s cubic-bezier(.76,0,.24,1) calc(var(--t) + var(--k)*70ms) both}
+@keyframes pass{0%{transform:translateY(101%)}40%,60%{transform:none}100%{transform:translateY(-101%)}}
+@keyframes shutIn{from{transform:translateY(101%)}to{transform:none}}
+
+/* S1 logo */
+.s1{display:grid;place-items:center;text-align:center}
+.mark{width:300px;height:300px;filter:drop-shadow(0 40px 80px rgba(47,107,255,.8))}
+.mark .road{stroke-dasharray:120;animation:draw 1.2s ease calc(var(--at) + .5s) both}
+@keyframes draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+.word{display:flex;justify-content:center;font-size:170px;line-height:1;margin-top:50px}
+.word span{display:inline-block;animation:mask .7s cubic-bezier(.2,.8,.2,1) calc(var(--at) + .9s + var(--i)*80ms) both}
+.corp{font-size:44px;letter-spacing:.5em;font-weight:700;opacity:.75;margin-right:-.5em}
+.tag{margin-top:60px;font-size:36px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.6)}
+
+/* photo scenes */
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb var(--len) linear var(--at) both}
+@keyframes kb{from{transform:scale(1.25) translateX(3%)}to{transform:scale(1.05)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,52,.85) 0%,rgba(6,22,52,.45) 40%,rgba(6,22,52,.75) 65%,#061634 100%)}
+.big{text-shadow:0 6px 30px rgba(0,0,0,.45);font-size:118px;font-weight:800;line-height:1.02;letter-spacing:-.035em}
+.lead{font-size:42px;line-height:1.4;color:rgba(255,255,255,.8);font-weight:500}
+.pad{position:absolute;left:90px;right:90px}
+.van{position:absolute;bottom:150px;width:900px;left:50%;margin-left:-450px;animation:drive 1.6s cubic-bezier(.2,.9,.2,1) calc(var(--at) + .3s) both, bob .5s ease-in-out infinite;filter:drop-shadow(0 40px 30px rgba(0,0,0,.5))}
+@keyframes drive{from{transform:translateX(-1300px) skewX(-8deg);filter:blur(6px)}70%{transform:translateX(30px) skewX(2deg)}to{transform:none}}
+.lines{position:absolute;bottom:180px;left:0;width:500px;height:200px;background:repeating-linear-gradient(180deg,transparent 0 30px,rgba(34,211,238,.5) 30px 34px);mask:linear-gradient(90deg,transparent,#000);animation:lines 1.6s calc(var(--at) + .3s) both}
+@keyframes lines{0%{opacity:0;transform:translateX(-400px)}30%{opacity:1}100%{opacity:0;transform:translateX(200px)}}
+
+/* destinations */
+.dest{position:relative;height:286px;border-radius:44px;overflow:hidden;margin-bottom:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);border:2px solid rgba(255,255,255,.15)}
+.dest .bgp{position:absolute;inset:0;background-size:cover;background-position:center}
+.dest::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,22,52,.92) 0%,rgba(6,22,52,.2) 75%)}
+.dest .tx{position:absolute;z-index:1;left:50px;top:50%;transform:translateY(-50%)}
+.dest small{font-size:28px;font-weight:700;color:#22d3ee;letter-spacing:.12em;text-transform:uppercase}
+.dest h3{font-size:66px;font-weight:800;letter-spacing:-.03em;margin:6px 0 14px}
+.dest .m{display:flex;gap:16px}
+.dest .m span{font-size:28px;font-weight:700;padding:8px 22px;border-radius:99px;background:rgba(255,255,255,.16)}
+.route{display:flex;align-items:center;gap:22px;font-size:34px;font-weight:700}
+.route em{flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,#2f6bff,#22d3ee);transform-origin:left;animation:wipeR 1.2s ease calc(var(--at) + .6s) both}
+
+/* fleet */
+.fl{position:absolute;left:0;right:0;top:640px;height:700px;display:grid;place-items:center}
+.fl .u{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;opacity:0;animation:unit 2.2s calc(var(--at) + var(--u)*2.2s) both}
+@keyframes unit{0%{opacity:0;transform:translateX(900px) skewX(-10deg)}14%{opacity:1;transform:translateX(-20px)}20%{transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-900px) skewX(8deg)}}
+.fl img{width:var(--w);filter:drop-shadow(0 50px 40px rgba(0,0,0,.6))}
+.fl .u h4{margin-top:30px;font-size:74px;font-weight:800;letter-spacing:-.03em}
+.fl .u p{font-size:38px;color:#22d3ee;font-weight:700}
+.floor{position:absolute;left:10%;right:10%;top:1180px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,107,255,.55),transparent)}
+.prog{position:absolute;left:90px;right:90px;bottom:200px;display:flex;gap:16px}
+.prog b{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}
+.prog b::after{content:'';display:block;height:100%;background:linear-gradient(90deg,#2f6bff,#22d3ee);animation:wipeR 2.2s linear calc(var(--at) + var(--u)*2.2s) both}
+
+/* trust */
+.list{display:grid;gap:30px}
+.it{display:flex;align-items:center;gap:36px;padding:40px 46px;border-radius:36px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14)}
+.it svg{flex:none;width:96px;height:96px;padding:22px;border-radius:26px;background:linear-gradient(135deg,#2f6bff,#1840c8);box-shadow:0 20px 40px -10px rgba(47,107,255,.8)}
+.it h5{font-size:46px;font-weight:800;letter-spacing:-.02em}
+.it p{font-size:30px;color:rgba(255,255,255,.65);font-weight:500}
+
+/* cta */
+.cta{display:grid;justify-items:center;text-align:center}
+.wa{display:inline-flex;align-items:center;gap:26px;padding:34px 56px;border-radius:99px;background:#22c55e;font-size:50px;font-weight:800;box-shadow:0 30px 70px -20px rgba(34,197,94,.9);animation:pop .7s calc(var(--at) + 1s) both, pulse 1.4s ease-in-out calc(var(--at) + 1.7s) infinite}
+@keyframes pulse{50%{box-shadow:0 30px 70px -20px rgba(34,197,94,.9),0 0 0 26px rgba(34,197,94,.18)}}
+.bar{position:absolute;left:0;bottom:0;height:12px;width:100%;background:linear-gradient(90deg,#2f6bff,#22d3ee);transform-origin:left;animation:grow 23s linear both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style></head><body><div class="stage"><div class="dots"></div>
+
+<!-- S1 logo 0-3.6 -->
+<section class="scene s1" style="--at:0s;--len:3.6s">
+ <div>
+  <svg class="mark a" style="--k:pop;--d:.3s" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82ff"/><stop offset="1" stop-color="#1840c8"/></linearGradient></defs>
+   <rect width="64" height="64" rx="16" fill="url(#g)"/>
+   <path class="road" d="M20 48.5 V15.5 H30.5 A16.5 16.5 0 0 1 30.5 48.5 H27" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+   <path d="M20 48.5 V15.5 H30.5 A16.5 16.5 0 0 1 30.5 48.5 H27" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="3.2 3.2"/>
+   <circle cx="20" cy="49.5" r="5.4" fill="#22d3ee" stroke="#fff" stroke-width="2.2"/></svg>
+  <div class="corp a" style="--d:.8s;margin-top:60px">CORPORACIÓN</div>
+  <div class="word brand" style="margin-top:10px"><span style="--i:0">D</span><span style="--i:1">E</span><span style="--i:2">L</span><span style="--i:3">V</span><span style="--i:4">I</span><span style="--i:5">S</span></div>
+  <div class="tag a" style="--d:1.6s">Transporte de personal · Moquegua</div>
+ </div>
+</section>
+
+<!-- S2 hero 3.6-8 -->
+<section class="scene" style="--at:3.6s;--len:4.4s">
+ <div class="photo" style="background-image:url(../../web/public/img/hero-1.jpg)"></div><div class="shade"></div>
+ <div class="pad" style="top:250px">
+  <div class="chip a" style="--d:.2s"><i></i>Minería · Industria · Corporativo</div>
+  <h1 class="big a" style="--d:.4s;margin-top:50px">Llevamos a<br>tu equipo<br><span class="accent">seguro y a tiempo</span></h1>
+ </div>
+ <div class="lines"></div>
+ <img class="van" src="../../web/public/img/flota/van.webp">
+</section>
+
+<!-- S3 destinos 8-12.4 -->
+<section class="scene" style="--at:8s;--len:4.4s">
+ <div class="pad" style="top:200px">
+  <div class="chip a"><i></i>Rutas desde Moquegua</div>
+  <h2 class="big a" style="--d:.15s;font-size:96px;margin:36px 0 50px">¿A dónde llevamos<br>a tu equipo?</h2>
+  <div class="dest a" style="--k:right;--d:.4s"><div class="bgp" style="background-image:url(../../web/public/img/servicio-minero.jpg)"></div><div class="tx"><small>Minería</small><h3>Mina Cuajone</h3><div class="m"><span>≈ 35 km</span><span>≈ 1 h</span></div></div></div>
+  <div class="dest a" style="--k:right;--d:.6s"><div class="bgp" style="background-image:url(../../web/public/img/hero-2.jpg)"></div><div class="tx"><small>Minería</small><h3>Mina Quellaveco</h3><div class="m"><span>≈ 40 km</span><span>≈ 1 h</span></div></div></div>
+  <div class="dest a" style="--k:right;--d:.8s"><div class="bgp" style="background-image:url(../../web/public/img/servicio-industrial.jpg)"></div><div class="tx"><small>Minería</small><h3>Mina Toquepala</h3><div class="m"><span>≈ 120 km</span><span>≈ 2 h 30</span></div></div></div>
+  <div class="dest a" style="--k:right;--d:1s"><div class="bgp" style="background-image:url(../../web/public/img/hero-3.jpg)"></div><div class="tx"><small>Aeropuerto</small><h3>Tacna e Ilo</h3><div class="m"><span>Traslados 24/7</span></div></div></div>
+ </div>
+</section>
+
+<!-- S4 flota 12.4-21.2? keep 4 units x2.2 = 8.8 -> too long; use 3 units -->
+<section class="scene" style="--at:12.4s;--len:6.8s">
+ <div class="pad" style="top:200px">
+  <div class="chip a"><i></i>Nuestra flota</div>
+  <h2 class="big a" style="--d:.15s;font-size:100px;margin-top:40px">Unidades<br><span class="accent">modernas</span></h2>
+ </div>
+ <div class="floor"></div>
+ <div class="fl">
+  <div class="u" style="--u:0;--w:960px"><img src="../../web/public/img/flota/bus.webp"><h4>Bus Ejecutivo</h4><p>Hasta 50 asientos</p></div>
+  <div class="u" style="--u:1;--w:900px"><img src="../../web/public/img/flota/minibus.webp"><h4>Minibús / Sprinter</h4><p>15 a 30 asientos</p></div>
+  <div class="u" style="--u:2;--w:860px"><img src="../../web/public/img/flota/pickup.webp"><h4>Camioneta 4×4</h4><p>Todo terreno · minería</p></div>
+ </div>
+ <div class="prog" style="--at:12.4s"><b style="--u:0"></b><b style="--u:1"></b><b style="--u:2"></b></div>
+</section>
+
+<!-- S5 seguridad 19.2-22.6? -->
+<section class="scene" style="--at:19.2s;--len:4.2s">
+ <div class="pad" style="top:330px">
+  <div class="chip a"><i></i>Seguridad primero</div>
+  <h2 class="big a" style="--d:.15s;font-size:100px;margin:40px 0 70px">Tranquilidad<br>en cada viaje</h2>
+  <div class="list">
+   <div class="it a" style="--k:left;--d:.4s"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><h5>GPS 24/7</h5><p>Monitoreo de cada unidad en tiempo real</p></div></div>
+   <div class="it a" style="--k:left;--d:.6s"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><div><h5>Conductores certificados</h5><p>Experiencia en rutas mineras y de altura</p></div></div>
+   <div class="it a" style="--k:left;--d:.8s"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h5>SOAT y seguros vigentes</h5><p>Unidades autorizadas por el MTC</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- S6 CTA 23.4-28 -->
+<section class="scene cta" style="--at:23.4s;--len:4.8s;animation-name:showEnd">
+ <div class="pad" style="top:360px">
+  <svg class="a" style="--k:pop;width:220px;height:220px;filter:drop-shadow(0 30px 60px rgba(47,107,255,.8))" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M20 48.5 V15.5 H30.5 A16.5 16.5 0 0 1 30.5 48.5 H27" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M20 48.5 V15.5 H30.5 A16.5 16.5 0 0 1 30.5 48.5 H27" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="3.2 3.2"/><circle cx="20" cy="49.5" r="5.4" fill="#22d3ee" stroke="#fff" stroke-width="2.2"/></svg>
+  <div class="corp a" style="--d:.15s;margin-top:40px;font-size:36px">CORPORACIÓN</div>
+  <div class="brand a" style="--d:.25s;font-size:130px;line-height:1">DELVIS</div>
+  <h2 class="a" style="--d:.5s;font-size:64px;font-weight:800;margin:80px 0 20px;letter-spacing:-.02em">Cotiza tu servicio hoy</h2>
+  <p class="lead a" style="--d:.65s;margin-bottom:70px">Propuesta a medida en menos de 24 horas</p>
+  <div class="wa"><svg width="60" height="60" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>+51 987 613 824</div>
+  <p class="lead a" style="--d:1.3s;margin-top:60px;font-size:34px">administracion@corporaciondelvis.com</p>
+ </div>
+</section>
+<style>@keyframes showEnd{0%{opacity:0}5%{opacity:1}100%{opacity:1}}</style>
+
+<!-- persianas: apertura y transiciones -->
+<div class="shutter" style="--t:0s"><b style="--k:0"></b><b style="--k:1"></b><b style="--k:2"></b><b style="--k:3"></b><b style="--k:4"></b><b style="--k:5"></b></div>
+<div class="shutter pass" style="--t:22.2s"><b style="--k:0"></b><b style="--k:1"></b><b style="--k:2"></b><b style="--k:3"></b><b style="--k:4"></b><b style="--k:5"></b></div>
+<div class="bar" style="animation-duration:28s"></div>
+</div></body></html>
