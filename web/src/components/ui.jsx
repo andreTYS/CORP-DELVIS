@@ -8,7 +8,7 @@ import {
 
 // Íconos de línea (Phosphor Icons, MIT): minimalistas y coherentes en todo el sitio.
 const ICONS = {
-  Building2: Buildings, Mountain: Mountains, Factory, Plane: AirplaneTilt, PartyPopper: CalendarCheck, Route: Path,
+  Building2: Buildings, Mountain: Mountains, Factory, Plane: AirplaneTilt, PartyPopper: CalendarCheck, Route: Path, Truck: Jeep,
   Satellite: GpsFix, Gauge, BadgeCheck: SealCheck, Wrench, ShieldCheck, Moon,
   satellite: GpsFix, shield: ShieldCheck, phone: Phone, email: EnvelopeSimple, pin: MapPin, alarm: Clock, medal: Medal,
   bus: Bus, minibus: Bus, car: Van, van: Van, pickup: Jeep, worker: UsersThree, clipboard: ClipboardText, map: MapTrifold,
@@ -26,32 +26,35 @@ export const BrandIcon = ({ name, size = 16 }) => {
   return C ? <C size={size} aria-hidden="true" /> : null
 }
 
-// Isotipo: una ruta que dibuja la "D" de Delvis, con su punto de partida.
-export function LogoMark({ size = 40 }) {
+// Logo oficial de Corporación Delvis (archivos en public/brand).
+export function LogoMark({ size = 40, light = true }) {
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" className="logo__mark">
-      <defs>
-        <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#3b82ff" />
-          <stop offset="1" stopColor="#1840c8" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="16" fill="url(#logo-g)" />
-      <path className="logo__road" d="M20 48.5 V15.5 H30.5 A16.5 16.5 0 0 1 30.5 48.5 H27" fill="none" stroke="#fff" strokeWidth="9" strokeLinejoin="round" />
-      <path className="logo__lane" d="M20 48.5 V15.5 H30.5 A16.5 16.5 0 0 1 30.5 48.5 H27" fill="none" stroke="#1d4ed8" strokeWidth="1.6" strokeDasharray="3.2 3.2" />
-      <circle className="logo__dot" cx="20" cy="49.5" r="5.4" fill="#22d3ee" stroke="#fff" strokeWidth="2.2" />
-    </svg>
+    <img
+      src={`brand/delvis-icono${light ? '-blanco' : ''}.webp`}
+      alt=""
+      aria-hidden="true"
+      className="logo__mark"
+      style={{ height: size, width: 'auto' }}
+      draggable="false"
+    />
+  )
+}
+
+export function LogoImg({ light = false, className = '' }) {
+  return (
+    <img
+      src={`brand/delvis-logo${light ? '-blanco' : ''}.webp`}
+      alt="Corporación Delvis · Transporte y Logística Corporativa"
+      className={`logo__img ${className}`}
+      draggable="false"
+    />
   )
 }
 
 export function Logo({ light = false }) {
   return (
     <a href="#inicio" className={`logo ${light ? 'logo--light' : ''}`} aria-label="Corporación Delvis, inicio">
-      <LogoMark />
-      <span>
-        <small>Corporación</small>
-        <strong>DELVIS</strong>
-      </span>
+      <LogoImg light={light} />
     </a>
   )
 }

@@ -9,7 +9,7 @@ import { CONTACT, DESTINATIONS, SERVICE_TYPES } from '../data.js'
 /* ---------- Estado compartido de la reserva ---------- */
 const BookingCtx = createContext(null)
 const INITIAL = {
-  servicio: 'Personal corporativo',
+  servicio: 'Minero',
   origen: 'Moquegua',
   destino: '',
   viaje: 'Ida y vuelta',
@@ -40,6 +40,10 @@ export const useBooking = () => useContext(BookingCtx)
 
 /* ---------- Unidad recomendada según pasajeros ---------- */
 export function recommend(pax, servicio) {
+  if (servicio === 'Alquiler de camioneta') {
+    const units = Math.ceil(pax / 4)
+    return { kind: 'pickup', label: units > 1 ? `${units} camionetas 4x4` : 'Camioneta 4x4', units }
+  }
   if (servicio === 'Minero' && pax <= 4) return { kind: 'pickup', label: 'Camioneta 4x4', units: 1 }
   if (pax <= 15) return { kind: 'van', label: 'Van / Sprinter', units: 1 }
   if (pax <= 30) return { kind: 'minibus', label: 'Minibús', units: 1 }

@@ -945,3 +945,44 @@ img, svg { display: block; max-width: 100%; }
   .preloader__van { height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .vphoto img, .vphoto__shine, .vphoto__shadow { animation: none !important; } }
+
+/* ================= V7 · LOGO OFICIAL ================= */
+.logo__img { display: block; height: 50px; width: auto; }
+.logo--light .logo__img { height: 54px; }
+.logo__mark { border-radius: 0 !important; box-shadow: none !important; }
+.preloader__logo { position: relative; overflow: hidden; padding: 6px 10px; }
+.preloader__logo .logo__img { height: clamp(70px, 11vw, 150px); }
+.preloader__sheen { display: none; position: absolute; top: 0; bottom: 0; left: 0; width: 35%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); mix-blend-mode: overlay; pointer-events: none; }
+.wipe__logo .logo__mark { filter: drop-shadow(0 16px 30px rgba(47,107,255,.6)); }
+@media (max-width: 760px) { .logo__img { height: 40px; } .preloader__logo .logo__img { height: auto; width: 86vw; } }
+
+/* ================= V7 · PORTADA: RED DE COBERTURA + UNIDADES ================= */
+.hero__route { right: 2% !important; top: 17% !important; width: min(46vw, 740px) !important; opacity: 1 !important; }
+.hero__stop { font-size: 17px; }
+.hero__stop.is-mine { fill: #a5f3fc; font-weight: 800; }
+.hero__stop.is-hq { font-size: 20px; font-weight: 800; }
+.hero__units { position: absolute; z-index: 2; right: 4%; bottom: 15%; width: min(46vw, 740px); height: 29vh; pointer-events: none; }
+.hero__unitrow { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; }
+.hero__unit { position: relative; }
+.hero__unit img { display: block; height: 100%; width: auto; filter: drop-shadow(0 30px 28px rgba(0,0,0,.55)); }
+.hero__unit .vphoto__shadow { display: none; }
+.hero__unit--bus { height: 100%; z-index: 1; }
+.hero__unit--van { height: 52%; margin-left: -9%; z-index: 2; }
+.hero__unit--pickup { height: 82%; }
+.hero__unit--minibus { height: 88%; z-index: 1; }
+.hero__unitrow.n2 .hero__unit--van { height: 56%; }
+.hero__units::after { content: ''; position: absolute; left: 8%; right: 0; bottom: -4%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); z-index: -1; }
+@media (max-width: 980px) {
+  .hero__route { width: 100vw !important; right: -6% !important; top: 14% !important; opacity: .35 !important; }
+  .hero__units { right: 50%; transform: translateX(50%); width: 92vw; height: 20vh; bottom: 17%; }
+}
+@media (max-width: 760px) {
+  .hero__units { top: 112px; bottom: auto; right: 4%; left: 4%; width: auto; transform: none; height: 118px; }
+  .hero__text > .tag { display: none; }
+  .hero__text { padding-top: 128px; }
+  .hero__text > p { font-size: .98rem; }
+  .hero__bars, .hero__count { display: none !important; }
+  .hero__units::after { display: none; }
+  .hero__route { opacity: .25 !important; }
+}
+.hero__scroll { display: none !important; }
