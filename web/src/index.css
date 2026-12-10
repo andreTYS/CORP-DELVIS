@@ -982,6 +982,7 @@ img, svg { display: block; max-width: 100%; }
   .hero__text { padding-top: 128px; }
   .hero__text > p { font-size: .98rem; }
   .hero__bars, .hero__count { display: none !important; }
+  .hero__arrows { margin-left: auto; }
   .hero__units::after { display: none; }
   .hero__route { opacity: .25 !important; }
 }

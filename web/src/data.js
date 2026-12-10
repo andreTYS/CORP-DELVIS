@@ -1,8 +1,8 @@
 // Datos editables del sitio. Reemplaza teléfonos, cifras y textos con los reales de la empresa.
 export const CONTACT = {
-  phone: '+51 999 999 999',
-  whatsapp: '51999999999',
-  email: 'ventas@corporaciondelvis.com',
+  phone: '+51 987 613 824',
+  whatsapp: '51987613824',
+  email: 'administracion@corporaciondelvis.com',
   address: 'Moquegua, Perú',
   hours: 'Lun – Sáb · 7:00 a 19:00 · Operación 24/7',
 }
