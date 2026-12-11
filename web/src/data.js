@@ -11,6 +11,7 @@ export const NAV = [
   { id: 'servicios', label: 'Servicios' },
   { id: 'flota', label: 'Unidades' },
   { id: 'destinos', label: 'Minas y rutas' },
+  { id: 'nosotros', label: 'Nosotros' },
   { id: 'reservar', label: 'Reservar' },
   { id: 'seguridad', label: 'Seguridad' },
   { id: 'contacto', label: 'Contacto' },
@@ -18,9 +19,9 @@ export const NAV = [
 
 export const STATS = [
   { value: 8, suffix: '', label: 'Años de experiencia', icon: 'medal' },
-  { value: 120, suffix: '+', label: 'Unidades en flota', icon: 'bus' },
-  { value: 3, suffix: 'M+', label: 'Pasajeros trasladados', icon: 'worker' },
-  { value: 99, suffix: '%', label: 'Puntualidad en rutas', icon: 'alarm' },
+  { value: 50, suffix: '+', label: 'Unidades en flota', icon: 'bus' },
+  { value: 150, suffix: ' mil+', label: 'Pasajeros trasladados', icon: 'worker' },
+  { value: 3, suffix: '', label: 'Minas principales atendidas', icon: 'chart' },
 ]
 
 export const SERVICES = [
@@ -138,6 +139,16 @@ export const CITIES = [
 // Slider principal. Coloca las fotos reales en web/public/img/ con estos nombres.
 export const SLIDES = [
   {
+    img: 'img/hero-bus.webp',
+    pos: 'left',
+    scene: 'costa',
+    vehicle: 'bus',
+    units: [],
+    tag: 'Flota moderna',
+    title: ['Buses modernos', 'para tu operación'],
+    text: 'Irizar i6S y unidades de última generación con aire acondicionado, asientos reclinables y GPS, para viajes largos y seguros.',
+  },
+  {
     img: 'img/servicio-minero.webp',
     scene: 'mina',
     vehicle: 'bus',
@@ -163,16 +174,6 @@ export const SLIDES = [
     tag: 'Turnos 24/7',
     title: ['Cambios de guardia', 'sin detener tu operación'],
     text: 'Cubrimos turnos rotativos día y noche en mina, fundición, puerto y plantas, con unidades de respaldo.',
-  },
-  {
-    img: 'img/hero-bus.webp',
-    pos: 'left',
-    scene: 'costa',
-    vehicle: 'bus',
-    units: [],
-    tag: 'Flota moderna',
-    title: ['Buses modernos', 'para tu operación'],
-    text: 'Irizar i6S y unidades de última generación con aire acondicionado, asientos reclinables y GPS, para viajes largos y seguros.',
   },
 ]
 

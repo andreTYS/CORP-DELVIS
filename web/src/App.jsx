@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import Lenis from 'lenis'
-import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Menu, Phone, Play, Quote, Send, ShieldCheck, Users, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Menu, Phone, Play, BookOpenText, Cookie, Send, ShieldCheck, Users, X } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa6'
 import { VehiclePhoto } from './components/Vehicle.jsx'
 import { Photo } from './components/Scene.jsx'
@@ -9,7 +9,7 @@ import { BookingProvider, BookingWizard, useBooking } from './components/Booking
 import { Magnetic, SplitText } from './components/fx.jsx'
 import { BrandIcon, Counter, Icon, Logo, LogoImg, LogoMark, Reveal, SectionTitle, TiltCard } from './components/ui.jsx'
 import { MAP_VIEW, MAP_DEPS, MAP_PROVS, MAP_POS } from './mapdata.js'
-import { CITIES, COMPLIANCE, PHOTO_CREDITS, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, TESTIMONIALS, DESTINATIONS, SERVICE_TYPES } from './data.js'
+import { CITIES, COMPLIANCE, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, DESTINATIONS, SERVICE_TYPES } from './data.js'
 
 const YEAR = new Date().getFullYear()
 const EASE = [0.22, 1, 0.36, 1]
@@ -1003,8 +1003,8 @@ function Safety() {
               <strong>24</strong>
             </div>
             <div>
-              <small>Puntualidad</small>
-              <strong>98%</strong>
+              <small>Rutas activas</small>
+              <strong>6</strong>
             </div>
             <div>
               <small>Incidentes hoy</small>
@@ -1042,57 +1042,6 @@ function Process() {
               <p>{s.text}</p>
             </Reveal>
           ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ---------- Testimonios ---------- */
-function Testimonials() {
-  const [i, setI] = useState(0)
-  const [dir, setDir] = useState(1)
-  const go = (d) => {
-    setDir(d)
-    setI((v) => (v + d + TESTIMONIALS.length) % TESTIMONIALS.length)
-  }
-  useEffect(() => {
-    const t = setTimeout(() => go(1), 6000)
-    return () => clearTimeout(t)
-  }, [i])
-  const t = TESTIMONIALS[i]
-  return (
-    <section className="section testimonials bg bg--topo bg--flip">
-      <div className="container testimonials__inner">
-        <div>
-          <SectionTitle kicker="Testimonios" title="Lo que dicen las empresas que movemos" />
-          <Reveal className="testimonials__nav">
-            <button onClick={() => go(-1)} aria-label="Anterior">
-              <ArrowLeft size={20} />
-            </button>
-            <button onClick={() => go(1)} aria-label="Siguiente">
-              <ArrowRight size={20} />
-            </button>
-            <span>
-              0{i + 1} / 0{TESTIMONIALS.length}
-            </span>
-          </Reveal>
-        </div>
-        <div className="testimonial-stage">
-          <div className="testimonial-back" />
-          <AnimatePresence mode="wait" custom={dir}>
-            <motion.figure key={i} className="testimonial" custom={dir} initial={{ opacity: 0, x: dir * 80, rotate: dir * 3 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -dir * 80, rotate: -dir * 3 }} transition={{ duration: 0.55, ease: EASE }}>
-              <Quote className="testimonial__q" size={44} />
-              <blockquote>{t.quote}</blockquote>
-              <figcaption>
-                <span className="avatar">{t.company.split(' ').pop()[0]}</span>
-                <span>
-                  <strong>{t.role}</strong>
-                  <small>{t.company}</small>
-                </span>
-              </figcaption>
-            </motion.figure>
-          </AnimatePresence>
         </div>
       </div>
     </section>
@@ -1303,32 +1252,65 @@ function Footer() {
             ))}
           </div>
           <a className="book" href="#contacto">
-            📖 Libro de reclamaciones
+            <BookOpenText size={18} /> Libro de reclamaciones
           </a>
         </div>
       </div>
       <div className="container footer__bottom">
         <span>© {YEAR} Corporación Delvis S.A.C. Todos los derechos reservados.</span>
-        <span>Políticas de privacidad · Términos y condiciones</span>
+        <span>
+          Políticas de privacidad · Términos y condiciones ·{' '}
+          <button type="button" className="linklike" onClick={() => window.dispatchEvent(new Event('open-cookies'))}>
+            Cookies
+          </button>
+        </span>
+        <span className="devby">
+          Desarrollado por{' '}
+          <a href="https://moqueguasoft.com" target="_blank" rel="noopener noreferrer">
+            moqueguasoft.com
+          </a>
+        </span>
       </div>
-      <details className="container credits">
-        <summary>Créditos de fotografías</summary>
-        <ul>
-          {PHOTO_CREDITS.map((c) => (
-            <li key={c.url}>
-              <a href={c.url} target="_blank" rel="noopener noreferrer">
-                {c.title}
-              </a>{' '}
-              — {c.author} · {c.license}
-            </li>
-          ))}
-        </ul>
-      </details>
     </footer>
   )
 }
 
 /* ---------- Asistente flotante ---------- */
+function CookieBanner() {
+  const [open, setOpen] = useState(() => !localStorage.getItem('delvis-cookies'))
+  useEffect(() => {
+    const h = () => setOpen(true)
+    window.addEventListener('open-cookies', h)
+    return () => window.removeEventListener('open-cookies', h)
+  }, [])
+  const choose = (v) => {
+    localStorage.setItem('delvis-cookies', v)
+    setOpen(false)
+  }
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div className="cookies" role="dialog" aria-label="Preferencias de cookies" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={{ delay: 1, duration: 0.5, ease: EASE }}>
+          <span className="cookies__icon">
+            <Cookie size={22} />
+          </span>
+          <p>
+            Usamos cookies para que el sitio funcione bien y para entender cómo se usa. Puedes aceptarlas o rechazarlas cuando quieras.
+          </p>
+          <div className="cookies__btns">
+            <button type="button" className="cookies__no" onClick={() => choose('rechazadas')}>
+              Rechazar
+            </button>
+            <button type="button" className="cookies__ok" onClick={() => choose('aceptadas')}>
+              Aceptar
+            </button>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
 function ChatBubble() {
   const [show, setShow] = useState(true)
   return (
@@ -1374,13 +1356,13 @@ export default function App() {
         <Reserve />
         <Safety />
         <Process />
-        <Testimonials />
         <Coverage />
         <CTA />
         <Contact />
       </main>
       <Footer />
       <ChatBubble />
+      <CookieBanner />
     </BookingProvider>
   )
 }
