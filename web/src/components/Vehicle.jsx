@@ -86,7 +86,6 @@ export function VehiclePhoto({ kind = 'van', className = '', idle = true }) {
     <div className={`vphoto vphoto--${kind} ${idle ? 'is-idle' : ''} ${className}`}>
       <span className="vphoto__shadow" aria-hidden="true" />
       <img src={`img/flota/${kind}.webp`} alt={PHOTO_ALT[kind] || 'Unidad'} draggable="false" />
-      <span className="vphoto__shine" aria-hidden="true" style={{ WebkitMaskImage: `url(img/flota/${kind}.webp)`, maskImage: `url(img/flota/${kind}.webp)` }} />
     </div>
   )
 }

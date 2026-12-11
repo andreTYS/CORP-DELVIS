@@ -19,7 +19,7 @@ const waLink = (text) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComp
 function useSmoothScroll() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
+    const lenis = new Lenis({ duration: 0.9, smoothWheel: true, wheelMultiplier: 1.05 })
     let id
     const raf = (t) => {
       lenis.raf(t)
@@ -96,8 +96,8 @@ function Preloader({ onDone }) {
       <motion.div className="preloader__inner" exit={{ opacity: 0, y: -60 }} transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}>
         <motion.div
           className="preloader__logo"
-          initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0 }}
-          animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
+          initial={{ x: -40, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
           transition={{ delay: 0.25, duration: 1.1, ease: EASE }}
         >
           <LogoImg light />
@@ -267,7 +267,7 @@ function HeroUnits({ units, k }) {
   return (
     <div className="hero__units" aria-hidden="true">
       <AnimatePresence initial={false} mode="popLayout">
-        <motion.div key={k} className={`hero__unitrow n${units.length}`} initial={{ x: '70vw', skewX: -8, filter: 'blur(8px)' }} animate={{ x: 0, skewX: 0, filter: 'blur(0px)' }} exit={{ x: '-60vw', opacity: 0, skewX: 6 }} transition={{ duration: 1.1, ease: [0.2, 0.9, 0.2, 1] }}>
+        <motion.div key={k} className={`hero__unitrow n${units.length}`} initial={{ x: '40vw', opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: '-30vw', opacity: 0 }} transition={{ duration: 0.9, ease: [0.2, 0.9, 0.2, 1] }}>
           {units.map((u) => (
             <VehiclePhoto key={u} kind={u} className={`hero__unit hero__unit--${u}`} />
           ))}
@@ -309,10 +309,10 @@ function HeroSlider({ ready }) {
   return (
     <section className="hero" id="inicio" onMouseMove={onMove} onMouseEnter={() => setPaused(false)}>
       <AnimatePresence initial={false}>
-        <motion.div key={i} className="hero__bg" initial={{ clipPath: 'inset(0 0 0 100%)' }} animate={{ clipPath: 'inset(0 0 0 0%)' }} exit={{ opacity: 1 }} transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}>
+        <motion.div key={i} className="hero__bg" initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
           <motion.div className="hero__media" style={{ x: px, y: py }}>
             <div className="kenburns">
-              <Photo src={s.img} alt={s.tag} scene={s.scene} vehicle={s.vehicle} />
+              <Photo src={s.img} alt={s.tag} scene={s.scene} vehicle={s.vehicle} eager />
             </div>
           </motion.div>
           <div className="hero__shade" />
@@ -489,7 +489,7 @@ function DestCard({ x, k, wide, onPick }) {
         type="button"
         onClick={onPick}
         aria-label={`Reservar a ${x.name}`}
-        variants={{ hide: { clipPath: 'inset(100% 0% 0% 0% round 24px)' }, show: { clipPath: 'inset(0% 0% 0% 0% round 24px)', transition: { duration: 0.9, delay: (k % 4) * 0.08, ease: [0.76, 0, 0.24, 1] } } }}
+        variants={{ hide: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, delay: (k % 4) * 0.07, ease: [0.22, 1, 0.36, 1] } } }}
       >
         <motion.div className="dest__img designed" variants={{ hide: { scale: 1.35 }, show: { scale: 1, transition: { duration: 1.6, delay: (k % 4) * 0.08, ease: EASE } } }}>
           <Photo src={x.img} alt={x.name} scene="costa" />
@@ -603,8 +603,8 @@ function About() {
           <motion.div className="deco-dots" style={{ y: dotsY }} />
           <div className="deco-lines" />
           <motion.div style={{ y: imgY }}>
-            <motion.div className="about__img" initial={{ clipPath: 'inset(0 100% 0 0 round 28px)' }} whileInView={{ clipPath: 'inset(0 0% 0 0 round 28px)' }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}>
-              <Photo src="/img/nosotros.jpg" alt="Flota de Corporación Delvis" scene="base" vehicle="bus" />
+            <motion.div className="about__img" initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+              <Photo src="img/nosotros.webp" alt="Flota de Corporación Delvis" scene="base" vehicle="bus" />
             </motion.div>
           </motion.div>
           <a className="play" href={waLink('Hola, quiero conocer más sobre Corporación Delvis.')} target="_blank" rel="noopener noreferrer" aria-label="Conócenos">
@@ -612,7 +612,7 @@ function About() {
           </a>
           <motion.div className="about__badge" initial={{ scale: 0, rotate: -20 }} whileInView={{ scale: 1, rotate: 0 }} viewport={{ once: true }} transition={{ type: 'spring', delay: 0.6 }}>
             <strong>
-              <Counter value={15} suffix="+" />
+              <Counter value={8} />
             </strong>
             <span>años en movimiento</span>
           </motion.div>
@@ -623,7 +623,7 @@ function About() {
           </Reveal>
           <Reveal delay={0.08}>
             <h2>
-              Más de 15 años <em>moviendo</em> a las <em>empresas</em> del Perú
+              8 años <em>moviendo</em> a las <em>empresas</em> del Perú
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
@@ -852,9 +852,9 @@ function Fleet() {
               <motion.div
                 key={sel.key}
                 className="fleet__vehicle"
-                initial={{ x: '-130%', skewX: 8, filter: 'blur(6px)' }}
-                animate={{ x: ['-130%', '6%', '0%'], skewX: [8, -3, 0], filter: ['blur(6px)', 'blur(0px)', 'blur(0px)'], transition: { duration: 1.2, times: [0, 0.7, 1], ease: 'easeOut' } }}
-                exit={{ x: '140%', skewX: -8, filter: 'blur(6px)', transition: { duration: 0.55, ease: [0.55, 0, 1, 0.45] } }}
+                initial={{ x: '-130%', skewX: 8 }}
+                animate={{ x: ['-130%', '6%', '0%'], skewX: [8, -3, 0], transition: { duration: 1.2, times: [0, 0.7, 1], ease: 'easeOut' } }}
+                exit={{ x: '140%', skewX: -8, transition: { duration: 0.55, ease: [0.55, 0, 1, 0.45] } }}
               >
                 <VehiclePhoto kind={sel.kind} idle={!moving} />
                 <span className="fleet__beam" />

@@ -83,11 +83,11 @@ export function Scene({ variant = 'costa', vehicle = 'bus' }) {
 }
 
 // Muestra la foto real si existe en /public/img; si no, la escena ilustrada.
-export function Photo({ src, alt, scene = 'costa', vehicle = 'bus', className = '' }) {
+export function Photo({ src, alt, scene = 'costa', vehicle = 'bus', className = '', eager = false }) {
   const [failed, setFailed] = useState(false)
   return (
     <div className={`photo ${className}`}>
-      {failed ? <Scene variant={scene} vehicle={vehicle} /> : <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />}
+      {failed ? <Scene variant={scene} vehicle={vehicle} /> : <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} onError={() => setFailed(true)} />}
     </div>
   )
 }
