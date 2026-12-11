@@ -194,7 +194,7 @@ export const PHOTO_CREDITS = [
   { file: 'servicio-industrial.webp', title: 'Big truck looks small in an open pit mine', author: 'Rob and Stephanie Levy', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Big_truck_looks_small_in_an_open_pit_mine.jpg' },
   { file: 'servicio-rutas.webp', title: 'Pan-American Highway (Peru)', author: 'PsamatheM', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:14-Pan-American_Highway_(Peru)-nX-11.jpg' },
   { file: 'flota/van.webp', title: 'Bus Mercedes-Benz Sprinter z boku (recortada, sin textos)', author: 'Lukas 3z', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Bus_Mercedes-Benz_Sprinter_z_boku.jpg' },
-  { file: 'flota/bus.webp', title: 'Irizar i4 - Transexpo 2011 (recortada)', author: 'Lukas 3z', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Irizar_i4_-_Transexpo_2011_(1).jpg' },
+  { file: 'flota/bus.webp', title: 'Irizar i6S (recortada)', author: 'Irizar (fotografía de prensa, referencia del cliente)', license: 'Uso con autorización del cliente', url: 'https://www.irizar.com/media-center/noticias/presentacion-del-irizar-i6s-en-australia' },
   { file: 'flota/minibus.webp', title: '2016 Mercedes-Benz Sprinter Super High Minibus (recortada)', author: 'Ethan Llamas', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2016_Mercedes-Benz_Sprinter_Super_High_Minibus,_front_right.jpg' },
   { file: 'flota/pickup.webp', title: '2021 Toyota Hilux Revo Z-Edition (recortada y reflejada)', author: 'Chanokchon', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2021_Toyota_Hilux_Revo_Z-Edition_Double-Cab_2.4_Mid.jpg' },
 ]

@@ -967,7 +967,7 @@ img, svg { display: block; max-width: 100%; }
 .hero__unit { position: relative; }
 .hero__unit img { display: block; height: 100%; width: auto; filter: drop-shadow(0 30px 28px rgba(0,0,0,.55)); }
 .hero__unit .vphoto__shadow { display: none; }
-.hero__unit--bus { height: 100%; z-index: 1; }
+.hero__unit--bus { height: 86%; z-index: 1; }
 .hero__unit--van { height: 52%; margin-left: -9%; z-index: 2; }
 .hero__unit--pickup { height: 82%; }
 .hero__unit--minibus { height: 88%; z-index: 1; }
