@@ -42,7 +42,7 @@ Para usar fotos propias, reemplaza los archivos manteniendo el nombre; si falta 
 
 ## Logo
 
-Logo oficial de la empresa, en `web/public/brand/`:
+Logo oficial de la empresa, en `web/public/brand/` (webp para la web) y `brand-assets/` (PNG y original):
 
 - `delvis-logo-original.jpg`: archivo original entregado por la empresa.
 - `delvis-logo.png` / `.webp`: logo completo con fondo transparente, para fondos claros.
