@@ -164,6 +164,16 @@ export const SLIDES = [
     title: ['Cambios de guardia', 'sin detener tu operación'],
     text: 'Cubrimos turnos rotativos día y noche en mina, fundición, puerto y plantas, con unidades de respaldo.',
   },
+  {
+    img: 'img/hero-bus.webp',
+    pos: 'left',
+    scene: 'costa',
+    vehicle: 'bus',
+    units: [],
+    tag: 'Flota moderna',
+    title: ['Buses modernos', 'para tu operación'],
+    text: 'Irizar i6S y unidades de última generación con aire acondicionado, asientos reclinables y GPS, para viajes largos y seguros.',
+  },
 ]
 
 // Ejemplos: reemplazar por testimonios reales de clientes.
@@ -196,7 +206,7 @@ export const PHOTO_CREDITS = [
   { file: 'flota/van.webp', title: 'Bus Mercedes-Benz Sprinter z boku (recortada, sin textos)', author: 'Lukas 3z', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Bus_Mercedes-Benz_Sprinter_z_boku.jpg' },
   { file: 'flota/bus.webp', title: 'Irizar i6S (recortada)', author: 'Irizar (fotografía de prensa, referencia del cliente)', license: 'Uso con autorización del cliente', url: 'https://www.irizar.com/media-center/noticias/presentacion-del-irizar-i6s-en-australia' },
   { file: 'flota/minibus.webp', title: '2016 Mercedes-Benz Sprinter Super High Minibus (recortada)', author: 'Ethan Llamas', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2016_Mercedes-Benz_Sprinter_Super_High_Minibus,_front_right.jpg' },
-  { file: 'flota/pickup.webp', title: '2021 Toyota Hilux Revo Z-Edition (recortada y reflejada)', author: 'Chanokchon', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2021_Toyota_Hilux_Revo_Z-Edition_Double-Cab_2.4_Mid.jpg' },
+  { file: 'flota/pickup.webp', title: 'Toyota Hilux GUN125 2.4 J 4x4 Super White II (recortada)', author: 'Ethan Llamas', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Toyota_Hilux_GUN125_2.4_J_4x4_Super_White_II_02.jpg' },
 ]
 
 // Destinos frecuentes (distancias y tiempos aproximados desde Moquegua).

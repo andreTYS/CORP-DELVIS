@@ -312,7 +312,7 @@ function HeroSlider({ ready }) {
         <motion.div key={i} className="hero__bg" initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
           <motion.div className="hero__media" style={{ x: px, y: py }}>
             <div className="kenburns">
-              <Photo src={s.img} alt={s.tag} scene={s.scene} vehicle={s.vehicle} eager />
+              <Photo src={s.img} alt={s.tag} scene={s.scene} vehicle={s.vehicle} className={s.pos ? `photo--${s.pos}` : ''} eager />
             </div>
           </motion.div>
           <div className="hero__shade" />

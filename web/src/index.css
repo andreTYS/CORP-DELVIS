@@ -988,3 +988,7 @@ img, svg { display: block; max-width: 100%; }
   .hero__route { opacity: .25 !important; }
 }
 .hero__scroll { display: none !important; }
+
+/* Portada: foto ancha del bus en carretera (el bus queda a la derecha, el texto a la izquierda) */
+.photo--left img { object-position: 0% 50%; }
+@media (max-width: 760px) { .photo--left img { object-position: 42% 50%; } }
