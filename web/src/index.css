@@ -322,7 +322,7 @@ img, svg { display: block; max-width: 100%; }
 .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .55rem 1rem; border-radius: 999px; background: var(--soft); font-weight: 700; font-size: .9rem; color: var(--navy); transition: background .25s, color .25s, transform .25s; }
 .chip svg { color: var(--accent); }
 .chip:hover { background: var(--navy); color: #fff; transform: translateY(-3px); }
-.map { position: relative; aspect-ratio: 4 / 5; border-radius: 30px; background: radial-gradient(circle at 35% 55%, var(--navy-3), var(--navy) 70%); overflow: hidden; box-shadow: var(--shadow); }
+.map { position: relative; aspect-ratio: 1000 / 693; border-radius: 30px; background: radial-gradient(circle at 35% 55%, var(--navy-3), var(--navy) 70%); overflow: hidden; box-shadow: var(--shadow); }
 .map::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px); background-size: 16px 16px; }
 .map__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map__pin { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: .4rem; color: #fff; font-size: .78rem; font-weight: 700; }
@@ -992,3 +992,44 @@ img, svg { display: block; max-width: 100%; }
 /* Portada: foto ancha del bus en carretera (el bus queda a la derecha, el texto a la izquierda) */
 .photo--left img { object-position: 0% 50%; }
 @media (max-width: 760px) { .photo--left img { object-position: 42% 50%; } }
+
+/* Mapa real de Moquegua */
+.map__dep { fill: rgba(255,255,255,.045); stroke: rgba(255,255,255,.14); stroke-width: 1.5; }
+.map__mq { stroke: #5b8cff; stroke-width: 3; stroke-linejoin: round; }
+.map__prov { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1.2; stroke-dasharray: 3 5; }
+.map__label { position: absolute; font-size: .7rem; letter-spacing: .24em; font-weight: 700; color: rgba(255,255,255,.45); pointer-events: none; }
+.map__label--dep { left: 38%; top: 27%; color: rgba(147,197,253,.75); }
+.map__label--sea { left: 5%; bottom: 7%; text-transform: uppercase; color: rgba(34,211,238,.45); }
+.map__off { position: absolute; font-size: .74rem; font-weight: 700; color: rgba(255,255,255,.75); padding: .3rem .65rem; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+.map__pin.is-mine span { border-radius: 2px; transform: rotate(45deg); background: #22d3ee; }
+@media (max-width: 760px) { .map__pin { font-size: .66rem; } .map__label { font-size: .58rem; } }
+
+/* Central de monitoreo */
+.monitor__bar { gap: .8rem; }
+.monitor__bar span { display: none; }
+.monitor__bar strong { font-size: .9rem; font-weight: 700; }
+.monitor__live { display: inline-flex; align-items: center; gap: .4rem; font-size: .68rem; letter-spacing: .14em; padding: .25rem .6rem; border-radius: 999px; background: rgba(34,197,94,.14); color: #4ade80; }
+.monitor__live i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: pulse 1.8s infinite; }
+.monitor__body { display: grid; grid-template-columns: 1.25fr 1fr; }
+.monitor__body .monitor__map { height: 100%; min-height: 250px; border-right: 1px solid rgba(255,255,255,.08); }
+.monitor__tag { fill: #fff; font-size: 8.5px; font-weight: 700; }
+.monitor__units { list-style: none; margin: 0; padding: .4rem 0; display: flex; flex-direction: column; justify-content: center; }
+.monitor__units li { display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; align-items: center; padding: .75rem 1rem; border-bottom: 1px solid rgba(255,255,255,.06); }
+.monitor__units li:last-child { border: 0; }
+.monitor__dot { width: 9px; height: 9px; border-radius: 50%; grid-row: span 2; }
+.monitor__units b { font-size: .88rem; display: block; }
+.monitor__units small { font-size: .74rem; opacity: .6; }
+.monitor__units em { grid-column: 2; font-style: normal; font-size: .74rem; font-weight: 600; }
+@media (max-width: 760px) { .monitor__body { grid-template-columns: 1fr; } .monitor__body .monitor__map { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); } }
+.photo--front img { object-position: 74% 50%; }
+
+.map__pin.pin-l { flex-direction: row-reverse; }
+.map__pin.pin-t em, .map__pin.pin-b em { position: absolute; left: 50%; transform: translateX(-50%); }
+.map__pin.pin-t em { bottom: 16px; }
+.map__pin.pin-b em { top: 16px; }
+
+.map__pin em { position: absolute; left: calc(100% + 9px); top: 50%; transform: translateY(-50%); }
+.map__pin.pin-l em { left: auto; right: calc(100% + 11px); }
+.map__pin.pin-t em, .map__pin.pin-b em { left: 50%; right: auto; transform: translateX(-50%); top: auto; }
+.map__pin.pin-t em { bottom: 16px; }
+.map__pin.pin-b em { top: 16px; }
