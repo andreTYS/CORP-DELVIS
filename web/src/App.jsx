@@ -8,6 +8,7 @@ import { Photo } from './components/Scene.jsx'
 import { BookingProvider, BookingWizard, useBooking } from './components/Booking.jsx'
 import { Magnetic, SplitText } from './components/fx.jsx'
 import { BrandIcon, Counter, Icon, Logo, LogoImg, LogoMark, Reveal, SectionTitle, TiltCard } from './components/ui.jsx'
+import { MAP_VIEW, MAP_DEPS, MAP_PROVS, MAP_POS } from './mapdata.js'
 import { CITIES, COMPLIANCE, PHOTO_CREDITS, CONTACT, FLEET, NAV, SAFETY, SECTORS, SERVICES, SLIDES, SOCIAL, STATS, STEPS, TESTIMONIALS, DESTINATIONS, SERVICE_TYPES } from './data.js'
 
 const YEAR = new Date().getFullYear()
@@ -604,7 +605,7 @@ function About() {
           <div className="deco-lines" />
           <motion.div style={{ y: imgY }}>
             <motion.div className="about__img" initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
-              <Photo src="img/nosotros.webp" alt="Flota de Corporación Delvis" scene="base" vehicle="bus" />
+              <Photo src="img/hero-bus.webp" alt="Bus Irizar i6S de Corporación Delvis en carretera" className="photo--front" scene="costa" vehicle="bus" />
             </motion.div>
           </motion.div>
           <a className="play" href={waLink('Hola, quiero conocer más sobre Corporación Delvis.')} target="_blank" rel="noopener noreferrer" aria-label="Conócenos">
@@ -623,7 +624,7 @@ function About() {
           </Reveal>
           <Reveal delay={0.08}>
             <h2>
-              8 años <em>moviendo</em> a las <em>empresas</em> del Perú
+              8 años <em>moviendo</em> a las <em>empresas</em> del sur del Perú
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
@@ -909,6 +910,22 @@ function Fleet() {
 }
 
 /* ---------- Seguridad ---------- */
+const MP = (n) => ({ x: (MAP_POS[n][0] / 100) * MAP_VIEW[0], y: (MAP_POS[n][1] / 100) * MAP_VIEW[1] })
+const MON_POINTS = ['Moquegua', 'Cuajone', 'Quellaveco', 'Toquepala'].map((n) => ({ n, ...MP(n) }))
+const monPath = (a, b, bend = 25) => {
+  const A = MP(a), B = MP(b)
+  return `M${A.x.toFixed(0)} ${A.y.toFixed(0)} Q ${((A.x + B.x) / 2).toFixed(0)} ${((A.y + B.y) / 2 - bend).toFixed(0)} ${B.x.toFixed(0)} ${B.y.toFixed(0)}`
+}
+const MON_ROUTES = [
+  { id: 'a', d: monPath('Moquegua', 'Cuajone'), color: '#22d3ee', dur: '7s' },
+  { id: 'b', d: monPath('Moquegua', 'Quellaveco', 15), color: '#22c55e', dur: '9s' },
+  { id: 'c', d: monPath('Moquegua', 'Toquepala', -20), color: '#5b8cff', dur: '11s' },
+]
+const MON_UNITS = [
+  { id: 'Bus 07', route: 'Moquegua → Cuajone', status: 'En ruta · 58 km/h', color: '#22d3ee' },
+  { id: 'Van 12', route: 'Moquegua → Quellaveco', status: 'En ruta · 46 km/h', color: '#22c55e' },
+  { id: 'Camioneta 03', route: 'Moquegua → Toquepala', status: 'Llega en 12 min', color: '#5b8cff' },
+]
 function Safety() {
   return (
     <section className="section bg bg--grid" id="seguridad">
@@ -931,38 +948,67 @@ function Safety() {
         </div>
         <Reveal x={60} y={0} className="monitor">
           <div className="monitor__bar">
-            <span /> <span /> <span />
-            <em>Central de monitoreo · En vivo</em>
+            <b className="monitor__live">
+              <i /> EN VIVO
+            </b>
+            <strong>Central de monitoreo</strong>
+            <em>Moquegua · 24/7</em>
           </div>
-          <svg viewBox="0 0 400 300" className="monitor__map">
-            <defs>
-              <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.06)" />
-              </pattern>
-            </defs>
-            <rect width="400" height="300" fill="url(#g)" />
-            <path d="M0 210 L120 180 L200 220 L400 150" stroke="rgba(255,255,255,.12)" strokeWidth="10" fill="none" />
-            <path d="M150 0 L170 120 L140 300" stroke="rgba(255,255,255,.12)" strokeWidth="8" fill="none" />
-            <motion.path d="M30 260 C 90 240, 110 160, 170 150 S 260 90, 360 50" stroke="#2f6bff" strokeWidth="4" fill="none" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, ease: 'easeInOut' }} />
-            <circle cx="30" cy="260" r="7" fill="#22d3ee" />
-            <circle cx="360" cy="50" r="9" fill="#22c55e" />
-            <circle cx="360" cy="50" r="9" fill="none" stroke="#22c55e" className="ping" />
-            <circle r="8" fill="#fff" stroke="#2f6bff" strokeWidth="4">
-              <animateMotion dur="6s" repeatCount="indefinite" path="M30 260 C 90 240, 110 160, 170 150 S 260 90, 360 50" />
-            </circle>
-          </svg>
+          <div className="monitor__body">
+            <svg viewBox="480 215 200 190" className="monitor__map" aria-hidden="true">
+              <defs>
+                <pattern id="mg" width="25" height="25" patternUnits="userSpaceOnUse">
+                  <path d="M25 0H0V25" fill="none" stroke="rgba(255,255,255,.05)" />
+                </pattern>
+              </defs>
+              <rect x="480" y="215" width="200" height="190" fill="url(#mg)" />
+              <path d={MAP_DEPS.MOQUEGUA} className="map__mq" fill="rgba(47,107,255,.16)" />
+              {Object.values(MAP_PROVS).map((d, k) => (
+                <path key={k} d={d} className="map__prov" />
+              ))}
+              {MON_ROUTES.map((r, k) => (
+                <g key={r.id}>
+                  <motion.path d={r.d} fill="none" stroke={r.color} strokeWidth="2" strokeLinecap="round" strokeDasharray="1 5" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, delay: 0.3 + k * 0.2 }} />
+                  <circle r="4" fill={r.color}>
+                    <animateMotion dur={r.dur} repeatCount="indefinite" path={r.d} />
+                  </circle>
+                  <circle r="8" fill="none" stroke={r.color} strokeOpacity=".5">
+                    <animateMotion dur={r.dur} repeatCount="indefinite" path={r.d} />
+                  </circle>
+                </g>
+              ))}
+              {MON_POINTS.map((p) => (
+                <g key={p.n}>
+                  <circle cx={p.x} cy={p.y} r="3.5" fill="#fff" />
+                  <text x={p.n === "Moquegua" ? p.x - 7 : p.x + 7} textAnchor={p.n === "Moquegua" ? "end" : "start"} y={p.y + (p.n === "Quellaveco" ? 8 : p.n === "Toquepala" ? 10 : p.n === "Moquegua" ? 14 : -4)} className="monitor__tag">{p.n}</text>
+                </g>
+              ))}
+            </svg>
+            <ul className="monitor__units">
+              {MON_UNITS.map((u) => (
+                <li key={u.id}>
+                  <span className="monitor__dot" style={{ background: u.color }} />
+                  <div>
+                    <b>{u.id}</b>
+                    <small>{u.route}</small>
+                  </div>
+                  <em style={{ color: u.color }}>{u.status}</em>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div className="monitor__stats">
             <div>
-              <small>Velocidad</small>
-              <strong>58 km/h</strong>
+              <small>Unidades activas</small>
+              <strong>24</strong>
             </div>
             <div>
-              <small>ETA</small>
-              <strong>12 min</strong>
+              <small>Puntualidad</small>
+              <strong>98%</strong>
             </div>
             <div>
-              <small>Estado</small>
-              <strong className="ok">En ruta</strong>
+              <small>Incidentes hoy</small>
+              <strong className="ok">0</strong>
             </div>
           </div>
         </Reveal>
@@ -1054,7 +1100,13 @@ function Testimonials() {
 }
 
 /* ---------- Cobertura ---------- */
-const HQ = CITIES.find((c) => c.hq)
+const MAP_PINS = Object.entries(MAP_POS).map(([name, [px, py]]) => {
+  const base = CITIES.find((c) => c.name === name) || {}
+  return { name, px, py, hq: base.hq, mine: base.mine, x: (px / 100) * MAP_VIEW[0], y: (py / 100) * MAP_VIEW[1] }
+})
+const PIN_SIDE = { Moquegua: 'pin-l', Cuajone: 'pin-t', Toquepala: 'pin-b' }
+const MAP_HQ = MAP_PINS.find((c) => c.hq)
+const MAP_LINKS = MAP_PINS.filter((c) => !c.hq).map((c) => ({ ...c, hq: MAP_HQ }))
 function Coverage() {
   return (
     <section className="section bg bg--grid bg--left" id="cobertura">
@@ -1070,16 +1122,30 @@ function Coverage() {
           </Reveal>
         </div>
         <Reveal x={60} y={0} className="map">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="map__svg" aria-hidden="true">
-            <path d="M0 62 C 10 66, 18 74, 24 84 S 40 100, 46 100 L0 100Z" className="map__sea" />
-            <path d="M0 62 C 10 66, 18 74, 24 84 S 40 100, 46 100" className="map__coast" />
-            {CITIES.filter((c) => !c.hq).map((c, k) => (
-              <motion.path key={c.name} d={`M${HQ.x} ${HQ.y} Q ${(HQ.x + c.x) / 2 + (c.y - HQ.y) * 0.15} ${(HQ.y + c.y) / 2 - (c.x - HQ.x) * 0.15} ${c.x} ${c.y}`} fill="none" stroke="#5b8cff" strokeWidth=".45" strokeDasharray="1.4 1.4" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + k * 0.1, duration: 1 }} />
+          <svg viewBox={`0 0 ${MAP_VIEW[0]} ${MAP_VIEW[1]}`} preserveAspectRatio="xMidYMid slice" className="map__svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="mq" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#2f6bff" stopOpacity=".42" />
+                <stop offset="1" stopColor="#22d3ee" stopOpacity=".22" />
+              </linearGradient>
+            </defs>
+            {['PUNO', 'AREQUIPA', 'TACNA'].map((d) => (
+              <path key={d} d={MAP_DEPS[d]} className="map__dep" />
+            ))}
+            <path d={MAP_DEPS.MOQUEGUA} fill="url(#mq)" className="map__mq" />
+            {Object.values(MAP_PROVS).map((d, k) => (
+              <path key={k} d={d} className="map__prov" />
+            ))}
+            {MAP_LINKS.map((c, k) => (
+              <motion.path key={c.name} d={`M${c.hq.x} ${c.hq.y} Q ${(c.hq.x + c.x) / 2} ${(c.hq.y + c.y) / 2 - 40} ${c.x} ${c.y}`} fill="none" stroke={c.mine ? '#22d3ee' : '#5b8cff'} strokeWidth={c.mine ? 3 : 2} strokeDasharray="8 8" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + k * 0.1, duration: 1 }} />
             ))}
           </svg>
-          <span className="map__sea-label">Océano Pacífico</span>
-          {CITIES.map((c, k) => (
-            <motion.div key={c.name} className={`map__pin ${c.hq ? 'is-hq' : ''}`} style={{ left: `${c.x}%`, top: `${c.y}%` }} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 + k * 0.1, type: 'spring' }}>
+          <span className="map__label map__label--dep">MOQUEGUA</span>
+          <span className="map__label map__label--sea">Océano Pacífico</span>
+          <span className="map__off" style={{ left: '3%', top: '16%' }}>← Lima</span>
+          <span className="map__off" style={{ left: '56%', top: '3%' }}>Cusco ↑</span>
+          {MAP_PINS.map((c, k) => (
+            <motion.div key={c.name} className={`map__pin ${c.hq ? 'is-hq' : ''} ${c.mine ? 'is-mine' : ''} ${PIN_SIDE[c.name] || ''}`} style={{ left: `${c.px}%`, top: `${c.py}%` }} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 + k * 0.1, type: 'spring' }}>
               <span />
               <em>{c.hq ? 'Moquegua · Sede' : c.name}</em>
             </motion.div>

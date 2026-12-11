@@ -206,6 +206,8 @@ export const PHOTO_CREDITS = [
   { file: 'flota/van.webp', title: 'Polster MB Sprinter 519 CDI (recortada y reflejada)', author: 'Lukas 3z', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Polster_MB_Sprinter_519_CDI.jpg' },
   { file: 'flota/bus.webp', title: 'Irizar i6S (recortada)', author: 'Irizar (fotografía de prensa, referencia del cliente)', license: 'Uso con autorización del cliente', url: 'https://www.irizar.com/media-center/noticias/presentacion-del-irizar-i6s-en-australia' },
   { file: 'flota/minibus.webp', title: '2016 Mercedes-Benz Sprinter Super High Minibus (recortada)', author: 'Ethan Llamas', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2016_Mercedes-Benz_Sprinter_Super_High_Minibus,_front_right.jpg' },
+  { file: 'destino-aeropuerto-tacna.webp', title: 'Aeropuerto de Tacna', author: 'Ciudades', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Aeropuerto_de_Tacna_Peru_3.jpg' },
+  { file: 'destino-moquegua-urbano.webp', title: 'Plaza de Armas de Moquegua', author: 'Ibrehaut', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Plaza_de_Armas_de_Moquegua_01.jpg' },
   { file: 'flota/pickup.webp', title: 'Toyota Hilux GUN125 2.4 J 4x4 Super White II (recortada)', author: 'Ethan Llamas', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Toyota_Hilux_GUN125_2.4_J_4x4_Super_White_II_02.jpg' },
 ]
 
@@ -214,9 +216,9 @@ export const DESTINATIONS = [
   { name: 'Mina Cuajone', region: 'Torata, Moquegua', km: 35, time: '1 h', tag: 'Minería', img: 'img/servicio-minero.webp', servicio: 'Minero' },
   { name: 'Mina Quellaveco', region: 'Moquegua', km: 40, time: '1 h', tag: 'Minería', img: 'img/hero-2.webp', servicio: 'Minero' },
   { name: 'Mina Toquepala', region: 'Ilabaya, Tacna', km: 120, time: '2 h 30', tag: 'Minería', img: 'img/servicio-industrial.webp', servicio: 'Minero' },
-  { name: 'Moquegua – Samegua', region: 'Rutas urbanas', km: 8, time: '20 min', tag: 'Corporativo', img: 'img/nosotros.webp', servicio: 'Personal corporativo' },
+  { name: 'Moquegua – Samegua', region: 'Rutas urbanas', km: 8, time: '20 min', tag: 'Corporativo', img: 'img/destino-moquegua-urbano.webp', servicio: 'Personal corporativo' },
   { name: 'Ilo – Puerto y fundición', region: 'Costa de Moquegua', km: 95, time: '1 h 20', tag: 'Industrial', img: 'img/servicio-rutas.webp', servicio: 'Turnos industriales' },
-  { name: 'Aeropuerto de Tacna', region: 'Tacna', km: 160, time: '2 h 15', tag: 'Aeropuerto', img: 'img/hero-3.webp', servicio: 'Aeropuerto' },
+  { name: 'Aeropuerto de Tacna', region: 'Tacna', km: 160, time: '2 h 15', tag: 'Aeropuerto', img: 'img/destino-aeropuerto-tacna.webp', servicio: 'Aeropuerto' },
   { name: 'Arequipa', region: 'Sur', km: 230, time: '3 h 30', tag: 'Corporativo', img: 'img/hero-1.webp', servicio: 'Personal corporativo' },
 ]
 
