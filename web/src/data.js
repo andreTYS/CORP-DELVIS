@@ -210,7 +210,7 @@ export const PHOTO_CREDITS = [
   { file: 'flota/minibus.webp', title: '2016 Mercedes-Benz Sprinter Super High Minibus (recortada)', author: 'Ethan Llamas', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2016_Mercedes-Benz_Sprinter_Super_High_Minibus,_front_right.jpg' },
   { file: 'destino-aeropuerto-tacna.webp', title: 'Aeropuerto de Tacna', author: 'Ciudades', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Aeropuerto_de_Tacna_Peru_3.jpg' },
   { file: 'destino-moquegua-urbano.webp', title: 'Plaza de Armas de Moquegua', author: 'Ibrehaut', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Plaza_de_Armas_de_Moquegua_01.jpg' },
-  { file: 'flota/pickup.webp', title: 'Toyota Hilux GUN125 2.4 J 4x4 Super White II (recortada)', author: 'Ethan Llamas', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Toyota_Hilux_GUN125_2.4_J_4x4_Super_White_II_02.jpg' },
+  { file: 'flota/pickup.webp', title: 'Hilux de la flota de Corporación Delvis (recortada)', author: 'Corporación Delvis', license: 'Foto propia del cliente', url: 'https://corporaciondelvis.com' },
 ]
 
 // Destinos frecuentes (distancias y tiempos aproximados desde Moquegua).
