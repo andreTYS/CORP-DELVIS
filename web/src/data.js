@@ -158,10 +158,11 @@ export const SLIDES = [
     text: 'Buses, minibuses y vans blancas con GPS para Cuajone, Quellaveco y Toquepala. Conductores con experiencia en vías de montaña.',
   },
   {
-    img: 'img/hero-2.webp',
+    img: 'img/hero-camioneta.webp',
+    pos: 'right',
     scene: 'mina',
     vehicle: 'pickup',
-    units: ['pickup'],
+    units: [],
     tag: 'Alquiler de camionetas 4x4',
     title: ['Camionetas 4x4', 'listas para mina'],
     text: 'Doble cabina con circulina, pértiga y jaula antivuelco. Alquiler por día, mes o proyecto, con o sin conductor.',
