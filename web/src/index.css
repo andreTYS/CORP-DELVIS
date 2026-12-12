@@ -1047,3 +1047,6 @@ img, svg { display: block; max-width: 100%; }
 .cookies__btns .cookies__ok { background: var(--accent); border-color: var(--accent); }
 .cookies__btns button:hover { background: rgba(255,255,255,.12); }
 .cookies__btns .cookies__ok:hover { background: #1f55d6; }
+
+.photo--right img { object-position: 78% 50%; }
+@media (max-width: 760px) { .photo--right img { object-position: 82% 50%; } }
