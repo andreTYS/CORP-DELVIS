@@ -149,7 +149,7 @@ export const SLIDES = [
     text: 'Irizar i6S y unidades de última generación con aire acondicionado, asientos reclinables y GPS, para viajes largos y seguros.',
   },
   {
-    img: 'img/servicio-minero.webp',
+    img: 'img/hero-mina.webp',
     scene: 'mina',
     vehicle: 'bus',
     units: ['bus', 'van'],
@@ -201,6 +201,7 @@ export const PHOTO_CREDITS = [
   { file: 'hero-3.webp, servicio-aeropuerto.webp', title: 'Miraflores - Lima, Peru at Night', author: 'geezaweezer', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Miraflores_-_Lima,_Peru_at_Night.jpg' },
   { file: 'nosotros.webp', title: 'Carretera Central', author: 'Juan Lozada', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Carretera_Central_-_panoramio.jpg' },
   { file: 'servicio-corporativo.webp', title: 'Bus interior seats', author: 'YauoKami Hogerw 332', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:HK_YLD_TMD_Bus_B2_interior_seats_January_2025_R12S_01.jpg' },
+  { file: 'hero-mina.webp', title: 'Presa de relaves de Antamina 03', author: 'Chillka de Huari', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Presa_de_relaves_de_Antamina_03.jpg' },
   { file: 'servicio-minero.webp', title: 'Mina Cerro de Pasco', author: 'HighVoltage 5576', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Mina_Cerro_de_Pasco1.jpg' },
   { file: 'servicio-industrial.webp', title: 'Big truck looks small in an open pit mine', author: 'Rob and Stephanie Levy', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Big_truck_looks_small_in_an_open_pit_mine.jpg' },
   { file: 'servicio-rutas.webp', title: 'Pan-American Highway (Peru)', author: 'PsamatheM', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:14-Pan-American_Highway_(Peru)-nX-11.jpg' },

@@ -962,13 +962,13 @@ img, svg { display: block; max-width: 100%; }
 .hero__stop { font-size: 17px; }
 .hero__stop.is-mine { fill: #a5f3fc; font-weight: 800; }
 .hero__stop.is-hq { font-size: 20px; font-weight: 800; }
-.hero__units { position: absolute; z-index: 2; right: 4%; bottom: 15%; width: min(46vw, 740px); height: 29vh; pointer-events: none; }
+.hero__units { position: absolute; z-index: 2; right: 9%; bottom: 21%; width: min(46vw, 740px); height: 29vh; pointer-events: none; }
 .hero__unitrow { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; }
 .hero__unit { position: relative; }
 .hero__unit img { display: block; height: 100%; width: auto; filter: drop-shadow(0 30px 28px rgba(0,0,0,.55)); }
 .hero__unit .vphoto__shadow { display: none; }
-.hero__unit--bus { height: 86%; z-index: 1; }
-.hero__unit--van { height: 52%; margin-left: -9%; z-index: 2; }
+.hero__unit--bus { height: 86%; z-index: 2; }
+.hero__unit--van { height: 52%; margin-left: -16%; z-index: 1; }
 .hero__unit--pickup { height: 82%; }
 .hero__unit--minibus { height: 88%; z-index: 1; }
 .hero__unitrow.n2 .hero__unit--van { height: 56%; }
